@@ -1,11 +1,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import AdBanner from "@/app/components/ads/adBanner";
 import { useCollectionStore } from "@/store/collectionStore";
 import { useMinifigureStore } from "@/store/minifigureStore";
-
-import AdBanner from "@/app/components/ads/adBanner";
-import { recordSuccessfulScanForReview } from "@/services/appReview";
 import { styles } from "@/styles/screens/home.styles";
 
 import {
@@ -207,33 +205,6 @@ export default function Index() {
         showsVerticalScrollIndicator={false}
       >
         
-        {__DEV__ && (
-  <TouchableOpacity
-    onPress={async () => {
-      await recordSuccessfulScanForReview();
-
-      console.log("[AppReview] Test scan recorded");
-
-      await maybeRequestAppReview();
-    }}
-    style={{
-      backgroundColor: "#FBBF24",
-      padding: 14,
-      borderRadius: 10,
-      alignItems: "center",
-      marginBottom: 16,
-    }}
-  >
-    <Text
-      style={{
-        color: "#111827",
-        fontWeight: "700",
-      }}
-    >
-      Test Review Prompt
-    </Text>
-  </TouchableOpacity>
-)}
         {/* Scan */}
 
         <TouchableOpacity

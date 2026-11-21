@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.simonreact.scanminifigs"
     },
     "android": {
-      "versionCode": 24,
+      "versionCode": 25,
       "permissions": ["com.google.android.gms.permission.AD_ID"],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
