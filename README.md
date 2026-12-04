@@ -1,236 +1,255 @@
 # Scan-Minifigs
 
-Scan-Minifigs is a mobile app for LEGO® minifigure collectors. Quickly scan supported Data Matrix codes, identify minifigures, and keep track of what you own.
+**Scan it. Find it. Collect it.**
 
-> **Status:** Active development / MVP
+Scan-Minifigs is an independent mobile app for LEGO® minifigure collectors. Scan supported Data Matrix codes on collectible minifigure boxes to identify their contents before opening them, explore the catalog, and manage your collection.
+
+[![Google Play](https://img.shields.io/badge/Google%20Play-Available-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.simonreact.scanminifigs)
+![Expo](https://img.shields.io/badge/Expo-SDK%2057-000020?logo=expo)
+![React Native](https://img.shields.io/badge/React%20Native-0.86.3-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E?logo=supabase&logoColor=white)
+
+**[Download on Google Play](https://play.google.com/store/apps/details?id=com.simonreact.scanminifigs) · [Official website and support](https://simoncodesomething.github.io/Scan-Minifigs/)**
+
+## Project Status
+
+Scan-Minifigs is a production Android application under active development. New minifigure series and verified scanning codes are added as information becomes available.
+
+The `main` branch represents the production baseline. Release branches are used to develop, test and prepare upcoming versions before publication. Refer to Google Play for the currently available public version.
 
 ## Features
 
-- **Scan minifigure codes** — Use your device camera to scan supported Data Matrix codes.
-- **Instant identification** — Match scanned codes to the app's minifigure catalog.
-- **Collection tracking** — Add or remove minifigures from your collection and track quantities.
-- **Browse the catalog** — Explore supported minifigures by series.
-- **Collection progress** — See how much of a supported series or catalog you have collected.
-- **Series information** — Browse series and view the minifigures included in each one.
-- **Catalog synchronization** — Keep the local catalog synchronized with the latest supported data.
-- **Camera controls** — Scanner settings include flash, haptics, continuous scanning, and zoom where supported.
+| Feature                 | Description                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Data Matrix scanning    | Identify supported minifigures using the device camera without opening their boxes.                                    |
+| Camera controls         | Continuous scanning, flash, haptic feedback and zoom where supported.                                                  |
+| Collection management   | Track owned minifigures, quantities and duplicates.                                                                    |
+| Catalog browsing        | Explore minifigures by series and release year, including older non-scannable series.                                  |
+| Favorites               | Bookmark minifigures for quick access.                                                                                 |
+| Collection progress     | Track collecting progress across the catalog and individual series.                                                    |
+| Recent discoveries      | Quickly revisit the most recently scanned minifigure.                                                                  |
+| Catalog synchronization | Receive updated series, images and verified code mappings without requiring a new app release for each catalog change. |
+| Push notifications      | Receive catalog announcements when notifications are enabled.                                                          |
+| Application updates     | Stay informed about new series, scanning availability, features and improvements.                                      |
 
-## Supported Minifigures
+### Supported Minifigures
 
-Scan-Minifigs focuses on modern LEGO minifigure releases that contain supported Data Matrix codes.
+Scanning support begins with compatible Data Matrix packaging from LEGO Collectible Minifigures Series 25 (71045) onward. Not every box or production run contains a supported code. Scanning availability depends on verified code mappings, packaging and region.
 
-Support is added progressively as the catalog and code mappings are verified. Older series may be available for browsing without scan support.
+The catalog also includes older series for browsing and collection tracking, as well as upcoming series where information is available. Upcoming or catalog-only entries do not imply that scanning is supported.
 
-The catalog distinguishes between minifigures that can be identified by scanning, minifigures available for browsing and collection tracking, and verified Data Matrix mappings.
+### How to Scan
 
-## How It Works
+1. Open the **Scan** screen.
+2. Point the camera at the Data Matrix code on a supported minifigure box.
+3. Allow Scan-Minifigs to match the code against its catalog.
+4. Review the identified minifigure and add it to your collection if desired.
 
-1. Open **Scan**.
-2. Point the camera at a supported Data Matrix code.
-3. Scan-Minifigs reads the code.
-4. The code is matched against the app's catalog.
-5. The identified minifigure is displayed.
-6. Add it to your collection or update its quantity.
+## Technology Stack
 
-Your collection can then be reviewed through the collection and progress views.
+| Layer                   | Technology                                                                |
+| ----------------------- | ------------------------------------------------------------------------- |
+| Mobile framework        | React Native 0.86.3, React 19.2.3                                         |
+| Development platform    | Expo SDK 57                                                               |
+| Language                | TypeScript 6                                                              |
+| Navigation              | Expo Router                                                               |
+| Camera                  | Expo Camera                                                               |
+| State management        | Zustand                                                                   |
+| Local persistence       | AsyncStorage, Expo SecureStore                                            |
+| Backend                 | Supabase, PostgreSQL, Edge Functions                                      |
+| Notifications           | Expo Notifications, Expo Push Service, Firebase Cloud Messaging (Android) |
+| Advertising             | Google AdMob                                                              |
+| Optional in-app support | Expo IAP / Google Play Billing                                            |
+| Android builds          | Gradle, Android Gradle Plugin, R8                                         |
+| Version control         | Git and GitHub                                                            |
 
-## Technology
+## Application Architecture
 
-Scan-Minifigs is built with:
+```mermaid
+flowchart TD
+    UI[React Native / Expo UI] --> Camera[Camera and Data Matrix scanner]
+    UI --> Store[Zustand stores]
+    Camera --> Store
+    Store <--> Local[Local catalog and collection storage]
+    Store <--> API[Supabase catalog and metadata API]
+    UI --> Updates[Application updates and version policy]
+    Updates --> API
+    API --> DB[(PostgreSQL)]
+    DB --> Edge[Notification Edge Functions]
+    Edge --> Push[Expo Push Service / FCM]
+    Push --> UI
+```
 
-- React Native
-- Expo SDK 55
-- TypeScript
-- Expo Router
-- Expo Camera
-- Zustand
-- AsyncStorage
-- Supabase
-- PostgreSQL
+### Catalog and Local Storage
+
+Supabase provides the remotely managed catalog, series information, Data Matrix mappings, application announcements and version policy. The client keeps a local catalog cache and uses catalog metadata to determine when synchronization is required.
+
+Collection quantities, favorites and recent scans are maintained locally on the device. Local collection storage is not an account-based cloud backup service.
+
+### Push Notification Infrastructure
+
+- Registers eligible installations with the backend when notification permissions allow.
+- Associates Expo push tokens with installation-specific registration information.
+- Uses server-side Edge Functions to dispatch published announcements configured for notification delivery.
+- Processes push receipts and handles invalid tokens.
+- Refreshes catalog data in response to supported notification and application lifecycle events.
+
+Catalog changes and notification publication are managed separately. Updating a catalog record does not automatically require broadcasting a push notification.
+
+### Security and Privacy
+
+- Client requests use a Supabase publishable key, with database access governed by appropriate permissions and Row Level Security policies.
+- Privileged credentials and notification dispatch remain server-side.
+- Installation registration secrets are protected using secure local storage and server-side verification.
+- Camera access is used for scanning; notification permissions are requested for push announcements.
+- Advertising is integrated with consent and privacy choices, and optional support purchases use Google Play Billing.
+
+For current information about data collection, processing and privacy choices, refer to the Privacy Policy linked from the [official website](https://simoncodesomething.github.io/Scan-Minifigs/).
 
 ## Project Structure
 
+Key source locations (abridged):
+
 ```text
 Scan-Minifigs/
-├── app/
-│   └── _layout.tsx
-├── assets/
-│   └── images/
+├── android/                 # Native Android project and build configuration
+├── assets/                  # Application assets
 ├── src/
-│   ├── components/
-│   ├── screens/
-│   ├── store/
-│   ├── styles/
-│   └── ...
-├── package.json
-├── app.json
-├── tsconfig.json
+│   ├── app/                 # Expo Router routes and application components
+│   │   ├── (tabs)/          # Main tab screens
+│   │   └── _layout.tsx      # Root application layout
+│   ├── models/              # TypeScript data models
+│   ├── services/            # Catalog and application services
+│   ├── store/               # Zustand state management
+│   └── styles/              # Shared theme and screen styles
+├── app.json                 # Expo application configuration
+├── package.json             # Dependencies and scripts
+├── tsconfig.json            # TypeScript configuration
 └── README.md
 ```
-
-The exact structure may change as the project evolves.
 
 ## Getting Started
 
 ### Prerequisites
 
-Install:
-
-- Node.js
-- npm
+- Node.js and npm compatible with the project's Expo SDK
 - Git
-- Expo development tooling
-- Xcode for local iOS development
-- Android Studio for local Android development
+- Android Studio, Android SDK and a compatible JDK
+- Android emulator or physical Android device
+- Access to an appropriately configured Supabase backend
+- Native configuration for services such as Firebase, advertising and billing as needed
 
-### Clone the repository
+### Clone and install
 
 ```bash
 git clone https://github.com/simonCodesSomething/Scan-Minifigs.git
 cd Scan-Minifigs
+npm ci
 ```
 
-### Install dependencies
+### Environment configuration
+
+Create a local `.env` file in the project root:
+
+```dotenv
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_project_url
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+Expo public environment variables are included in the client bundle and are not suitable for secrets. Never place Supabase secret or service-role keys, Firebase service account private keys, signing passwords or webhook secrets in client configuration or commit them to GitHub.
+
+A working local installation also requires the appropriate native service configuration and backend schema. The environment variables alone do not provision the backend or production services.
+
+### Run on Android
+
+Start an Android emulator or connect a development device, then run:
 
 ```bash
-npm install
+npx expo run:android
 ```
 
-### Start the development server
+For subsequent JavaScript and TypeScript changes, use the existing compatible development build:
 
 ```bash
-npx expo start
+npx expo start --dev-client
 ```
 
-You can open the project using an iOS simulator, Android emulator, or a development build.
+Expo Go is not the intended environment for testing all native integrations, including remote Android push notifications, AdMob and in-app billing.
 
-## Environment Variables
+### Validate the project
 
-Scan-Minifigs uses Supabase for remote catalog data.
+```bash
+npx tsc --noEmit
+npx expo doctor
+```
 
-Create a local environment file with:
+## Android Release Workflow
+
+Production Android releases are generated locally as signed Android App Bundles (AABs) and distributed through Google Play Console.
+
+1. Create a release branch from the production baseline.
+2. Implement changes and complete functional and regression testing.
+3. Update the app version and Android version code in `app.json` and `android/app/build.gradle`.
+4. Verify the release signing configuration and production environment.
+5. Generate the signed AAB.
+6. Upload to Google Play Console and submit for review. Use Managed Publishing when publication needs to be held until a planned release date.
+7. Publish after approval, merge the release changes and tag the corresponding release commit.
+8. Update the backend version policy after the new version is publicly available.
+
+```bash
+npx tsc --noEmit
+cd android
+./gradlew bundleRelease
+```
+
+Bundle output (from the repository root):
 
 ```text
-SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
+android/app/build/outputs/bundle/release/app-release.aab
 ```
 
-Do **not** commit private credentials, service-role keys, passwords, or other secrets to GitHub.
+A production signing configuration is required. Keep upload keystores and signing credentials outside source control. The native Android project is maintained directly; avoid unnecessary Expo prebuild regeneration that could overwrite native configuration.
 
-The public/client key should still be protected by appropriate Supabase permissions and Row Level Security policies.
+### Release Optimization
 
-## Supabase
+Release builds use R8 code minification and optimization, resource shrinking and optimized resource shrinking. Native build-tool upgrades are evaluated separately to reduce compatibility risk.
 
-The backend uses Supabase/PostgreSQL to provide remotely managed catalog data and Data Matrix mappings.
+### Application Version Policy
 
-The app can synchronize catalog information so supported minifigures and mappings can be updated without requiring every catalog change to be hard-coded into a new app release.
+The backend maintains minimum and latest supported application versions. This allows update recommendations or minimum-version enforcement when needed, without requiring every release to be mandatory.
 
-Relevant data includes:
+## Regression Testing Checklist
 
-- Minifigures
-- Series
-- Data Matrix mappings
-- Catalog update/version information
-
-## Data and Privacy
-
-Scan-Minifigs is designed around collection tracking and minifigure identification.
-
-The app requests camera access when needed for scanning. Collection data stored locally on the device is used to maintain the user's collection. Remote catalog data is used to identify and provide information about supported minifigures.
-
-For the latest information about data practices, see the app's published Privacy Policy.
-
-## Building for Release
-
-Before creating a production build:
-
-1. Install dependencies.
-2. Verify the Expo SDK and native dependencies.
-3. Run TypeScript checks and fix errors.
-4. Test scanning on physical devices.
-5. Verify catalog synchronization.
-6. Test collection persistence.
-7. Test iOS and Android where applicable.
-8. Confirm the production Supabase configuration.
-9. Build using the project's configured EAS workflow.
-
-Useful commands:
-
-```bash
-npx expo doctor
-npx expo start
-```
-
-If EAS Build is configured:
-
-```bash
-npx eas build
-```
-
-## Testing Checklist
-
-Before releasing a new version:
-
-- [ ] App launches successfully
-- [ ] Camera permission flow works
-- [ ] Supported Data Matrix codes scan correctly
-- [ ] Unknown codes are handled gracefully
-- [ ] Identified minifigures display correctly
-- [ ] Adding a minifigure updates the collection
-- [ ] Removing a minifigure updates the collection
-- [ ] Collection data persists after restarting
-- [ ] Series browsing works
-- [ ] Search/filter functionality works
-- [ ] Catalog synchronization works
-- [ ] iOS safe-area/header layout is correct
-- [ ] Android layout and navigation are correct
+- [ ] App launches and catalog initializes successfully.
+- [ ] Camera permissions, scanning and unknown-code handling work.
+- [ ] Camera settings, flash, zoom and overlay dismissal work where supported.
+- [ ] Collection quantities, favorites and recent scans persist after restart.
+- [ ] Catalog browsing, filters and collection progress display correctly.
+- [ ] Catalog synchronization works with cached and updated data.
+- [ ] Published announcements display and refresh correctly; drafts remain hidden.
+- [ ] Notification registration, delivery and catalog refresh work on a physical device.
+- [ ] Advertising consent, privacy choices and banner placement work correctly.
+- [ ] Optional support purchase flow opens correctly.
+- [ ] About screen displays the installed application version.
+- [ ] Version-policy behavior and release configuration are correct.
+- [ ] TypeScript validation passes and temporary test data is removed.
+- [ ] Signed release build passes relevant physical-device regression tests.
 
 ## Roadmap
 
-Potential future improvements include:
+Potential future improvements include expanded verified Data Matrix coverage, additional series, enhanced scanning performance, improved collection statistics, collection backup options and evaluation of an iOS release. Roadmap items are not commitments or currently available features.
 
-- Expanded Data Matrix support
-- Additional LEGO minifigure series
-- Improved catalog discovery
-- More detailed collection statistics
-- Collection backup/synchronization
-- Improved duplicate tracking
-- Enhanced scanning performance
-- Additional collector-focused tools
+## Feedback and Support
 
-## Contributing
+For application support, bug reports or feature suggestions, visit the [official website](https://simoncodesomething.github.io/Scan-Minifigs/) or open a [GitHub issue](https://github.com/simonCodesSomething/Scan-Minifigs/issues).
 
-Scan-Minifigs is currently primarily developed as an independent project.
-
-If you find a bug or have a suggestion, open an issue with:
-
-- A clear description of the problem
-- Steps to reproduce it
-- Expected behavior
-- Actual behavior
-- Device/platform information
-- Relevant screenshots or logs, when appropriate
-
-Please do not include private credentials, API keys, or other sensitive information in issues.
+When reporting an issue, include the application version, device model, Android version, steps to reproduce the issue and relevant screenshots or sanitized logs. Do not include private credentials, push tokens or other sensitive information.
 
 ## Disclaimer
 
-LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse Scan-Minifigs.
-
-Scan-Minifigs is an independent, unofficial application created for collectors.
-
-LEGO® product names, trademarks, and other intellectual property remain the property of the LEGO Group.
-
-## License
-
-If the repository is intended to be distributed under an open-source license, add the chosen license here.
-
-If the project is not currently open source, replace this section with the appropriate proprietary-license notice.
-
-## Contact
-
-For app support, feedback, or business inquiries, use the contact information published with the Scan-Minifigs app.
+LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse Scan-Minifigs. Scan-Minifigs is an independent, unofficial application created for collectors. LEGO product names, trademarks and other intellectual property remain the property of their respective owners.
 
 ---
 
-**Scan-Minifigs** — Scan it. Find it. Collect it.
+**Scan-Minifigs — Scan it. Find it. Collect it.**
