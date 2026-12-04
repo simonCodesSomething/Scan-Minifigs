@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import AdBanner from "@/app/components/ads/adBanner";
 import { useCollectionStore } from "@/store/collectionStore";
@@ -15,17 +15,20 @@ import { router, useFocusEffect } from "expo-router";
 
 import {
   ActivityIndicator,
+  AppState,
   Image,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import type { ApplicationUpdate } from "@/models/applicationUpdate";
-import { fetchLatestApplicationUpdate } from "@/services/applicationUpdate";
+import { fetchApplicationUpdates } from "@/services/applicationUpdate";
 import { maybeRequestAppReview } from "@/services/appReview";
 
 function getCategoryLabel(category: ApplicationUpdate["category"]) {
@@ -66,8 +69,13 @@ export default function Index() {
 
   const favoritedFigures = favorites.length;
 
-  const [applicationUpdate, setApplicationUpdate] =
-    useState<ApplicationUpdate | null>(null);
+  const [applicationUpdates, setApplicationUpdates] =
+    useState<ApplicationUpdate[]>([]);
+
+  const [activeUpdate, setActiveUpdate] = useState(0);
+  const [carouselWidth, setCarouselWidth] = useState(0);
+  const updateScrollRef = useRef<ScrollView>(null);
+  const updateIdsRef = useRef("");
 
   const [updateLoading, setUpdateLoading] = useState(true);
 
@@ -87,39 +95,72 @@ export default function Index() {
     }, [minifiguresLoaded])
   );
 
-  useEffect(() => {
-    let isActive = true;
+  // Refresh announcements on Home focus and when returning to the app.
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+      let requestId = 0;
+      let previousAppState = AppState.currentState;
 
-    async function loadApplicationUpdate() {
-      try {
-        const update = await fetchLatestApplicationUpdate();
+      async function loadApplicationUpdates() {
+        const currentRequest = ++requestId;
 
-        if (isActive) {
-          setApplicationUpdate(update);
-          setUpdateError(false);
-        }
-      } catch (error) {
-        console.error(
-          "Failed to load application update:",
-          error
-        );
+        try {
+          const updates = await fetchApplicationUpdates(5);
 
-        if (isActive) {
-          setUpdateError(true);
-        }
-      } finally {
-        if (isActive) {
-          setUpdateLoading(false);
+          if (isActive && currentRequest === requestId) {
+            setApplicationUpdates(updates);
+            setUpdateError(false);
+
+            const updateIds = JSON.stringify(updates.map((update) => update.id));
+            if (updateIdsRef.current !== updateIds) {
+              updateIdsRef.current = updateIds;
+              setActiveUpdate(0);
+              updateScrollRef.current?.scrollTo({ x: 0, animated: false });
+            }
+          }
+        } catch (error) {
+          console.error("Failed to load application updates:", error);
+
+          if (isActive && currentRequest === requestId) {
+            setUpdateError(true);
+          }
+        } finally {
+          if (isActive && currentRequest === requestId) {
+            setUpdateLoading(false);
+          }
         }
       }
-    }
 
-    loadApplicationUpdate();
+      void loadApplicationUpdates();
 
-    return () => {
-      isActive = false;
-    };
-  }, []);
+      const subscription = AppState.addEventListener("change", (state) => {
+        if (
+          state === "active" &&
+          (previousAppState === "background" || previousAppState === "inactive")
+        ) {
+          void loadApplicationUpdates();
+        }
+        previousAppState = state;
+      });
+
+      return () => {
+        isActive = false;
+        subscription.remove();
+      };
+    }, [])
+  );
+
+  const handleUpdateScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!carouselWidth) return;
+    const page = Math.round(event.nativeEvent.contentOffset.x / carouselWidth);
+    setActiveUpdate(Math.max(0, Math.min(page, applicationUpdates.length - 1)));
+  };
+
+  const goToUpdate = (index: number) => {
+    updateScrollRef.current?.scrollTo({ x: index * carouselWidth, animated: true });
+    setActiveUpdate(index);
+  };
 
   /*
    * Number of unique minifigures
@@ -351,101 +392,120 @@ export default function Index() {
 
 
         {/* Application Updates */}
-
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>
-            Application Updates
-          </Text>
+          <View style={styles.updateSectionHeader}>
+            <Text style={[styles.sectionTitle, styles.updateSectionTitle]}>
+              Application Updates
+            </Text>
+            {applicationUpdates.length > 1 ? (
+              <Text style={styles.updateCounter}>
+                {activeUpdate + 1} / {applicationUpdates.length}
+              </Text>
+            ) : null}
+          </View>
 
-          <View
-            style={[
-              styles.placeholderCard,
-              {
-                alignItems: "flex-start",
-              },
-            ]}
-          >
-            {updateLoading ? (
+          {updateLoading ? (
+            <View style={[styles.placeholderCard, styles.updateLoadingRow]}>
+              <ActivityIndicator color="#FBBF24" />
+              <Text style={styles.updateStatusText}>
+                Loading application updates...
+              </Text>
+            </View>
+          ) : applicationUpdates.length === 0 ? (
+            <View style={styles.placeholderCard}>
+              <Text style={styles.placeholderText}>
+                {updateError
+                  ? "Application updates couldn't be loaded. Please try again later."
+                  : "No application updates available right now."}
+              </Text>
+            </View>
+          ) : (
+            <>
               <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 10,
+                onLayout={({ nativeEvent }) => {
+                  const width = nativeEvent.layout.width;
+                  if (width !== carouselWidth) {
+                    setCarouselWidth(width);
+                    setActiveUpdate(0);
+                    updateScrollRef.current?.scrollTo({ x: 0, animated: false });
+                  }
                 }}
               >
-                <ActivityIndicator color="#FBBF24" />
-
-                <Text style={styles.placeholderText}>
-                  Loading application update...
-                </Text>
-              </View>
-            ) : updateError ? (
-              <Text style={styles.placeholderText}>
-                Application updates couldn't be loaded.
-                Please try again later.
-              </Text>
-            ) : !applicationUpdate ? (
-              <Text style={styles.placeholderText}>
-                No application updates available right now.
-              </Text>
-            ) : (
-              <View style={{ width: "100%" }}>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    flexWrap: "wrap",
-                    gap: 8,
-                    marginBottom: 12,
-                  }}
-                >
-                  <View
-                    style={{
-                      backgroundColor: "#334155",
-                      paddingHorizontal: 10,
-                      paddingVertical: 5,
-                      borderRadius: 6,
-                    }}
+                {carouselWidth > 0 ? (
+                  <ScrollView
+                    ref={updateScrollRef}
+                    horizontal
+                    pagingEnabled
+                    nestedScrollEnabled
+                    directionalLockEnabled
+                    showsHorizontalScrollIndicator={false}
+                    onMomentumScrollEnd={handleUpdateScroll}
+                    onScrollEndDrag={handleUpdateScroll}
+                    scrollEnabled={applicationUpdates.length > 1}
+                    contentContainerStyle={styles.updateCarouselContent}
                   >
-                    <Text
-                      style={{
-                        color: "#FBBF24",
-                        fontSize: 11,
-                        fontWeight: "700",
-                        letterSpacing: 0.5,
-                      }}
-                    >
-                      {getCategoryLabel(
-                        applicationUpdate.category
-                      )}
-                    </Text>
-                  </View>
-                </View>
+                {applicationUpdates.map((update) => {
+                  const publishedDate = new Date(update.published_at);
+                  const dateLabel = Number.isNaN(publishedDate.getTime())
+                    ? ""
+                    : publishedDate.toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      });
 
-                <Text
-                  style={{
-                    color: "#F8FAFC",
-                    fontSize: 17,
-                    fontWeight: "700",
-                    marginBottom: 8,
-                  }}
-                >
-                  {applicationUpdate.title}
-                </Text>
-
-                <Text
-                  style={{
-                    color: "#CBD5E1",
-                    fontSize: 14,
-                    lineHeight: 21,
-                  }}
-                >
-                  {applicationUpdate.description}
-                </Text>
+                  return (
+                    <View key={update.id} style={[styles.updatePage, { width: carouselWidth }]}>
+                    <View style={styles.updateCard}>
+                      <View style={styles.updateHeader}>
+                        <View style={styles.updateCategoryBadge}>
+                          <Text style={styles.updateCategoryText}>
+                            {getCategoryLabel(update.category)}
+                          </Text>
+                        </View>
+                        {dateLabel ? (
+                          <Text style={styles.updateDate}>{dateLabel}</Text>
+                        ) : null}
+                      </View>
+                      <Text style={styles.updateTitle}>{update.title}</Text>
+                      <Text style={styles.updateDescription}>
+                        {update.description}
+                      </Text>
+                    </View>
+                    </View>
+                  );
+                })}
+                  </ScrollView>
+                ) : null}
               </View>
-            )}
-          </View>
+
+              {applicationUpdates.length > 1 ? (
+                <View style={styles.updatePagination}>
+                  {applicationUpdates.map((update, index) => (
+                    <TouchableOpacity
+                      key={update.id}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Show update ${index + 1} of ${applicationUpdates.length}`}
+                      accessibilityState={{ selected: activeUpdate === index }}
+                      onPress={() => goToUpdate(index)}
+                      style={styles.updateDotButton}
+                    >
+                      <View style={[
+                        styles.updateDot,
+                        activeUpdate === index && styles.updateDotActive,
+                      ]} />
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              ) : null}
+
+              {updateError ? (
+                <Text style={styles.updateRefreshNotice}>
+                  Unable to refresh. Showing previously loaded updates.
+                </Text>
+              ) : null}
+            </>
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>

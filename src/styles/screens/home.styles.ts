@@ -12,31 +12,26 @@ export const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.lg,
   },
-
   content: {
     flexGrow: 1,
     paddingTop: spacing.md,
     paddingBottom: 0,
   },
-
   // Header
   header: {
     marginBottom: spacing.lg,
   },
-
   title: {
     fontSize: 30,
     fontWeight: "800",
     color: colors.textOnDark,
   },
-
   subtitle: {
     marginTop: spacing.xs,
     fontSize: 17,
     lineHeight: 24,
     color: colors.textSecondaryOnDark,
   },
-
   // Scan Card
   scanCard: {
     backgroundColor: colors.surfaceDark,
@@ -46,17 +41,14 @@ export const styles = StyleSheet.create({
     borderWidth: theme.borderWidth.thin,
     borderColor: colors.borderDark,
   },
-
   scanCardContent: {
     flexDirection: "row",
     alignItems: "center",
   },
-
   scanHeader: {
     flexDirection: "row",
     alignItems: "center",
   },
-
   scanIconContainer: {
     width: 60,
     height: 60,
@@ -66,7 +58,6 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     position: "relative",
   },
-
   scanIconBadge: {
     position: "absolute",
     right: -4,
@@ -80,25 +71,21 @@ export const styles = StyleSheet.create({
     borderWidth: theme.borderWidth.medium,
     borderColor: colors.surfaceDark,
   },
-
   scanTextContainer: {
     flex: 1,
     marginLeft: spacing.md + 2,
   },
-
   scanTitle: {
     ...typography.subheading,
     color: colors.textOnDark,
     marginBottom: spacing.xs,
   },
-
   scanSubtitle: {
     fontSize: 14,
     lineHeight: 19,
     color: colors.textMutedOnDark,
     paddingRight: spacing.sm,
   },
-
   scanArrow: {
     width: 40,
     height: 40,
@@ -107,13 +94,11 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   scanButtonText: {
     ...typography.bodyBold,
     color: colors.white,
     marginLeft: spacing.sm,
   },
-
   scanAction: {
     height: 46,
     marginTop: spacing.lg,
@@ -123,37 +108,31 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   scanActionText: {
     marginLeft: spacing.sm,
     ...typography.captionBold,
     color: colors.textOnPrimary,
   },
-
   // Sections
   section: {
     marginBottom: spacing.xxl,
   },
-
   sectionTitle: {
     ...typography.heading,
     color: colors.textOnDark,
     marginBottom: spacing.md + 2,
   },
-
   // Placeholder
   placeholderCard: {
     backgroundColor: colors.surfaceCardDark,
     borderRadius: theme.radius.xl,
     padding: spacing.xl,
   },
-
   placeholderText: {
     color: colors.textLightOnDark,
     ...typography.body,
     textAlign: "center",
   },
-
   // Collection Progress
   progressCard: {
     backgroundColor: colors.surfaceCardDark,
@@ -161,20 +140,17 @@ export const styles = StyleSheet.create({
     padding: spacing.xxl - 2,
     alignItems: "center",
   },
-
   progressNumber: {
     color: colors.primary,
     fontSize: 46,
     fontWeight: "800",
   },
-
   progressLabel: {
     color: colors.textLightOnDark,
     marginTop: spacing.sm,
     marginBottom: spacing.xl,
     fontSize: 17,
   },
-
   progressBackground: {
     width: "100%",
     height: 10,
@@ -182,20 +158,17 @@ export const styles = StyleSheet.create({
     borderRadius: theme.radius.round,
     overflow: "hidden",
   },
-
   progressFill: {
     width: "42%",
     height: "100%",
     backgroundColor: colors.success,
     borderRadius: theme.radius.round,
   },
-
   progressPercent: {
     color: colors.textSecondaryOnDark,
     marginTop: spacing.md,
     fontWeight: "600",
   },
-
   // Recent Discoveries
   recentCard: {
     flexDirection: "row",
@@ -205,7 +178,6 @@ export const styles = StyleSheet.create({
     borderRadius: theme.radius.md,
     marginBottom: spacing.sm + 2,
   },
-
   recentImage: {
     width: 54,
     height: 54,
@@ -213,35 +185,29 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.white,
     borderRadius: theme.radius.sm,
   },
-
   recentInfo: {
     flex: 1,
     marginLeft: spacing.md,
   },
-
   recentName: {
     color: colors.textOnDark,
     ...typography.bodyBold,
   },
-
   recentSeries: {
     color: colors.textSecondaryOnDark,
     marginTop: 2,
   },
-
   recentQuantity: {
     color: colors.primary,
     fontSize: 20,
     fontWeight: "700",
   },
-
   progressDivider: {
     height: 1,
     width: "100%",
     backgroundColor: colors.borderDark,
     marginTop: spacing.md,
   },
-
   favoritesCount: {
     flexDirection: "row",
     alignItems: "center",
@@ -249,10 +215,114 @@ export const styles = StyleSheet.create({
     marginTop: spacing.md,
     gap: spacing.sm,
   },
-
   favoritesCountText: {
     color: colors.textLightOnDark,
     fontSize: 14,
     fontWeight: "600",
+  },
+
+  // Application Updates
+  updateSectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.sm,
+    marginBottom: spacing.md + 2,
+  },
+  updateSectionTitle: {
+    flex: 1,
+    marginBottom: 0,
+  },
+  updateCounter: {
+    color: colors.textSecondaryOnDark,
+    fontSize: 12,
+    fontWeight: "600",
+  },
+  updateCarouselContent: {
+    alignItems: "stretch",
+  },
+  updatePage: {
+    alignSelf: "stretch",
+  },
+  updateCard: {
+    flex: 1,
+    backgroundColor: colors.surfaceCardDark,
+    borderRadius: theme.radius.xl,
+    padding: spacing.xl,
+  },
+  updateHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: spacing.sm,
+    marginBottom: 12,
+  },
+  updateCategoryBadge: {
+    backgroundColor: "#334155",
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 6,
+  },
+  updateCategoryText: {
+    color: colors.primary,
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 0.5,
+  },
+  updateDate: {
+    color: colors.textSecondaryOnDark,
+    fontSize: 12,
+  },
+  updateTitle: {
+    color: colors.textOnDark,
+    fontSize: 17,
+    fontWeight: "700",
+    marginBottom: 8,
+  },
+  updateDescription: {
+    color: colors.textLightOnDark,
+    fontSize: 14,
+    lineHeight: 21,
+  },
+  updatePagination: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: spacing.sm,
+  },
+  updateDotButton: {
+    minWidth: 32,
+    minHeight: 44,
+    paddingHorizontal: 6,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  updateDot: {
+    width: 7,
+    height: 7,
+    borderRadius: theme.radius.round,
+    backgroundColor: colors.borderDark,
+  },
+  updateDotActive: {
+    width: 20,
+    backgroundColor: colors.primary,
+  },
+  updateLoadingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+  },
+  updateStatusText: {
+    flex: 1,
+    color: colors.textLightOnDark,
+    ...typography.body,
+  },
+  updateRefreshNotice: {
+    color: colors.textSecondaryOnDark,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: spacing.sm,
+    textAlign: "center",
   },
 });

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Scan-Minifigs",
     "slug": "scan-minifigs",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "scanminifigs",
@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.simonreact.scanminifigs"
     },
     "android": {
-      "versionCode": 27,
+      "versionCode": 28,
       "googleServicesFile": "./google-services.json",
       "permissions": ["com.google.android.gms.permission.AD_ID"],
       "adaptiveIcon": {
