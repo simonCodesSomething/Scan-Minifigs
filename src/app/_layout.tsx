@@ -6,17 +6,30 @@ import {
 } from "@/services/appVersionService";
 import { useMinifigureStore } from "@/store/minifigureStore";
 
+import { registerForPushNotifications } from "@/services/notificationService";
+import * as Notifications from "expo-notifications";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { AppState } from "react-native";
-import { AdsConsent, MobileAds } from "react-native-google-mobile-ads";
+import {
+  AdsConsent,
+  MobileAds,
+} from "react-native-google-mobile-ads";
 
 // Keep the native splash screen visible while the app initializes.
 SplashScreen.preventAutoHideAsync();
 
 // Prevent duplicate SDK initialization.
 let adsInitializationPromise: Promise<unknown> | null = null;
+
+// Limit routine catalog checks when returning from the background.
+const CATALOG_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
 async function initializeAdsWithConsent() {
   let canRequestAds = false;
@@ -41,7 +54,9 @@ async function initializeAdsWithConsent() {
   }
 
   if (!canRequestAds) {
-    console.log("Ads not initialized: consent does not permit ad requests.");
+    console.log(
+      "Ads not initialized: consent does not permit ad requests.",
+    );
     return;
   }
 
@@ -53,7 +68,10 @@ async function initializeAdsWithConsent() {
     await adsInitializationPromise;
     console.log("Google Mobile Ads initialized.");
   } catch (error) {
-    console.error("Failed to initialize Google Mobile Ads:", error);
+    console.error(
+      "Failed to initialize Google Mobile Ads:",
+      error,
+    );
   }
 }
 
@@ -70,13 +88,28 @@ export default function RootLayout() {
   const versionCheckInProgress = useRef(false);
   const versionCheckSequence = useRef(0);
 
+  // Catalog refresh tracking.
+  const catalogRefreshInProgress = useRef(false);
+  const lastCatalogCheckAt = useRef(0);
+  const pendingCatalogRefresh = useRef(false);
+
+  // Prevent processing the same notification twice.
+  const handledNotifications = useRef(
+    new Set<string>(),
+  );
+
+  const previousAppState = useRef(
+    AppState.currentState,
+  );
+
   // Check the minimum supported app version.
-  const refreshAppVersion = async () => {
+  const refreshAppVersion = useCallback(async () => {
     if (versionCheckInProgress.current) {
       return;
     }
 
     versionCheckInProgress.current = true;
+
     const sequence = ++versionCheckSequence.current;
 
     try {
@@ -85,21 +118,127 @@ export default function RootLayout() {
       if (sequence === versionCheckSequence.current) {
         setVersionResult(result);
       }
+    } catch (error) {
+      console.warn(
+        "Failed to check app version:",
+        error,
+      );
     } finally {
       versionCheckInProgress.current = false;
     }
-  };
+  }, []);
 
+  // Refresh the catalog using the existing store and cache.
+  const refreshCatalog = useCallback(
+    async (
+      reason: string,
+      force = false,
+    ): Promise<void> => {
+      if (versionResult?.updateRequired) {
+        return;
+      }
+
+      if (catalogRefreshInProgress.current) {
+        if (force) {
+          pendingCatalogRefresh.current = true;
+        }
+
+        console.log(
+          "[Catalog] Refresh already in progress.",
+        );
+
+        return;
+      }
+
+      if (useMinifigureStore.getState().loading) {
+        console.log(
+          "[Catalog] Catalog store is already loading.",
+        );
+
+        return;
+      }
+
+      const now = Date.now();
+
+      const timeSinceLastCheck =
+        now - lastCatalogCheckAt.current;
+
+      if (
+        !force &&
+        timeSinceLastCheck >= 0 &&
+        timeSinceLastCheck <
+          CATALOG_REFRESH_INTERVAL_MS
+      ) {
+        console.log(
+          "[Catalog] Refresh skipped: cooldown active.",
+        );
+
+        return;
+      }
+
+      catalogRefreshInProgress.current = true;
+
+      try {
+        do {
+          pendingCatalogRefresh.current = false;
+
+          lastCatalogCheckAt.current = Date.now();
+
+          console.log(
+            `[Catalog] Refresh requested: ${reason}`,
+          );
+
+          await loadMinifigures();
+
+          const catalogError =
+            useMinifigureStore.getState().error;
+
+          if (catalogError) {
+            console.warn(
+              "[Catalog] Refresh failed. Keeping cached catalog.",
+            );
+          } else {
+            console.log(
+              "[Catalog] Refresh check completed.",
+            );
+          }
+        } while (pendingCatalogRefresh.current);
+      } catch (error) {
+        console.warn(
+          "[Catalog] Refresh failed:",
+          error,
+        );
+      } finally {
+        catalogRefreshInProgress.current = false;
+      }
+    },
+    [
+      loadMinifigures,
+      versionResult?.updateRequired,
+    ],
+  );
+
+  // Initial application setup.
   useEffect(() => {
     let isActive = true;
 
     async function prepare() {
       try {
         await Promise.all([
-          loadMinifigures().catch((error) => {
-            console.error("Failed to load minifigures:", error);
-          }),
+          loadMinifigures()
+            .catch((error) => {
+              console.error(
+                "Failed to load minifigures:",
+                error,
+              );
+            })
+            .finally(() => {
+              lastCatalogCheckAt.current =
+                Date.now();
+            }),
+
           initializeAdsWithConsent(),
+
           refreshAppVersion(),
         ]);
       } finally {
@@ -109,21 +248,46 @@ export default function RootLayout() {
       }
     }
 
-    prepare();
+    void prepare();
 
     return () => {
       isActive = false;
       versionCheckSequence.current += 1;
     };
-  }, [loadMinifigures]);
+  }, [
+    loadMinifigures,
+    refreshAppVersion,
+  ]);
 
-  // Recheck when returning from Google Play or the App Store.
+  // Recheck the app version and catalog when returning
+  // from the background.
   useEffect(() => {
     const subscription = AppState.addEventListener(
       "change",
       (nextState) => {
-        if (nextState === "active" && isReady) {
-          refreshAppVersion();
+        console.log(
+          "[AppState] State changed:",
+          previousAppState.current,
+          "->",
+          nextState,
+        );
+
+        const wasInBackground =
+          previousAppState.current === "background" ||
+          previousAppState.current === "inactive";
+
+        previousAppState.current = nextState;
+
+        if (
+          nextState === "active" &&
+          wasInBackground &&
+          isReady
+        ) {
+          void refreshAppVersion();
+
+          if (!versionResult?.updateRequired) {
+            void refreshCatalog("app_resume");
+          }
         }
       },
     );
@@ -131,13 +295,178 @@ export default function RootLayout() {
     return () => {
       subscription.remove();
     };
-  }, [isReady]);
+  }, [
+    isReady,
+    versionResult?.updateRequired,
+    refreshAppVersion,
+    refreshCatalog,
+  ]);
 
+  // Handle catalog notifications received or opened.
+  useEffect(() => {
+    if (
+      !isReady ||
+      versionResult?.updateRequired
+    ) {
+      return;
+    }
+
+    let isActive = true;
+
+    const handleCatalogNotification = (
+      notification: Notifications.Notification,
+      reason: string,
+    ) => {
+      if (!isActive) {
+        return;
+      }
+
+      const request = notification.request;
+      const data = request.content.data;
+
+      // Ignore isolated test notifications and unrelated pushes.
+      if (data?.type !== "catalog_update") {
+        console.log(
+          "[Notifications] Non-catalog notification ignored.",
+        );
+
+        return;
+      }
+
+      const notificationId =
+        typeof data?.notificationId === "string" &&
+        data.notificationId.length > 0
+          ? data.notificationId
+          : request.identifier;
+
+      // A notification may be received and subsequently opened.
+      // Avoid performing two refreshes for the same notification.
+      if (
+        handledNotifications.current.has(
+          notificationId,
+        )
+      ) {
+        console.log(
+          "[Notifications] Catalog notification already handled.",
+          notificationId,
+        );
+
+        return;
+      }
+
+      // Keep the in-memory history bounded.
+      if (
+        handledNotifications.current.size >= 100
+      ) {
+        const oldestId =
+          handledNotifications.current.values()
+            .next().value;
+
+        if (oldestId !== undefined) {
+          handledNotifications.current.delete(
+            oldestId,
+          );
+        }
+      }
+
+      handledNotifications.current.add(
+        notificationId,
+      );
+
+      console.log(
+        `[Notifications] Catalog update: ${reason}`,
+        notificationId,
+      );
+
+      // Actual catalog notifications bypass the cooldown.
+      void refreshCatalog(reason, true);
+    };
+
+    // Notification received while the app is running.
+    const receivedSubscription =
+      Notifications.addNotificationReceivedListener(
+        (notification) => {
+          handleCatalogNotification(
+            notification,
+            "notification_received",
+          );
+        },
+      );
+
+    const handleNotificationResponse = (
+      response: Notifications.NotificationResponse,
+    ) => {
+      handleCatalogNotification(
+        response.notification,
+        "notification_opened",
+      );
+
+      // Avoid handling an old response on subsequent launches.
+      void Notifications
+        .clearLastNotificationResponseAsync()
+        .catch((error) => {
+          console.warn(
+            "[Notifications] Failed to clear notification response:",
+            error,
+          );
+        });
+    };
+
+    // User taps a notification.
+    const responseSubscription =
+      Notifications.addNotificationResponseReceivedListener(
+        handleNotificationResponse,
+      );
+
+    // Handle notifications that opened a previously closed app.
+    void Notifications
+      .getLastNotificationResponseAsync()
+      .then((response) => {
+        if (!isActive || !response) {
+          return;
+        }
+
+        handleNotificationResponse(response);
+      })
+      .catch((error) => {
+        console.warn(
+          "[Notifications] Failed to read initial response:",
+          error,
+        );
+      });
+
+    return () => {
+      isActive = false;
+      receivedSubscription.remove();
+      responseSubscription.remove();
+    };
+  }, [
+    isReady,
+    versionResult?.updateRequired,
+    refreshCatalog,
+  ]);
+
+  // Hide the splash screen after initialization.
   useEffect(() => {
     if (isReady) {
-      SplashScreen.hideAsync();
+      void SplashScreen.hideAsync();
     }
   }, [isReady]);
+
+  // Register push notifications in development and production.
+  useEffect(() => {
+    if (
+      !isReady ||
+      versionResult?.updateRequired
+    ) {
+      return;
+    }
+
+    void registerForPushNotifications();
+  }, [
+    isReady,
+    versionResult?.updateRequired,
+  ]);
 
   // Don't render the app until initialization is complete.
   if (!isReady) {

@@ -1,13 +1,13 @@
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL!;
-const SUPABASE_ANON_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
 export async function getSeries() {
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/series?status=eq.available&select=*`,
     {
       headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        apikey: SUPABASE_PUBLISHABLE_KEY,
         Accept: "application/json",
       },
     },
@@ -25,8 +25,7 @@ export async function getSeriesById(id: string) {
     `${SUPABASE_URL}/rest/v1/series?id=eq.${encodeURIComponent(id)}&select=*`,
     {
       headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        apikey: SUPABASE_PUBLISHABLE_KEY,
         Accept: "application/json",
       },
     },
@@ -38,7 +37,7 @@ export async function getSeriesById(id: string) {
 
   const data = await response.json();
 
-  // REST returns an array, so return the first match
+  // REST returns an array, so return the first match.
   return data.length > 0 ? data[0] : null;
 }
 
@@ -48,8 +47,7 @@ export async function getMinifigureCount(): Promise<number> {
     {
       method: "HEAD",
       headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        apikey: SUPABASE_PUBLISHABLE_KEY,
         Prefer: "count=exact",
       },
     },

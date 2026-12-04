@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#061426" />
     <meta
       name="description"
-      content="Privacy Policy for Scan-Minifigs: camera access, collections, Supabase, ads, and optional purchases."
+      content="Privacy Policy for Scan-Minifigs: camera access, collections, Supabase, push notifications, ads, and optional purchases."
     />
     <title>Privacy Policy | Scan-Minifigs</title>
     <link rel="icon" href="../assets/app-icon.png" />
@@ -49,7 +49,7 @@
               We aim to collect and process only the information necessary to
               operate and improve the app.
             </p>
-            <p class="updated">Last updated: November 17, 2026</p>
+            <p class="updated">Last updated: December 3, 2026</p>
           </div>
           <section class="section">
             <h2>Information We Collect</h2>
@@ -125,6 +125,57 @@
             </div>
           </section>
           <section class="section">
+            <h2>Push Notifications</h2>
+            <div class="card">
+              <p>
+                Scan-Minifigs offers optional notifications about catalog
+                updates, new sets, and scanning codes. Notifications are not
+                required to use the app's core features.
+              </p>
+              <p>
+                To register and deliver notifications, the app sends an Expo
+                push token, a randomly generated installation identifier, device
+                platform, app version, and registration status to our Supabase
+                backend. Registration and last-seen timestamps are also stored.
+                These identifiers distinguish app installations without
+                requiring a user account.
+              </p>
+              <p>
+                A randomly generated installation secret authenticates
+                registration changes. It is stored in secure device storage and
+                transmitted over HTTPS for verification; the backend stores a
+                cryptographic hash of the secret. Short-lived recovery
+                challenges may be used to verify ownership of an existing push
+                token when installation credentials change.
+              </p>
+              <p>
+                Notifications are delivered using Expo Push Service and Firebase
+                Cloud Messaging on Android, or Apple Push Notification service
+                where iOS notifications are supported. These services process
+                notification delivery identifiers and message data to route
+                notifications to your device.
+              </p>
+              <p>
+                Notification registration records may be retained while needed
+                for delivery and maintenance. Tokens reported as no longer
+                registered may be removed. Delivery receipt records are removed
+                after processing or scheduled expiration cleanup. Recovery
+                challenges become eligible for daily cleanup after 24 hours, and
+                registration and recovery rate-limit records after seven days.
+                Cleanup may occur later than these thresholds depending on the
+                scheduled job and its successful execution.
+              </p>
+              <p>
+                You can decline notification permission or change it in your
+                device settings at any time. Turning notifications off does not
+                automatically delete your existing server-side registration.
+                Uninstalling the app may also leave a registration until it is
+                removed during maintenance. You may contact the developer to
+                request deletion of your notification registration information.
+              </p>
+            </div>
+          </section>
+          <section class="section">
             <h2>Information We Do Not Collect</h2>
             <div class="card">
               <p>
@@ -166,6 +217,8 @@
                   The app may retrieve updated catalog information from our
                   Supabase backend so that supported Minifigures and Data Matrix
                   mappings can be updated without requiring a new app release.
+                  Push notifications may alert users to these updates and
+                  trigger a catalog refresh.
                 </p>
               </div>
             </div>
@@ -179,7 +232,8 @@
               </p>
               <p>
                 This local information is used to preserve your collection
-                between app sessions.
+                between app sessions. Installation credentials and notification
+                registration state are also stored in secure device storage.
               </p>
               <p>
                 Deleting the app or clearing its stored data may permanently
@@ -188,7 +242,8 @@
               <p>
                 Removing collection entries or clearing app data affects locally
                 stored information; it does not automatically delete information
-                processed independently by advertising or payment providers.
+                processed independently by advertising or payment providers, or
+                notification registrations stored on our backend.
               </p>
             </div>
           </section>
@@ -200,10 +255,12 @@
                 the app.
               </p>
               <p>
-                These services may include Supabase for application data
-                hosting, Google Mobile Ads for advertising, and Google Play
-                services for app distribution and processing optional in-app
-                support purchases.
+                These services may include Supabase for application data hosting
+                and notification registration, Expo Push Service and Firebase
+                Cloud Messaging for notification delivery (and Apple Push
+                Notification service where supported), Google Mobile Ads for
+                advertising, and Google Play services for app distribution and
+                processing optional in-app support purchases.
               </p>
               <p>
                 Google Play may process transaction and billing information when
@@ -380,6 +437,11 @@
                 available.
               </p>
               <p>
+                You can manage notification permissions in your device settings.
+                Declining or disabling notifications does not prevent use of the
+                core scanning, collection, or browsing features.
+              </p>
+              <p>
                 You can also choose whether to make an optional support purchase
                 through Google Play.
               </p>
@@ -405,7 +467,10 @@
                 This Privacy Policy may be updated from time to time as the app,
                 its services, or applicable requirements change.
               </p>
-              <p>The updated policy will be made available within the app.</p>
+              <p>
+                The updated policy will be made available within the app and on
+                this website.
+              </p>
             </div>
           </section>
           <section class="section">
@@ -413,12 +478,20 @@
             <div class="card">
               <p>
                 If you have questions about this Privacy Policy or how
-                Scan-Minifigs handles information, please contact us at:
+                Scan-Minifigs handles information, or wish to request deletion
+                of notification registration information, please contact us at:
               </p>
               <p>
                 <a href="mailto:developersims@icloud.com">
                   developersims@icloud.com
                 </a>
+              </p>
+              <p>
+                We may need additional information to identify the relevant
+                registration and verify a deletion request. If you continue
+                using notifications, the app may register again. Information
+                processed independently by third-party services is subject to
+                their respective privacy and retention practices.
               </p>
             </div>
           </section>

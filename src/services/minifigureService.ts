@@ -1,7 +1,8 @@
 import { Minifigure } from "@/models/minifigure";
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const SUPABASE_ANON_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 const MINIFIGURE_TABLE = "minifigures";
 const DATA_MATRIX_TABLE = "minifigures_codes";
@@ -27,13 +28,12 @@ type SupabaseMinifigureRow = {
 };
 
 function getSupabaseHeaders() {
-  if (!SUPABASE_ANON_KEY) {
-    throw new Error("EXPO_PUBLIC_SUPABASE_ANON_KEY is not configured.");
+  if (!SUPABASE_PUBLISHABLE_KEY) {
+    throw new Error("EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY is not configured.");
   }
 
   return {
-    apikey: SUPABASE_ANON_KEY,
-    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    apikey: SUPABASE_PUBLISHABLE_KEY,
     "Content-Type": "application/json",
     Accept: "application/json",
   };
@@ -180,8 +180,8 @@ export async function fetchMinifigureCatalog(): Promise<MinifigureCatalog> {
     throw new Error("EXPO_PUBLIC_SUPABASE_URL is not configured.");
   }
 
-  if (!SUPABASE_ANON_KEY) {
-    throw new Error("EXPO_PUBLIC_SUPABASE_ANON_KEY is not configured.");
+  if (!SUPABASE_PUBLISHABLE_KEY) {
+    throw new Error("EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY is not configured.");
   }
 
   const [minifigures, allMappings] = await Promise.all([

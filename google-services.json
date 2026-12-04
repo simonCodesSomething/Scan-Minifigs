@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1003709221381",
+    "project_id": "scan-minifigs",
+    "storage_bucket": "scan-minifigs.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1003709221381:android:db3dbd1806b945c1f96a6c",
+        "android_client_info": {
+          "package_name": "com.simonreact.scanminifigs"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCp582RgUL8wD2hrmhF5xYgJ0AOx5SnfwY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

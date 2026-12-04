@@ -2,7 +2,8 @@ import * as Application from "expo-application";
 import { Platform } from "react-native";
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const SUPABASE_ANON_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 export type AppVersionPolicy = {
   platform: "android" | "ios";
@@ -46,7 +47,7 @@ export async function checkAppVersion(): Promise<AppVersionCheckResult> {
     storeUrl: null,
   };
 
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     console.warn("[AppVersion] Supabase configuration missing.");
     return defaultResult;
   }
@@ -60,8 +61,7 @@ export async function checkAppVersion(): Promise<AppVersionCheckResult> {
       `${SUPABASE_URL}/rest/v1/app_version_policy?platform=eq.${Platform.OS}&select=*`,
       {
         headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          apikey: SUPABASE_PUBLISHABLE_KEY,
           Accept: "application/json",
         },
       },

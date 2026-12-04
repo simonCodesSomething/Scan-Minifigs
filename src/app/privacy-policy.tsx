@@ -145,7 +145,7 @@ export default function PrivacyPolicyScreen() {
           </Text>
 
           <Text style={styles.cardText}>
-            Last updated: November 4, 2026
+            Last updated: December 3, 2026
           </Text>
         </View>
 
@@ -247,6 +247,65 @@ export default function PrivacyPolicyScreen() {
           </View>
         </View>
 
+        {/* Push Notifications */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Push Notifications</Text>
+
+          <View style={styles.card}>
+            <Text style={styles.cardText}>
+              Scan Minifigs offers optional notifications about catalog
+              updates, new sets, and scanning codes. Notifications are
+              not required to use the app's core features.
+            </Text>
+
+            <Text style={styles.cardText}>
+              To register and deliver notifications, the app sends an Expo
+              push token, a randomly generated installation identifier,
+              device platform, app version, and registration status to
+              our Supabase backend. Registration and last-seen timestamps
+              are also stored. These identifiers distinguish app
+              installations without requiring a user account.
+            </Text>
+
+            <Text style={styles.cardText}>
+              The app uses a randomly generated installation secret to
+              authenticate registration changes. The secret is stored in
+              secure device storage and transmitted over HTTPS for
+              verification; the backend stores a cryptographic hash of
+              the secret. Short-lived recovery challenges may be used to
+              verify ownership of an existing push token when installation
+              credentials change.
+            </Text>
+
+            <Text style={styles.cardText}>
+              Notifications are delivered using Expo Push Service and
+              Firebase Cloud Messaging on Android, or Apple Push
+              Notification service where iOS notifications are supported.
+              These services process notification delivery identifiers and
+              message data to route notifications to your device.
+            </Text>
+
+            <Text style={styles.cardText}>
+              Notification registration records may be retained while
+              needed for delivery and maintenance. Tokens reported as no
+              longer registered may be removed. Recovery challenges and
+              delivery receipt records are scheduled for cleanup after
+              approximately 24 hours, and registration and recovery
+              rate-limit records after approximately seven days.
+            </Text>
+
+            <Text style={styles.cardText}>
+              You can decline notification permission or change it in
+              your device settings at any time. Turning notifications off
+              does not automatically delete your existing server-side
+              registration. Uninstalling the app may also leave a
+              registration until it is removed during maintenance.
+              You may contact the developer to request deletion of your
+              notification registration information.
+            </Text>
+          </View>
+        </View>
+
         {/* Information We Do Not Collect */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
@@ -332,6 +391,11 @@ export default function PrivacyPolicyScreen() {
             </Text>
 
             <Text style={styles.cardText}>
+              Notification installation credentials, registration cache,
+              and retry information are stored using secure device storage.
+            </Text>
+
+            <Text style={styles.cardText}>
               Deleting the app or clearing its stored data may
               permanently remove locally stored collection
               information.
@@ -353,8 +417,10 @@ export default function PrivacyPolicyScreen() {
 
             <Text style={styles.cardText}>
               These services may include Supabase for application
-              data hosting, Google Mobile Ads for advertising, and
-              Google Play or Apple services for app distribution
+              data hosting and notification registration, Expo and Firebase
+              Cloud Messaging for notification delivery (and Apple Push
+              Notification service where supported), Google Mobile Ads
+              for advertising, and Google Play or Apple services for app distribution
               and processing optional in-app support purchases.
             </Text>
 
@@ -583,6 +649,12 @@ export default function PrivacyPolicyScreen() {
             </Text>
 
             <Text style={styles.cardText}>
+              You can manage notification permissions in your device
+              settings. Disabling notifications does not affect core
+              scanning, collection, or browsing features.
+            </Text>
+
+            <Text style={styles.cardText}>
               You can also choose whether to make an optional
               support purchase through the applicable app store.
               Support is not required to use the app's core
@@ -663,8 +735,9 @@ export default function PrivacyPolicyScreen() {
             <Text style={styles.cardText}>
               If you have questions about this Privacy Policy or
               how Scan Minifigs handles information, please
-              contact the developer through the contact information
-              provided with the app.
+              contact the developer at developersims@icloud.com. You may
+              also use this address to request deletion of information
+              associated with your notification registration.
             </Text>
           </View>
         </View>

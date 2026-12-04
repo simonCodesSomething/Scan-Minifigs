@@ -1,9 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
+import * as Application from "expo-application";
 import { useIAP } from "expo-iap";
 import * as MailComposer from "expo-mail-composer";
 import { router } from "expo-router";
+import { useEffect, useState } from "react";
 import {
   Alert,
+  AppState,
   Linking,
   Platform,
   Pressable,
@@ -13,9 +16,45 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import {
+  getNotificationSettingsStatus,
+  openNotificationSettings,
+  registerForPushNotifications,
+} from "@/services/notificationService";
 import { styles } from "@/styles/screens/about.styles";
 
 export default function AboutScreen() {
+  const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    const load = async (resumed = false) => {
+      try {
+        const enabled = await getNotificationSettingsStatus();
+        if (mounted) setNotificationsEnabled(enabled);
+        // Register newly authorized devices after returning from settings.
+        if (resumed && enabled) void registerForPushNotifications();
+      } catch {
+        if (mounted) setNotificationsEnabled(null);
+      }
+    };
+    void load();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") void load(true);
+    });
+    return () => {
+      mounted = false;
+      subscription.remove();
+    };
+  }, []);
+
+  const handleNotificationSettings = async () => {
+    try {
+      await openNotificationSettings();
+    } catch {
+      Alert.alert("Unable to Open Settings", "Open your device settings to manage Scan Minifigs notifications.");
+    }
+  };
 
   const SUPPORT_PRODUCT_ID = "support_scan_minifigs_199";
 
@@ -58,29 +97,6 @@ const handleSupport = async () => {
     console.error("Support purchase failed:", error);
   }
 };
-
-  const handleRateApp = async () => {
-    if (Platform.OS !== "android") {
-      Alert.alert(
-        "Not Available Yet",
-        "The App Store review link will be added when Scan Minifigs is available on iOS."
-      );
-      return;
-    }
-
-    const storeUrl =
-      "https://play.google.com/store/apps/details?id=com.simonreact.scanminifigs";
-
-    try {
-      await Linking.openURL(storeUrl);
-    } catch (error) {
-      console.error("Unable to open Google Play:", error);
-      Alert.alert(
-        "Unable to Open Google Play",
-        "Please open Google Play and search for Scan Minifigs to leave a review."
-      );
-    }
-  };
 
   const handleReportCode = async () => {
     const email = "developersims@icloud.com";
@@ -171,27 +187,25 @@ const handleSupport = async () => {
           </Pressable>
         </View>
 
-        {/* App Information */}
-        <View style={styles.card}>
-          <View style={styles.iconContainer}>
-            <Ionicons
-              name="scan-outline"
-              size={32}
-              color="#FBBF24"
-            />
+        {/* App Overview */}
+        <View style={[styles.card, { flexDirection: "column", alignItems: "center" }]}>
+          <View style={{ width: "100%", flexDirection: "row", justifyContent: "center", marginBottom: 12 }}>
+            <View style={[styles.iconContainer, { alignSelf: "center", margin: 0, marginLeft: 0, marginRight: 0, marginBottom: 0 }]}>
+              <Ionicons name="scan-outline" size={32} color="#FBBF24" />
+            </View>
           </View>
 
-          <Text style={styles.cardTitle}>
+          <Text style={[styles.cardTitle, { textAlign: "center", alignSelf: "center", width: "100%", marginLeft: 0, marginRight: 0, marginTop: 0, marginBottom: 12 }]}>
             Scan Minifigs
           </Text>
 
-          <Text style={styles.cardText}>
+          <Text style={[styles.cardText, { textAlign: "center", alignSelf: "stretch", marginBottom: 12 }]}>
             Scan Minifigs is an independent collector tool designed
             to help you identify and keep track of your LEGO
             Minifigure collection.
           </Text>
 
-          <Text style={styles.cardText}>
+          <Text style={[styles.cardText, { textAlign: "center", alignSelf: "stretch", marginBottom: 12 }]}>
             Scanning is supported for Series 25 figures with
             supported Data Matrix codes, generally from
             mid-production onward, as well as supported series
@@ -200,11 +214,35 @@ const handleSupport = async () => {
             as collection lists only.
           </Text>
 
-          <Text style={styles.cardText}>
+          <Text style={[styles.cardText, { textAlign: "center", alignSelf: "stretch" }]}>
             Scan supported minifigure Data Matrix codes to quickly
             identify figures, browse supported series, and keep
             track of the Minifigures you have discovered.
           </Text>
+        </View>
+
+        {/* Notifications */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Notifications</Text>
+          <Pressable
+            onPress={handleNotificationSettings}
+            accessibilityRole="button"
+            accessibilityLabel="Manage catalog update notifications in device settings"
+            style={({ pressed }) => [styles.infoCard, pressed && { opacity: 0.7 }]}
+          >
+            <Ionicons name="notifications-outline" size={24} color="#208AEF" />
+            <View style={styles.infoContent}>
+              <Text style={styles.infoTitle}>Catalog Updates</Text>
+              <Text style={styles.infoText}>
+                Manage notifications about new sets, minifigures and scanning codes in your device settings.
+              </Text>
+              <Text style={styles.infoText}>
+                {notificationsEnabled === null ? "Open notification settings" :
+                  notificationsEnabled ? "Notifications enabled" : "Notifications disabled"}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#777777" />
+          </Pressable>
         </View>
 
         {/* What We Do */}
@@ -292,26 +330,28 @@ const handleSupport = async () => {
             Help Improve Scanning
           </Text>
 
-          <View style={styles.card}>
-            <View style={styles.iconContainer}>
+          <View style={[styles.card, { flexDirection: "column", alignItems: "center" }]}>
+            <View style={{ width: "100%", flexDirection: "row", justifyContent: "center", marginBottom: 12 }}>
+              <View style={[styles.iconContainer, { alignSelf: "center", margin: 0, marginLeft: 0, marginRight: 0, marginBottom: 0 }]}>
               <Ionicons
                 name="mail-outline"
                 size={32}
                 color="#FFFFFF"
               />
+              </View>
             </View>
 
-            <Text style={styles.cardTitle}>
+            <Text style={[styles.cardTitle, { textAlign: "center", alignSelf: "center", width: "100%", marginLeft: 0, marginRight: 0, marginTop: 0, marginBottom: 12 }]}>
               Found a New Code?
             </Text>
 
-            <Text style={styles.cardText}>
+            <Text style={[styles.cardText, { textAlign: "center", alignSelf: "stretch", marginBottom: 12 }]}>
               Found a Data Matrix code that Scan Minifigs does not
               recognize? You can help expand scanning support by
               sending the code to us.
             </Text>
 
-            <Text style={styles.cardText}>
+            <Text style={[styles.cardText, { textAlign: "center", alignSelf: "stretch", marginBottom: 12 }]}>
               If possible, include the scanned code along with the
               Minifigure series and figure name. Submitted codes
               may be reviewed and added to the catalog to help
@@ -322,6 +362,7 @@ const handleSupport = async () => {
               onPress={handleReportCode}
               style={({ pressed }) => [
                 styles.supportButton,
+                { alignSelf: "stretch", width: "100%", justifyContent: "center", marginTop: 4 },
                 pressed && styles.supportButtonPressed,
               ]}
             >
@@ -344,26 +385,28 @@ const handleSupport = async () => {
             Support the App
           </Text>
 
-          <View style={styles.card}>
-            <View style={styles.iconContainer}>
+          <View style={[styles.card, { flexDirection: "column", alignItems: "center" }]}>
+            <View style={{ width: "100%", flexDirection: "row", justifyContent: "center", marginBottom: 12 }}>
+              <View style={[styles.iconContainer, { alignSelf: "center", margin: 0, marginLeft: 0, marginRight: 0, marginBottom: 0 }]}>
               <Ionicons
                 name="heart-outline"
                 size={32}
                 color="#FFFFFF"
               />
+              </View>
             </View>
 
-            <Text style={styles.cardTitle}>
+            <Text style={[styles.cardTitle, { textAlign: "center", alignSelf: "center", width: "100%", marginLeft: 0, marginRight: 0, marginTop: 0, marginBottom: 12 }]}>
               Enjoying Scan Minifigs?
             </Text>
 
-            <Text style={styles.cardText}>
+            <Text style={[styles.cardText, { textAlign: "center", alignSelf: "stretch", marginBottom: 12 }]}>
               Scan Minifigs is made for collectors who want a
               simple way to identify and keep track of their
               Minifigures.
             </Text>
 
-            <Text style={styles.cardText}>
+            <Text style={[styles.cardText, { textAlign: "center", alignSelf: "stretch", marginBottom: 12 }]}>
               If you find the app useful, you can optionally
               support continued development, maintenance, and the
               addition of support for more Minifigure series.
@@ -373,6 +416,7 @@ const handleSupport = async () => {
               onPress={handleSupport}
               style={({ pressed }) => [
                 styles.supportButton,
+                { alignSelf: "stretch", width: "100%", justifyContent: "center", marginTop: 4 },
                 pressed && styles.supportButtonPressed,
               ]}
             >
@@ -389,127 +433,11 @@ const handleSupport = async () => {
           </View>
         </View>
 
-        {/* App Information */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>
-            App Information
-          </Text>
-
-          {/* Version */}
-          <View style={styles.versionCard}>
-            <Text style={styles.versionLabel}>
-              Scan Minifigs
-            </Text>
-
-            <Text style={styles.versionNumber}>
-              Version 2.0.5
-            </Text>
-          </View>
-
-          {/* Rate the App */}
-          <Pressable
-            onPress={handleRateApp}
-            accessibilityRole="button"
-            accessibilityLabel="Rate Scan Minifigs on Google Play"
-            style={({ pressed }) => [
-              styles.infoCard,
-              pressed && { opacity: 0.7 },
-            ]}
-          >
-            <Ionicons
-              name="star-outline"
-              size={24}
-              color="#FBBF24"
-            />
-
-            <View style={styles.infoContent}>
-              <Text style={styles.infoTitle}>
-                Rate Scan Minifigs
-              </Text>
-
-              <Text style={styles.infoText}>
-                Enjoying the app? Leave a review on Google Play.
-              </Text>
-            </View>
-
-            <Ionicons
-              name="chevron-forward"
-              size={20}
-              color="#777777"
-            />
-          </Pressable>
-
-          {/* Privacy Policy */}
-          <Pressable
-            onPress={() =>
-              router.push("/privacy-policy")
-            }
-            style={({ pressed }) => [
-              styles.infoCard,
-              styles.privacyPolicyCard,
-              pressed && { opacity: 0.7 },
-            ]}
-          >
-            <Ionicons
-              name="shield-checkmark-outline"
-              size={24}
-              color="#FFFFFF"
-            />
-
-            <View style={styles.infoContent}>
-              <Text style={styles.infoTitle}>
-                Privacy Policy
-              </Text>
-
-              <Text style={styles.infoText}>
-                Learn how Scan Minifigs handles your information.
-              </Text>
-            </View>
-
-            <Ionicons
-              name="chevron-forward"
-              size={20}
-              color="#777777"
-            />
-          </Pressable>
-
-          {/* Terms of Use */}
-          <Pressable
-            onPress={() =>
-              router.push("/terms-of-use")
-            }
-            style={({ pressed }) => [
-              styles.infoCard,
-              pressed && { opacity: 0.7 },
-            ]}
-          >
-            <Ionicons
-              name="document-text-outline"
-              size={24}
-              color="#FFFFFF"
-            />
-
-            <View style={styles.infoContent}>
-              <Text style={styles.infoTitle}>
-                Terms of Use
-              </Text>
-
-              <Text style={styles.infoText}>
-                Review the terms governing your use of
-                Scan Minifigs.
-              </Text>
-            </View>
-
-            <Ionicons
-              name="chevron-forward"
-              size={20}
-              color="#777777"
-            />
-          </Pressable>
-        </View>
-
         {/* Disclaimer */}
         <View style={styles.footer}>
+          <Text style={[styles.footerText, { textAlign: "center", fontWeight: "600", marginBottom: 12 }]}>
+            Version {Application.nativeApplicationVersion ?? "Unknown"}
+          </Text>
           <Text style={styles.footerText}>
             An independent collector tool for LEGO Minifigure
             enthusiasts.

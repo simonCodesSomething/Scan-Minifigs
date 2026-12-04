@@ -1,10 +1,11 @@
 import type { ApplicationUpdate } from "@/models/applicationUpdate";
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const SUPABASE_ANON_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 export async function fetchLatestApplicationUpdate(): Promise<ApplicationUpdate | null> {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     throw new Error("Missing Supabase environment variables.");
   }
 
@@ -21,8 +22,7 @@ export async function fetchLatestApplicationUpdate(): Promise<ApplicationUpdate 
     {
       method: "GET",
       headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        apikey: SUPABASE_PUBLISHABLE_KEY,
       },
     },
   );

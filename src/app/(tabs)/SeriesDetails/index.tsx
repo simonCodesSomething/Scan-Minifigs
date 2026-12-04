@@ -56,95 +56,39 @@ export default function SeriesScreen() {
     useState("All");
 
 
-  useEffect(() => {
+useEffect(() => {
+  async function loadSeries() {
+    try {
+      const data = await getSeries();
 
-    async function loadSeries() {
+      const sorted = [...data].sort((a, b) => {
+        const yearDifference =
+          b.release_year - a.release_year;
 
-      try {
+        if (yearDifference !== 0) {
+          return yearDifference;
+        }
 
-        const data = await getSeries();
+        const aSet = parseInt(a.Set ?? "", 10) || 0;
+        const bSet = parseInt(b.Set ?? "", 10) || 0;
 
+        if (aSet !== bSet) {
+          return bSet - aSet;
+        }
 
-        const sorted = [...data].sort(
-          (a, b) => {
+        return a.name.localeCompare(b.name);
+      });
 
-            if (
-              a.release_year !==
-              b.release_year
-            ) {
-              return (
-                b.release_year -
-                a.release_year
-              );
-            }
-
-
-            const getSeriesNumber =
-              (name: string) => {
-
-                const match =
-                  name.match(
-                    /^Series\s+(\d+)/i
-                  );
-
-                return match
-                  ? Number(match[1])
-                  : -1;
-              };
-
-
-            const aSeries =
-              getSeriesNumber(a.name);
-
-            const bSeries =
-              getSeriesNumber(b.name);
-
-
-            if (
-              aSeries !== -1 &&
-              bSeries !== -1
-            ) {
-              return bSeries - aSeries;
-            }
-
-
-            if (aSeries !== -1) {
-              return -1;
-            }
-
-
-            if (bSeries !== -1) {
-              return 1;
-            }
-
-
-            return a.name.localeCompare(
-              b.name
-            );
-          }
-        );
-
-
-        setSeries(sorted);
-
-      } catch (error) {
-
-        console.error(
-          "Failed to load series:",
-          error
-        );
-
-      } finally {
-
-        setLoading(false);
-
-      }
+      setSeries(sorted);
+    } catch (error) {
+      console.error("Failed to load series:", error);
+    } finally {
+      setLoading(false);
     }
+  }
 
-
-    loadSeries();
-
-  }, []);
+  loadSeries();
+}, []);
 
 
   const years = [
