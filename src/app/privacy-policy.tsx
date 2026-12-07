@@ -1,7 +1,7 @@
 
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Alert,
   Linking,
@@ -10,49 +10,49 @@ import {
   Text,
   View,
 } from "react-native";
-import {
-  AdsConsent,
-  AdsConsentPrivacyOptionsRequirementStatus,
-} from "react-native-google-mobile-ads";
+import { AdsConsentPrivacyOptionsRequirementStatus } from "react-native-google-mobile-ads";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import {
+  manageAdsPrivacyChoices,
+  refreshAdsPrivacyOptions,
+} from "@/services/adsService";
 import { styles } from "@/styles/screens/privacyPolicy.styles";
 
 export default function PrivacyPolicyScreen() {
   const [privacyOptionsRequired, setPrivacyOptionsRequired] =
     useState(false);
+  const privacyFormInProgress = useRef(false);
 
   useEffect(() => {
     let isMounted = true;
 
     async function checkPrivacyOptionsRequirement() {
       try {
-        // Refresh UMP consent information.
-        await AdsConsent.requestInfoUpdate();
-
-        const consentInfo = await AdsConsent.getConsentInfo();
+        // Share the consent refresh with the application-wide ads service.
+        const consentInfo = await refreshAdsPrivacyOptions();
 
         console.log("UMP consent status:", {
-  privacyOptionsRequirementStatus:
-    consentInfo.privacyOptionsRequirementStatus,
-  canRequestAds: consentInfo.canRequestAds,
-});
+          privacyOptionsRequirementStatus:
+            consentInfo.privacyOptionsRequirementStatus,
+          canRequestAds: consentInfo.canRequestAds,
+        });
 
         if (isMounted) {
           setPrivacyOptionsRequired(
             consentInfo.privacyOptionsRequirementStatus ===
-              AdsConsentPrivacyOptionsRequirementStatus.REQUIRED
+              AdsConsentPrivacyOptionsRequirementStatus.REQUIRED,
           );
         }
       } catch (error) {
         console.warn(
           "Unable to check privacy options requirement:",
-          error
+          error,
         );
       }
     }
 
-    checkPrivacyOptionsRequirement();
+    void checkPrivacyOptionsRequirement();
 
     return () => {
       isMounted = false;
@@ -60,37 +60,32 @@ export default function PrivacyPolicyScreen() {
   }, []);
 
   async function handleManagePrivacyChoices() {
+    if (privacyFormInProgress.current) return;
+    privacyFormInProgress.current = true;
+
     try {
-      const consentInfo = await AdsConsent.getConsentInfo();
-
-      if (
-        consentInfo.privacyOptionsRequirementStatus !==
-        AdsConsentPrivacyOptionsRequirementStatus.REQUIRED
-      ) {
-        setPrivacyOptionsRequired(false);
-        Alert.alert(
-          "Privacy options unavailable",
-          "There are currently no additional privacy options to manage."
-        );
-        return;
-      }
-
-      await AdsConsent.showPrivacyOptionsForm();
-
-      // Refresh the requirement status after the form closes.
-      const updatedConsentInfo = await AdsConsent.getConsentInfo();
+      const { formShown, consentInfo } = await manageAdsPrivacyChoices();
 
       setPrivacyOptionsRequired(
-        updatedConsentInfo.privacyOptionsRequirementStatus ===
-          AdsConsentPrivacyOptionsRequirementStatus.REQUIRED
+        consentInfo.privacyOptionsRequirementStatus ===
+          AdsConsentPrivacyOptionsRequirementStatus.REQUIRED,
       );
+
+      if (!formShown) {
+        Alert.alert(
+          "Privacy options unavailable",
+          "There are currently no additional privacy options to manage.",
+        );
+      }
     } catch (error) {
       console.warn("Unable to display privacy options:", error);
 
       Alert.alert(
         "Unable to open privacy options",
-        "Please try again later."
+        "Please try again later.",
       );
+    } finally {
+      privacyFormInProgress.current = false;
     }
   }
 

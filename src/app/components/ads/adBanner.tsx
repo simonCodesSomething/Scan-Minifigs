@@ -3,11 +3,12 @@ import { useEffect, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 
 import {
-  AdsConsent,
   BannerAd,
   BannerAdSize,
   TestIds,
 } from "react-native-google-mobile-ads";
+
+import { useAdsStore } from "@/store/adsStore";
 
 type AdPlacement = "home" | "series" | "collection";
 
@@ -20,6 +21,13 @@ interface AdBannerProps {
 // ---------------------------------------------------------
 
 const HIDE_ADS_FOR_SCREENSHOTS = false;
+
+// ---------------------------------------------------------
+// AD RETRY CONFIGURATION
+// ---------------------------------------------------------
+
+const AD_RETRY_DELAY_MS = 60_000;
+const MAX_RETRY_DELAY_MS = 300_000;
 
 // ---------------------------------------------------------
 // ADMOB UNIT IDS
@@ -45,40 +53,72 @@ const AD_UNIT_IDS = {
 export default function AdBanner({
   placement,
 }: AdBannerProps) {
-  const [canRequestAds, setCanRequestAds] = useState(false);
-  const [adFailed, setAdFailed] = useState(false);
+  const canRequestAds = useAdsStore(
+    (state) => state.canRequestAds
+  );
 
+  const sdkInitialized = useAdsStore(
+    (state) => state.sdkInitialized
+  );
+
+  const [adFailed, setAdFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const adsReady =
+    !HIDE_ADS_FOR_SCREENSHOTS &&
+    canRequestAds &&
+    sdkInitialized;
+
+  // Reset failure state when ads become available again.
   useEffect(() => {
-    if (HIDE_ADS_FOR_SCREENSHOTS) {
+    if (!adsReady) {
+      setAdFailed(false);
+      setRetryCount(0);
+    }
+  }, [adsReady]);
+
+  // Recover from temporary ad-loading failures.
+  // Use exponential backoff to avoid excessive requests.
+  useEffect(() => {
+    if (!adsReady || !adFailed) {
       return;
     }
 
-    let isActive = true;
+    const retryDelay = Math.min(
+      AD_RETRY_DELAY_MS * Math.pow(2, retryCount),
+      MAX_RETRY_DELAY_MS
+    );
 
-    async function checkConsent() {
-      try {
-        const consentInfo = await AdsConsent.getConsentInfo();
+    console.log(
+      `[AdBanner] ${placement} retry in ${retryDelay / 1000}s`
+    );
 
-        if (isActive) {
-          setCanRequestAds(consentInfo.canRequestAds);
-        }
-      } catch (error) {
-        console.warn("Unable to check ad consent:", error);
+    const timeout = setTimeout(() => {
+      setRetryCount((previous) => previous + 1);
+      setAdFailed(false);
+    }, retryDelay);
+
+    return () => clearTimeout(timeout);
+  }, [adsReady, adFailed, retryCount, placement]);
+
+  // Log readiness changes for troubleshooting.
+  useEffect(() => {
+    console.log(
+      `[AdBanner] ${placement} readiness:`,
+      {
+        canRequestAds,
+        sdkInitialized,
+        adsReady,
       }
-    }
+    );
+  }, [
+    placement,
+    canRequestAds,
+    sdkInitialized,
+    adsReady,
+  ]);
 
-    checkConsent();
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
-  if (HIDE_ADS_FOR_SCREENSHOTS) {
-    return null;
-  }
-
-  if (!canRequestAds || adFailed) {
+  if (!adsReady || adFailed) {
     return null;
   }
 
@@ -95,12 +135,15 @@ export default function AdBanner({
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         onAdLoaded={() => {
           console.log(`[AdBanner] ${placement} loaded`);
+          setRetryCount(0);
+          setAdFailed(false);
         }}
         onAdFailedToLoad={(error) => {
           console.warn(
             `[AdBanner] ${placement} failed:`,
             error
           );
+
           setAdFailed(true);
         }}
       />
