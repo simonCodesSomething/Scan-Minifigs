@@ -1,11 +1,12 @@
-
 import { Ionicons } from "@expo/vector-icons";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Haptics from "expo-haptics";
-import { router, useIsFocused } from "expo-router";
-import { useState } from "react";
+import { useIsFocused } from "expo-router";
+import { useEffect, useState } from "react";
 import {
+  ActivityIndicator,
   Image,
+  Linking,
   Text,
   TouchableOpacity,
   View,
@@ -17,188 +18,175 @@ import { recordSuccessfulScanForReview } from "@/services/appReview";
 import { useCollectionStore } from "@/store/collectionStore";
 import { useMinifigureStore } from "@/store/minifigureStore";
 import { styles } from "@/styles/screens/scan.styles";
-
 import CameraSettingsSheet from "../components/cameraSettingsSheet";
 
-export default function ScanScreen() {
-  const [permission, requestPermission] =
-    useCameraPermissions();
+const CAMERA_START_TIMEOUT_MS = 15000;
 
+export default function ScanScreen() {
+  const [permission, requestPermission] = useCameraPermissions();
   const isFocused = useIsFocused();
 
-  const addScan = useCollectionStore(
-    (state) => state.addScan
-  );
+  const addScan = useCollectionStore((state) => state.addScan);
+  const collection = useCollectionStore((state) => state.collection);
+  const addScanToHistory = useCollectionStore((state) => state.addScanToHistory);
+  const increment = useCollectionStore((state) => state.increment);
+  const decrement = useCollectionStore((state) => state.decrement);
 
-  const collection = useCollectionStore(
-    (state) => state.collection
-  );
+  const lookupDataMatrix = useMinifigureStore((state) => state.lookupDataMatrix);
+  const catalogLoaded = useMinifigureStore((state) => state.loaded);
+  const catalogLoading = useMinifigureStore((state) => state.loading);
+  const catalogError = useMinifigureStore((state) => state.error);
+  const loadMinifigures = useMinifigureStore((state) => state.loadMinifigures);
 
-  const addScanToHistory = useCollectionStore(
-    (state) => state.addScanToHistory
-  );
+  const [showSettings, setShowSettings] = useState(false);
+  const [continuousScan, setContinuousScan] = useState(true);
+  const [hapticsEnabled, setHapticsEnabled] = useState(true);
+  const [flashEnabled, setFlashEnabled] = useState(false);
+  const [lastScannedCode, setLastScannedCode] = useState("");
+  const [scannedCode, setScannedCode] = useState("");
+  const [scanResult, setScanResult] = useState<Minifigure | null>(null);
+  const [cameraReady, setCameraReady] = useState(false);
+  const [cameraError, setCameraError] = useState(false);
+  const [cameraAttempt, setCameraAttempt] = useState(0);
+  const [permissionError, setPermissionError] = useState(false);
+  const [permissionTimedOut, setPermissionTimedOut] = useState(false);
 
-  const increment = useCollectionStore(
-    (state) => state.increment
-  );
+  const canStartCamera = isFocused && catalogLoaded && permission?.granted === true;
 
-  const decrement = useCollectionStore(
-    (state) => state.decrement
-  );
-
-  const lookupDataMatrix = useMinifigureStore(
-    (state) => state.lookupDataMatrix
-  );
-
-  const [showSettings, setShowSettings] =
-    useState(false);
-
-  const [continuousScan, setContinuousScan] =
-    useState(true);
-
-  const [hapticsEnabled, setHapticsEnabled] =
-    useState(true);
-
-  const [flashEnabled, setFlashEnabled] =
-    useState(false);
-
-  const [lastScannedCode, setLastScannedCode] =
-    useState("");
-
-  const [scannedCode, setScannedCode] =
-    useState("");
-
-  const [scanResult, setScanResult] =
-    useState<Minifigure | null>(null);
-
-  const alreadyOwned =
-    scanResult != null &&
-    collection.some(
-      (item) => item.id === scanResult.id
-    );
-
-  const ownedItem = collection.find(
-    (item) => item.id === scanResult?.id
-  );
-
-  const onBarcodeScanned = ({
-    data,
-  }: {
-    data: string;
-  }) => {
-    const code = data.trim().split(/\s+/)[0];
-
-    console.log("DATA MATRIX:", code);
-
-    if (code === lastScannedCode) {
+  useEffect(() => {
+    if (permission || !isFocused) {
+      setPermissionTimedOut(false);
       return;
     }
+    const timeout = setTimeout(() => setPermissionTimedOut(true), CAMERA_START_TIMEOUT_MS);
+    return () => clearTimeout(timeout);
+  }, [permission, isFocused]);
 
+  useEffect(() => {
+    if (!canStartCamera) {
+      setCameraReady(false);
+      setCameraError(false);
+      return;
+    }
+    if (cameraReady || cameraError) return;
+    const timeout = setTimeout(() => setCameraError(true), CAMERA_START_TIMEOUT_MS);
+    return () => clearTimeout(timeout);
+  }, [canStartCamera, cameraReady, cameraError, cameraAttempt]);
+
+  const retryCamera = () => {
+    setCameraReady(false);
+    setCameraError(false);
+    setCameraAttempt((previous) => previous + 1);
+  };
+
+  const handlePermission = async () => {
+    setPermissionError(false);
+    try {
+      if (permission && !permission.canAskAgain && !permission.granted) {
+        await Linking.openSettings();
+      } else {
+        await requestPermission();
+      }
+    } catch (error) {
+      console.warn("Failed to request camera permission:", error);
+      setPermissionError(true);
+    }
+  };
+
+  const alreadyOwned = scanResult != null && collection.some((item) => item.id === scanResult.id);
+  const ownedItem = collection.find((item) => item.id === scanResult?.id);
+
+  const onBarcodeScanned = ({ data }: { data: string }) => {
+    if (!isFocused || !cameraReady || cameraError || !useMinifigureStore.getState().loaded) return;
+    const code = data.trim().split(/\s+/)[0];
+    console.log("DATA MATRIX:", code);
+    if (code === lastScannedCode) return;
     setLastScannedCode(code);
     setScannedCode(code);
-
     const result = lookupDataMatrix(code);
-
     if (result) {
       console.log("MINIFIGURE FOUND:", result.id);
-
       setScanResult(result);
       addScanToHistory(result.id);
-
       if (hapticsEnabled) {
-        void Haptics.notificationAsync(
-          Haptics.NotificationFeedbackType.Success
-        );
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       }
     } else {
       console.log("UNKNOWN DATA MATRIX:", code);
-
       setScanResult(null);
-
       if (hapticsEnabled) {
-        void Haptics.notificationAsync(
-          Haptics.NotificationFeedbackType.Error
-        );
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
       }
     }
   };
 
-  const toggleFlash = () => {
-    setFlashEnabled((previous) => !previous);
-  };
+  const toggleFlash = () => setFlashEnabled((previous) => !previous);
 
-  const openMinifigure = () => {
-    if (!scanResult) {
-      return;
-    }
-
-    router.push({
-      pathname: "/(tabs)/SeriesDetails/[id]",
-      params: {
-        id: scanResult.id,
-      },
-    });
-  };
-
-  /**
-   * Called when a user explicitly adds a scanned
-   * minifigure or increases its quantity.
-   *
-   * Review tracking happens only after the
-   * collection has been updated.
-   */
   const handleAddMinifigure = () => {
-    if (!scanResult) {
-      return;
-    }
-
+    if (!scanResult) return;
     if (alreadyOwned) {
       increment(scanResult.id);
     } else {
       addScan(scanResult.id);
-
       if (hapticsEnabled) {
-        void Haptics.notificationAsync(
-          Haptics.NotificationFeedbackType.Success
-        );
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       }
     }
-
-    // Count a confirmed collection addition
-    // toward the app review eligibility threshold.
     void recordSuccessfulScanForReview();
   };
 
-  if (!permission) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: "black",
-        }}
-      />
-    );
-  }
-
-  if (!permission.granted) {
+  // A failed catalog download is not an unknown barcode. Keep scanning
+  // unavailable until the catalog is ready, while permitting cached data.
+  if (!catalogLoaded) {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.permissionContainer}>
-          <Text style={styles.permissionTitle}>
-            Camera Permission Required
-          </Text>
+          {catalogLoading ? (
+            <>
+              <ActivityIndicator size="large" color="#FBBF24" />
+              <Text style={[styles.permissionText, { marginTop: 16 }]}>Loading minifigures...</Text>
+            </>
+          ) : (
+            <>
+              <Ionicons name="cloud-offline-outline" size={48} color="#FBBF24" />
+              <Text style={[styles.permissionTitle, { marginTop: 16 }]}>Unable to load catalog</Text>
+              <Text style={styles.permissionText}>
+                {catalogError ? "Please check your internet connection and try again." : "Load the minifigure catalog before scanning."}
+              </Text>
+              <TouchableOpacity style={styles.permissionButton} onPress={() => void loadMinifigures()} accessibilityRole="button">
+                <Text style={styles.permissionButtonText}>Try Again</Text>
+              </TouchableOpacity>
+            </>
+          )}
+        </View>
+      </SafeAreaView>
+    );
+  }
 
+  if (!permission && !permissionTimedOut && !permissionError) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.permissionContainer}>
+          <ActivityIndicator size="large" color="#FBBF24" />
+          <Text style={[styles.permissionText, { marginTop: 16 }]}>Checking camera permission...</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (!permission?.granted) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.permissionContainer}>
+          <Text style={styles.permissionTitle}>Camera Permission Required</Text>
           <Text style={styles.permissionText}>
-            We need camera access to scan LEGO
-            Minifigure codes.
+            {permissionError || permissionTimedOut
+              ? "Unable to check camera permission. Please try again."
+              : "We need camera access to scan LEGO Minifigure codes."}
           </Text>
-
-          <TouchableOpacity
-            style={styles.permissionButton}
-            onPress={requestPermission}
-          >
+          <TouchableOpacity style={styles.permissionButton} onPress={() => void handlePermission()} accessibilityRole="button">
             <Text style={styles.permissionButtonText}>
-              Grant Permission
+              {permission && !permission.canAskAgain ? "Open Settings" : permissionError || permissionTimedOut ? "Try Again" : "Grant Permission"}
             </Text>
           </TouchableOpacity>
         </View>
@@ -206,182 +194,96 @@ export default function ScanScreen() {
     );
   }
 
+  if (cameraError) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.permissionContainer}>
+          <Ionicons name="camera-outline" size={48} color="#FBBF24" />
+          <Text style={[styles.permissionTitle, { marginTop: 16 }]}>Unable to open camera</Text>
+          <Text style={styles.permissionText}>Check that the camera is available and try again.</Text>
+          <TouchableOpacity style={styles.permissionButton} onPress={retryCamera} accessibilityRole="button">
+            <Text style={styles.permissionButtonText}>Try Again</Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: "black",
-      }}
-    >
-      {/* CAMERA */}
+    <View style={{ flex: 1, backgroundColor: "black" }}>
       {isFocused && (
         <CameraView
-          style={{
-            flex: 1,
-          }}
+          key={cameraAttempt}
+          style={{ flex: 1 }}
           facing="back"
           enableTorch={flashEnabled}
-          barcodeScannerSettings={{
-            barcodeTypes: ["datamatrix"],
-          }}
+          barcodeScannerSettings={{ barcodeTypes: ["datamatrix"] }}
           onCameraReady={() => {
             console.log("CAMERA READY");
+            setCameraReady(true);
           }}
           onMountError={(error) => {
-            console.error(
-              "CAMERA MOUNT ERROR:",
-              error
-            );
+            console.error("CAMERA MOUNT ERROR:", error);
+            setCameraError(true);
           }}
-          onBarcodeScanned={onBarcodeScanned}
+          onBarcodeScanned={cameraReady ? onBarcodeScanned : undefined}
         />
       )}
-
-      {/* TRANSPARENT OVERLAY */}
-      <View
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: "transparent",
-        }}
-        pointerEvents="box-none"
-      >
-        {/* SCAN FRAME */}
-        <View
-          style={styles.scanFrame}
-          pointerEvents="none"
-        >
-          <View style={styles.cornerTopLeft} />
-          <View style={styles.cornerTopRight} />
-          <View style={styles.cornerBottomLeft} />
-          <View style={styles.cornerBottomRight} />
-        </View>
-
-        {/* RESULT CARD */}
-        {(scanResult || scannedCode) && (
+      <View style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "transparent" }} pointerEvents="box-none">
+        {!cameraReady && isFocused ? (
+          <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }} pointerEvents="none">
+            <ActivityIndicator size="large" color="#FBBF24" />
+            <Text style={{ color: "white", marginTop: 12 }}>Starting camera...</Text>
+          </View>
+        ) : (
+          <View style={styles.scanFrame} pointerEvents="none">
+            <View style={styles.cornerTopLeft} />
+            <View style={styles.cornerTopRight} />
+            <View style={styles.cornerBottomLeft} />
+            <View style={styles.cornerBottomRight} />
+          </View>
+        )}
+        {cameraReady && (scanResult || scannedCode) && (
           <View style={styles.resultCard}>
             {scanResult ? (
               <>
-                <Image
-                  source={{
-                    uri: scanResult.image,
-                  }}
-                  style={styles.resultImage}
-                  resizeMode="contain"
-                />
-
+                <Image source={{ uri: scanResult.image }} style={styles.resultImage} resizeMode="contain" />
                 <View style={styles.resultInfo}>
-                  <Text
-                    style={styles.resultTitle}
-                    numberOfLines={2}
-                  >
-                    {scanResult.name}
-                  </Text>
-
+                  <Text style={styles.resultTitle} numberOfLines={2}>{scanResult.name}</Text>
                   <View style={styles.quantityRow}>
-                    <TouchableOpacity
-                      style={styles.quantityButton}
-                      onPress={() => {
-                        if (alreadyOwned) {
-                          decrement(scanResult.id);
-                        }
-                      }}
-                      disabled={!alreadyOwned}
-                    >
-                      <Ionicons
-                        name="remove"
-                        size={20}
-                        color={
-                          alreadyOwned
-                            ? "#111827"
-                            : "#9CA3AF"
-                        }
-                      />
+                    <TouchableOpacity style={styles.quantityButton} onPress={() => { if (alreadyOwned) decrement(scanResult.id); }} disabled={!alreadyOwned}>
+                      <Ionicons name="remove" size={20} color={alreadyOwned ? "#111827" : "#9CA3AF"} />
                     </TouchableOpacity>
-
-                    <Text style={styles.quantityText}>
-                      {ownedItem?.quantity ?? 0}
-                    </Text>
-
-                    <TouchableOpacity
-                      style={styles.quantityButton}
-                      onPress={handleAddMinifigure}
-                    >
-                      <Ionicons
-                        name="add"
-                        size={20}
-                        color="#111827"
-                      />
+                    <Text style={styles.quantityText}>{ownedItem?.quantity ?? 0}</Text>
+                    <TouchableOpacity style={styles.quantityButton} onPress={handleAddMinifigure}>
+                      <Ionicons name="add" size={20} color="#111827" />
                     </TouchableOpacity>
                   </View>
                 </View>
               </>
             ) : (
               <>
-                <Ionicons
-                  name="close-circle"
-                  size={48}
-                  color="#FF5252"
-                />
-
+                <Ionicons name="close-circle" size={48} color="#FF5252" />
                 <View style={styles.resultInfo}>
-                  <Text
-                    style={styles.resultTitle}
-                    numberOfLines={2}
-                  >
-                    Unknown Minifigure
-                  </Text>
-
-                  <Text style={styles.resultCode}>
-                    Data Matrix: {scannedCode}
-                  </Text>
+                  <Text style={styles.resultTitle} numberOfLines={2}>Unknown Minifigure</Text>
+                  <Text style={styles.resultCode}>Data Matrix: {scannedCode}</Text>
                 </View>
               </>
             )}
           </View>
         )}
-
-        {/* CONTROLS */}
         <View style={styles.controls}>
-          <TouchableOpacity
-            style={styles.controlButton}
-            onPress={toggleFlash}
-          >
-            <Ionicons
-              name={
-                flashEnabled
-                  ? "flash"
-                  : "flash-off"
-              }
-              size={28}
-              color="#FFF"
-            />
+          <TouchableOpacity style={styles.controlButton} onPress={toggleFlash}>
+            <Ionicons name={flashEnabled ? "flash" : "flash-off"} size={28} color="#FFF" />
           </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.controlButton}
-            onPress={() => {
-              setShowSettings(true);
-            }}
-          >
-            <Ionicons
-              name="ellipsis-vertical-circle-sharp"
-              size={28}
-              color="#FFF"
-            />
+          <TouchableOpacity style={styles.controlButton} onPress={() => setShowSettings(true)}>
+            <Ionicons name="ellipsis-vertical-circle-sharp" size={28} color="#FFF" />
           </TouchableOpacity>
         </View>
       </View>
-
-      {/* SETTINGS */}
       <CameraSettingsSheet
         visible={showSettings}
-        onClose={() => {
-          setShowSettings(false);
-        }}
+        onClose={() => setShowSettings(false)}
         continuousScan={continuousScan}
         setContinuousScan={setContinuousScan}
         haptics={hapticsEnabled}

@@ -1,4 +1,3 @@
-
 import ForceUpdateScreen from "@/app/components/updates/ForceUpdateScreen";
 import {
   AppVersionCheckResult,
@@ -23,13 +22,16 @@ import {
 } from "react-native-google-mobile-ads";
 
 // Keep the native splash screen visible while the app initializes.
-SplashScreen.preventAutoHideAsync();
+void SplashScreen.preventAutoHideAsync().catch((error) => {
+  console.warn("Failed to retain splash screen:", error);
+});
 
 // Prevent duplicate SDK initialization.
 let adsInitializationPromise: Promise<unknown> | null = null;
 
 // Limit routine catalog checks when returning from the background.
 const CATALOG_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+const STARTUP_VERSION_WAIT_MS = 5000;
 
 async function initializeAdsWithConsent() {
   let canRequestAds = false;
@@ -165,6 +167,7 @@ export default function RootLayout() {
 
       if (
         !force &&
+        useMinifigureStore.getState().loaded &&
         timeSinceLastCheck >= 0 &&
         timeSinceLastCheck <
           CATALOG_REFRESH_INTERVAL_MS
@@ -218,46 +221,39 @@ export default function RootLayout() {
     ],
   );
 
-  // Initial application setup.
+  // Start network-dependent work without blocking the native splash screen.
   useEffect(() => {
     let isActive = true;
 
-    async function prepare() {
-      try {
-        await Promise.all([
-          loadMinifigures()
-            .catch((error) => {
-              console.error(
-                "Failed to load minifigures:",
-                error,
-              );
-            })
-            .finally(() => {
-              lastCatalogCheckAt.current =
-                Date.now();
-            }),
-
-          initializeAdsWithConsent(),
-
-          refreshAppVersion(),
-        ]);
-      } finally {
-        if (isActive) {
-          setIsReady(true);
-        }
+    const markReady = () => {
+      if (isActive) {
+        setIsReady(true);
       }
-    }
+    };
 
-    void prepare();
+    // Give the minimum-version check a short head start. A delayed
+    // response can still display ForceUpdateScreen when it arrives.
+    const startupTimer = setTimeout(markReady, STARTUP_VERSION_WAIT_MS);
+
+    void refreshAppVersion().finally(() => {
+      clearTimeout(startupTimer);
+      markReady();
+    });
+
+    // The Home screen handles catalog loading, errors and retries.
+    void loadMinifigures()
+      .catch((error) => {
+        console.error("Failed to load minifigures:", error);
+      })
+      .finally(() => {
+        lastCatalogCheckAt.current = Date.now();
+      });
 
     return () => {
       isActive = false;
-      versionCheckSequence.current += 1;
+      clearTimeout(startupTimer);
     };
-  }, [
-    loadMinifigures,
-    refreshAppVersion,
-  ]);
+  }, [loadMinifigures, refreshAppVersion]);
 
   // Recheck the app version and catalog when returning
   // from the background.
@@ -449,26 +445,45 @@ export default function RootLayout() {
   // Hide the splash screen after initialization.
   useEffect(() => {
     if (isReady) {
-      void SplashScreen.hideAsync();
+      void SplashScreen.hideAsync().catch((error) => {
+        console.warn("Failed to hide splash screen:", error);
+      });
     }
   }, [isReady]);
 
-  // Register push notifications in development and production.
+  // Keep consent and notification permission prompts sequential, but
+  // do not let either service block rendering or splash dismissal.
   useEffect(() => {
-    if (
-      !isReady ||
-      versionResult?.updateRequired
-    ) {
+    if (!isReady || versionResult?.updateRequired) {
       return;
     }
 
-    void registerForPushNotifications();
-  }, [
-    isReady,
-    versionResult?.updateRequired,
-  ]);
+    let isActive = true;
 
-  // Don't render the app until initialization is complete.
+    async function initializeOptionalServices() {
+      try {
+        await initializeAdsWithConsent();
+      } catch (error) {
+        console.warn("Failed to prepare ads:", error);
+      }
+
+      if (!isActive) return;
+
+      try {
+        await registerForPushNotifications();
+      } catch (error) {
+        console.warn("Failed to register push notifications:", error);
+      }
+    }
+
+    void initializeOptionalServices();
+
+    return () => {
+      isActive = false;
+    };
+  }, [isReady, versionResult?.updateRequired]);
+
+  // Wait only for the bounded initial version-check window.
   if (!isReady) {
     return null;
   }

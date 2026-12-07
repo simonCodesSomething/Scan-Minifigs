@@ -1,6 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import React from "react";
 
 import { colors } from "@/styles/colors";
 
@@ -51,6 +50,7 @@ export default function TabLayout() {
         name="SeriesDetails"
         options={{
           title: "Lists",
+          popToTopOnBlur: true,
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="list-circle-outline"

@@ -1,4 +1,3 @@
-
 import { useCallback, useRef, useState } from "react";
 
 import AdBanner from "@/app/components/ads/adBanner";
@@ -62,6 +61,10 @@ export default function Index() {
   const minifiguresLoaded = useMinifigureStore(
     (state) => state.loaded
   );
+
+  const minifiguresLoading = useMinifigureStore((state) => state.loading);
+  const minifiguresError = useMinifigureStore((state) => state.error);
+  const loadMinifigures = useMinifigureStore((state) => state.loadMinifigures);
 
   const favorites = useCollectionStore(
     (state) => state.favorites ?? []
@@ -203,27 +206,40 @@ export default function Index() {
    * preloaded by _layout.tsx.
    */
   if (!minifiguresLoaded) {
-    return (
-      <SafeAreaView
-        style={[
-          styles.container,
-          
-          {
-            justifyContent: "center",
-            alignItems: "center",
-          },
-        ]}
-      >
-        <ActivityIndicator size="large" />
+    const hasError = !minifiguresLoading && !!minifiguresError;
 
-        <Text
-          style={{
-            color: "white",
-            marginTop: 12,
-          }}
-        >
-          Loading minifigures...
-        </Text>
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.catalogStatusContainer}>
+          {hasError ? (
+            <>
+              <Ionicons name="cloud-offline-outline" size={48} color="#FBBF24" />
+              <Text style={styles.catalogStatusTitle}>
+                Unable to load catalog
+              </Text>
+              <Text style={styles.catalogStatusDescription}>
+                Please check your internet connection and try again.
+              </Text>
+              <TouchableOpacity
+                style={styles.catalogRetryButton}
+                onPress={() => void loadMinifigures()}
+                accessibilityRole="button"
+                accessibilityLabel="Retry loading catalog"
+                activeOpacity={0.8}
+              >
+                <Ionicons name="refresh-outline" size={20} color="#0F172A" />
+                <Text style={styles.catalogRetryText}>Try Again</Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <ActivityIndicator size="large" color="#FBBF24" />
+              <Text style={styles.catalogStatusDescription}>
+                Loading minifigures...
+              </Text>
+            </>
+          )}
+        </View>
       </SafeAreaView>
     );
   }

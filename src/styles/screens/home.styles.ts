@@ -17,6 +17,43 @@ export const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: 0,
   },
+  // Catalog loading and error states
+  catalogStatusContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: spacing.xl,
+    gap: spacing.lg,
+  },
+  catalogStatusTitle: {
+    color: colors.textOnDark,
+    fontSize: 20,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+  catalogStatusDescription: {
+    color: colors.textSecondaryOnDark,
+    fontSize: 14,
+    lineHeight: 22,
+    textAlign: "center",
+  },
+  catalogRetryButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.xxl,
+    paddingVertical: 12,
+    minHeight: 48,
+    borderRadius: theme.radius.lg,
+    marginTop: spacing.sm,
+    gap: spacing.sm,
+  },
+  catalogRetryText: {
+    color: colors.textOnPrimary,
+    fontSize: 15,
+    fontWeight: "700",
+  },
   // Header
   header: {
     marginBottom: spacing.lg,

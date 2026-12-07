@@ -7,6 +7,7 @@ const SUPABASE_PUBLISHABLE_KEY =
 const MINIFIGURE_TABLE = "minifigures";
 const DATA_MATRIX_TABLE = "minifigures_codes";
 const CATALOG_METADATA_TABLE = "catalog_metadata";
+const REQUEST_TIMEOUT_MS = 15000;
 
 export type DataMatrixMapping = {
   id: number | string;
@@ -39,9 +40,47 @@ function getSupabaseHeaders() {
   };
 }
 
-/**
- * Fetch the catalog's last updated timestamp.
- */
+/** Bound the entire request, including reading the response body. */
+async function fetchSupabaseJson(
+  url: string,
+  requestName: string,
+): Promise<unknown> {
+  const controller = new AbortController();
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+
+  try {
+    const deadline = new Promise<never>((_, reject) => {
+      timeout = setTimeout(() => {
+        reject(new Error(`${requestName} timed out. Please try again.`));
+        controller.abort();
+      }, REQUEST_TIMEOUT_MS);
+    });
+
+    const request = async (): Promise<unknown> => {
+      const response = await fetch(url, {
+        method: "GET",
+        headers: getSupabaseHeaders(),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(
+          `${requestName} failed: ${response.status} ${response.statusText}` +
+            `${errorText ? ` - ${errorText}` : ""}`,
+        );
+      }
+
+      return await response.json();
+    };
+
+    return await Promise.race([request(), deadline]);
+  } finally {
+    if (timeout !== undefined) clearTimeout(timeout);
+  }
+}
+
+/** Fetch the catalog's last updated timestamp. */
 export async function fetchCatalogUpdatedAt(): Promise<string> {
   if (!SUPABASE_URL) {
     throw new Error("EXPO_PUBLIC_SUPABASE_URL is not configured.");
@@ -51,29 +90,17 @@ export async function fetchCatalogUpdatedAt(): Promise<string> {
     `${SUPABASE_URL}/rest/v1/${CATALOG_METADATA_TABLE}` +
     `?id=eq.1&select=updated_at`;
 
-  const response = await fetch(url, {
-    method: "GET",
-    headers: getSupabaseHeaders(),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-
-    throw new Error(
-      `Supabase catalog metadata request failed: ` +
-        `${response.status} ${response.statusText}` +
-        `${errorText ? ` - ${errorText}` : ""}`,
-    );
-  }
-
-  const data = await response.json();
+  const data = await fetchSupabaseJson(
+    url,
+    "Supabase catalog metadata request",
+  );
 
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error("Supabase catalog metadata was not found.");
   }
 
-  if (!data[0]?.updated_at) {
-    throw new Error("Supabase catalog metadata has no updated_at value.");
+  if (typeof data[0]?.updated_at !== "string" || !data[0].updated_at) {
+    throw new Error("Supabase catalog metadata has no valid updated_at value.");
   }
 
   return data[0].updated_at;
@@ -81,9 +108,7 @@ export async function fetchCatalogUpdatedAt(): Promise<string> {
 
 /**
  * Fetch minifigures belonging only to available series.
- *
- * Uses the existing foreign key:
- * minifigures."Set" -> series."Set"
+ * Uses the existing foreign key: minifigures."Set" -> series."Set"
  */
 async function fetchMinifigures(): Promise<Minifigure[]> {
   if (!SUPABASE_URL) {
@@ -97,23 +122,7 @@ async function fetchMinifigures(): Promise<Minifigure[]> {
   });
 
   const url = `${SUPABASE_URL}/rest/v1/${MINIFIGURE_TABLE}?${params.toString()}`;
-
-  const response = await fetch(url, {
-    method: "GET",
-    headers: getSupabaseHeaders(),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-
-    throw new Error(
-      `Supabase minifigure request failed: ` +
-        `${response.status} ${response.statusText}` +
-        `${errorText ? ` - ${errorText}` : ""}`,
-    );
-  }
-
-  const data = await response.json();
+  const data = await fetchSupabaseJson(url, "Supabase minifigure request");
 
   if (!Array.isArray(data)) {
     throw new Error("Supabase returned invalid minifigure data.");
@@ -132,9 +141,7 @@ async function fetchMinifigures(): Promise<Minifigure[]> {
   return minifigures;
 }
 
-/**
- * Fetch all Data Matrix mappings from Supabase.
- */
+/** Fetch all Data Matrix mappings from Supabase. */
 async function fetchDataMatrixMappings(): Promise<DataMatrixMapping[]> {
   if (!SUPABASE_URL) {
     throw new Error("EXPO_PUBLIC_SUPABASE_URL is not configured.");
@@ -144,22 +151,7 @@ async function fetchDataMatrixMappings(): Promise<DataMatrixMapping[]> {
     `${SUPABASE_URL}/rest/v1/${DATA_MATRIX_TABLE}` +
     `?select=id,minifigure_id,code`;
 
-  const response = await fetch(url, {
-    method: "GET",
-    headers: getSupabaseHeaders(),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-
-    throw new Error(
-      `Supabase Data Matrix request failed: ` +
-        `${response.status} ${response.statusText}` +
-        `${errorText ? ` - ${errorText}` : ""}`,
-    );
-  }
-
-  const data = await response.json();
+  const data = await fetchSupabaseJson(url, "Supabase Data Matrix request");
 
   if (!Array.isArray(data)) {
     throw new Error("Supabase returned invalid Data Matrix data.");
@@ -170,10 +162,7 @@ async function fetchDataMatrixMappings(): Promise<DataMatrixMapping[]> {
 
 /**
  * Fetch the complete available minifigure catalog.
- *
- * Includes:
- * - Minifigures belonging to available series only.
- * - Data Matrix mappings belonging to those minifigures only.
+ * Includes available minifigures and their Data Matrix mappings only.
  */
 export async function fetchMinifigureCatalog(): Promise<MinifigureCatalog> {
   if (!SUPABASE_URL) {
