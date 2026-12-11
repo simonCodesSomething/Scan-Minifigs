@@ -181,7 +181,7 @@ jobs:
 
     permissions:
       contents: read
-      pages: write
+      pages: read
       id-token: write
 
     environment:
