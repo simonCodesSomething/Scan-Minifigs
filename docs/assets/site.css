@@ -633,13 +633,18 @@ li {
   min-height: 0;
   overflow: hidden;
   background: radial-gradient(circle, #194d78, #091b31);
-  padding: 25px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
 .scan-frame img {
-  width: 100%;
-  height: 100%;
+  width: 112%;
+  height: 112%;
   object-fit: contain;
-  border-radius: 12px;
+  object-position: center;
+  display: block;
 }
 .result b {
   display: flex;
