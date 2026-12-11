@@ -89,6 +89,7 @@ jobs:
             "sitemap.xml"
             "robots.txt"
             "app-ads.txt"
+            "ads.txt"
             "CNAME"
             ".nojekyll"
             "favicon.ico"
@@ -114,6 +115,15 @@ jobs:
             echo "::error::AdMob publisher configuration mismatch."
             exit 1
           fi
+
+          echo "PASS: AdMob publisher configuration preserved."
+
+          if ! cmp -s dist/ads.txt public/ads.txt; then
+            echo "::error::AdSense publisher configuration mismatch."
+            exit 1
+          fi
+
+          echo "PASS: AdSense publisher configuration preserved."
 
           echo "Production deployment output validated."
 
@@ -153,7 +163,8 @@ jobs:
             "| Static export | Passed |",
             "| Route validation | Passed |",
             "| Deployment assets | Passed |",
-            "| AdMob configuration | Preserved |",
+            "| AdMob app-ads.txt | Preserved |",
+            "| AdSense ads.txt | Preserved |",
             "| Production domain | scanminifigsapp.com |",
             ""
           ].join("\n");
@@ -204,5 +215,6 @@ jobs:
           echo "- Verify homepage and series navigation." >> "$GITHUB_STEP_SUMMARY"
           echo "- Verify mobile and desktop layouts." >> "$GITHUB_STEP_SUMMARY"
           echo "- Verify sitemap.xml and robots.txt." >> "$GITHUB_STEP_SUMMARY"
-          echo "- Verify app-ads.txt." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Verify app-ads.txt for AdMob." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Verify ads.txt for AdSense." >> "$GITHUB_STEP_SUMMARY"
           echo "- Verify Google Search Console indexing." >> "$GITHUB_STEP_SUMMARY"

@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - feature/web-catalog
+      - feature/web-adsense
 
 permissions:
   contents: read
@@ -80,6 +81,7 @@ jobs:
             "sitemap.xml"
             "robots.txt"
             "app-ads.txt"
+            "ads.txt"
             "CNAME"
             ".nojekyll"
             "favicon.ico"
@@ -134,6 +136,7 @@ jobs:
             "| Static export | Passed |",
             "| Route validation | Passed |",
             "| Deployment assets | Passed |",
+            "| AdSense ads.txt | Validated |",
             "| Production deployment | Not performed |",
             "",
             "The website build is available as a workflow artifact.",

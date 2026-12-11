@@ -21,6 +21,8 @@ const DIST_DIR = path.join(WEB_DIR, "dist");
 
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
 
+const PUBLIC_DIR = path.join(WEB_DIR, "public");
+
 // Validate build prerequisites.
 
 function validateBuild() {
@@ -113,6 +115,19 @@ function createCname(origin) {
   console.log(`[Assets] Prepared CNAME: ${hostname}`);
 }
 
+// Validate Google advertising publisher entries.
+
+function hasGooglePublisher(content, directOnly = false) {
+  const relationship = directOnly ? "DIRECT" : "(DIRECT|RESELLER)";
+
+  const pattern = new RegExp(
+    `^\\s*google\\.com\\s*,\\s*pub-\\d+\\s*,\\s*${relationship}\\s*,\\s*f08c47fec0942fa0\\s*$`,
+    "i",
+  );
+
+  return content.split(/\r?\n/).some((line) => pattern.test(line));
+}
+
 // Preserve the existing AdMob publisher
 // configuration without hardcoding publisher IDs.
 
@@ -134,23 +149,44 @@ function copyAppAdsTxt() {
     throw new Error("Existing app-ads.txt is empty.");
   }
 
-  const hasGooglePublisher = content
-    .split(/\r?\n/)
-    .some((line) =>
-      /^\s*google\.com\s*,\s*pub-\d+\s*,\s*(DIRECT|RESELLER)\s*,\s*[a-z0-9]+\s*$/i.test(
-        line,
-      ),
-    );
-
-  if (!hasGooglePublisher) {
-    throw new Error(
-      "No valid Google publisher entry " + "found in app-ads.txt.",
-    );
+  if (!hasGooglePublisher(content)) {
+    throw new Error("No valid Google publisher entry found in app-ads.txt.");
   }
 
   copyFileSync(source, destination);
 
   console.log("[Assets] Preserved existing app-ads.txt");
+}
+
+// Prepare the AdSense website publisher configuration.
+// This file authorizes advertising sellers but does
+// not enable or display advertisements.
+
+function copyAdsTxt() {
+  const source = path.join(PUBLIC_DIR, "ads.txt");
+
+  const destination = path.join(DIST_DIR, "ads.txt");
+
+  if (!existsSync(source)) {
+    throw new Error(
+      "Missing web/public/ads.txt. " +
+        "AdSense publisher configuration must be preserved.",
+    );
+  }
+
+  const content = readFileSync(source, "utf8").trim();
+
+  if (!content) {
+    throw new Error("Existing ads.txt is empty.");
+  }
+
+  if (!hasGooglePublisher(content, true)) {
+    throw new Error("No valid direct Google publisher entry found in ads.txt.");
+  }
+
+  copyFileSync(source, destination);
+
+  console.log("[Assets] Prepared AdSense ads.txt");
 }
 
 // Preserve legacy branding image URLs.
@@ -186,6 +222,7 @@ function validateDeploymentAssets(origin) {
     "sitemap.xml",
     "robots.txt",
     "app-ads.txt",
+    "ads.txt",
     "CNAME",
     ".nojekyll",
     "favicon.ico",
@@ -214,12 +251,24 @@ function validateDeploymentAssets(origin) {
     throw new Error("Incorrect sitemap URL in robots.txt.");
   }
 
-  const originalAds = readFileSync(path.join(DOCS_DIR, "app-ads.txt"));
+  // Verify that the AdMob file remains unchanged.
 
-  const deployedAds = readFileSync(path.join(DIST_DIR, "app-ads.txt"));
+  const originalAppAds = readFileSync(path.join(DOCS_DIR, "app-ads.txt"));
+
+  const deployedAppAds = readFileSync(path.join(DIST_DIR, "app-ads.txt"));
+
+  if (!originalAppAds.equals(deployedAppAds)) {
+    throw new Error("app-ads.txt differs from the original.");
+  }
+
+  // Verify that the AdSense file remains unchanged.
+
+  const originalAds = readFileSync(path.join(PUBLIC_DIR, "ads.txt"));
+
+  const deployedAds = readFileSync(path.join(DIST_DIR, "ads.txt"));
 
   if (!originalAds.equals(deployedAds)) {
-    throw new Error("app-ads.txt differs from the original.");
+    throw new Error("ads.txt differs from the original.");
   }
 
   return results;
@@ -237,6 +286,7 @@ function main() {
   createRobotsTxt(origin);
   createCname(origin);
   copyAppAdsTxt();
+  copyAdsTxt();
   preserveLegacyAssets();
 
   const results = validateDeploymentAssets(origin);
@@ -254,6 +304,7 @@ function main() {
     sitemap: true,
     customDomain: true,
     appAdsPreserved: true,
+    adsTxtPreserved: true,
     legacyAssetsPreserved: true,
     noJekyll: true,
     outputDirectory: DIST_DIR,
