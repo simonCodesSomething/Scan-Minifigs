@@ -265,6 +265,7 @@ export function DownloadCTA({
 
 // Website header
 
+
 export function Header() {
   return (
     <View style={s.header}>
@@ -286,75 +287,103 @@ export function Header() {
       </Link>
 
       <View style={s.nav}>
-        <Link href="/" style={s.link}>
+        <Link
+          href="/"
+          style={s.link}
+        >
           Home
         </Link>
 
-        <Link href="/series" style={s.link}>
+        <Link
+          href="/series"
+          style={s.link}
+        >
           Series
         </Link>
 
-        <Text
-          accessibilityRole="link"
-          onPress={() =>
-            Linking.openURL(
-              "https://scanminifigsapp.com/support/"
-            )
-          }
+        <Link
+          href="/privacy-policy"
+          style={s.link}
+        >
+          Privacy Policy
+        </Link>
+
+        <Link
+          href="/support"
           style={s.link}
         >
           Support
-        </Text>
+        </Link>
       </View>
     </View>
   );
 }
 
+
 // Website footer
+
 
 export function Footer() {
   return (
     <View style={s.footer}>
-      <Text style={s.name}>
-        Scan-Minifigs
-      </Text>
+      <Link href="/" asChild>
+        <Pressable style={s.brand}>
+          <Image
+            source={require("../../assets/branding/app-icon.png")}
+            style={{
+              width: 28,
+              height: 28,
+              borderRadius: 7,
+            }}
+          />
+
+          <Text style={s.name}>
+            Scan-Minifigs
+          </Text>
+        </Pressable>
+      </Link>
 
       <View style={s.nav}>
-        <Text
-          accessibilityRole="link"
+        <Link
+          href="/"
           style={s.link}
-          onPress={() =>
-            Linking.openURL(
-              "https://scanminifigsapp.com/privacy-policy/"
-            )
-          }
+        >
+          Home
+        </Link>
+
+        <Link
+          href="/series"
+          style={s.link}
+        >
+          Series
+        </Link>
+
+        <Link
+          href="/privacy-policy"
+          style={s.link}
         >
           Privacy Policy
-        </Text>
+        </Link>
 
-        <Text
-          accessibilityRole="link"
+        <Link
+          href="/support"
           style={s.link}
-          onPress={() =>
-            Linking.openURL(
-              "https://scanminifigsapp.com/support/"
-            )
-          }
         >
           Support
-        </Text>
+        </Link>
       </View>
 
       <Text style={s.muted}>
-        © 2026 Scan-Minifigs. LEGO®, the LEGO® logo, and
-        LEGO® Minifigures are trademarks of the LEGO
-        Group. Scan-Minifigs is independent and not
-        affiliated with, sponsored, authorized or endorsed
-        by the LEGO Group.
+        © 2026 Scan-Minifigs. LEGO®, the LEGO® logo,
+        and LEGO® Minifigures are trademarks of the
+        LEGO Group. Scan-Minifigs is an independent
+        app and is not affiliated with, sponsored,
+        authorized, or endorsed by the LEGO Group.
       </Text>
     </View>
   );
 }
+
 
 // Shared page layout
 
