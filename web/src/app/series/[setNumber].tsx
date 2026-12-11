@@ -3,7 +3,13 @@ import {
     Link,
     useLocalSearchParams,
 } from "expo-router";
+
+import type {
+    GenerateMetadataFunction,
+} from "expo-router/server";
+
 import { useState } from "react";
+
 import {
     ActivityIndicator,
     Modal,
@@ -19,6 +25,7 @@ import {
     FAQ,
     GooglePlayButton,
     Grid,
+    Heading,
     MinifigureCard,
     Page,
     s,
@@ -27,45 +34,138 @@ import {
     SeriesImage,
 } from "../../components/CatalogUI";
 
-import { useCatalog } from "../../components/useCatalog";
-import { colors as c } from "../../styles/theme";
-import type { CatalogMinifigure } from "../../types/catalog";
+import {
+    useCatalog,
+} from "../../components/useCatalog";
+
+import {
+    createPageMetadata,
+    createSeriesMetadata,
+} from "../../config/seo";
+
+import {
+    colors as c,
+} from "../../styles/theme";
+
+import type {
+    CatalogMinifigure,
+    CatalogSeries,
+} from "../../types/catalog";
+
+import catalogSnapshot from "../../generated/catalog.json";
+
+// Published catalog used for static rendering.
+
+const publishedCatalog =
+  catalogSnapshot.series as CatalogSeries[];
+
+// Generate a static HTML page for every
+// supported series in the catalog snapshot.
+
+export async function generateStaticParams(): Promise<
+  Record<string, string>[]
+> {
+  return publishedCatalog.map(
+    (series) => ({
+      setNumber: series.Set,
+    }),
+  );
+}
+
+// Generate unique SEO metadata for each series.
+
+export const generateMetadata: GenerateMetadataFunction = (
+  _request,
+  params,
+) => {
+  const setNumber =
+    typeof params.setNumber === "string"
+      ? params.setNumber
+      : "";
+
+  const series =
+    publishedCatalog.find(
+      (item) =>
+        item.Set === setNumber,
+    );
+
+  if (!series) {
+    return {
+      ...createPageMetadata({
+        title:
+          "Series Not Found | Scan-Minifigs",
+
+        description:
+          "Browse supported LEGO Minifigure series in the Scan-Minifigs catalog.",
+
+        path: "/series/",
+      }),
+
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  return createSeriesMetadata(series);
+};
+
+// Individual series page.
 
 export default function SeriesPage() {
   const { setNumber } =
-    useLocalSearchParams<{ setNumber: string }>();
+    useLocalSearchParams<{
+      setNumber: string;
+    }>();
 
-  const { data, loading, error } = useCatalog();
+  const {
+    data,
+    loading,
+    error,
+  } = useCatalog();
 
   const [selected, setSelected] =
-    useState<CatalogMinifigure | null>(null);
+    useState<CatalogMinifigure | null>(
+      null,
+    );
 
   const series = data.find(
-    (item) => item.Set === setNumber
+    (item) =>
+      item.Set === setNumber,
   );
 
-  // Loading and error states
+  // Loading and error states.
 
   if (!series) {
     return (
       <Page>
         {loading ? (
-          <ActivityIndicator color={c.blue} />
+          <ActivityIndicator
+            color={c.blue}
+          />
         ) : (
           <Text style={s.body}>
-            {error ?? "Series not found."}
+            {error ??
+              "Series not found."}
           </Text>
         )}
 
-        <Link href="/series" style={s.link}>
+        <Link
+          href="/series"
+          style={s.link}
+        >
           Browse series
         </Link>
       </Page>
     );
   }
 
-  const accent = seriesAccent(series);
-  const figures = series.figures;
+  const accent =
+    seriesAccent(series);
+
+  const figures =
+    series.figures;
 
   return (
     <Page>
@@ -79,17 +179,27 @@ export default function SeriesPage() {
           gap: 8,
         }}
       >
-        <Link href="/" style={s.link}>
+        <Link
+          href="/"
+          style={s.link}
+        >
           Home
         </Link>
 
-        <Text style={s.muted}>/</Text>
+        <Text style={s.muted}>
+          /
+        </Text>
 
-        <Link href="/series" style={s.link}>
+        <Link
+          href="/series"
+          style={s.link}
+        >
           Series
         </Link>
 
-        <Text style={s.muted}>/</Text>
+        <Text style={s.muted}>
+          /
+        </Text>
 
         <Text
           style={[
@@ -122,17 +232,15 @@ export default function SeriesPage() {
             ]}
           >
             LEGO® SET {series.Set}
+
             {series.release_year
               ? ` · ${series.release_year}`
               : ""}
           </Text>
 
-          <Text
-            accessibilityRole="header"
-            style={s.title}
-          >
+          <Heading level={1}>
             LEGO® {series.name} Scanner
-          </Text>
+          </Heading>
 
           <Text style={s.green}>
             Compatible codes supported
@@ -158,8 +266,9 @@ export default function SeriesPage() {
         />
       </View>
 
-      {/* Scanning coverage statistics */}
-            <View style={s.section}>
+      {/* Collection and scanning coverage */}
+
+      <View style={s.section}>
         <Text
           style={[
             s.eyebrow,
@@ -169,25 +278,22 @@ export default function SeriesPage() {
           EXPLORE THE COLLECTION
         </Text>
 
-        <Text
-          accessibilityRole="header"
-          style={s.heading}
-        >
+        <Heading level={2}>
           Meet all {series.catalogedFigures} figures
-        </Text>
+        </Heading>
 
-      <ScanningCoverage series={series} />
-
-      {/* Individual minifigure gallery */}
-
-
+        <ScanningCoverage
+          series={series}
+        />
 
         <Grid>
           {figures.map((figure) => (
             <MinifigureCard
               key={figure.id}
               figure={figure}
-              onPress={() => setSelected(figure)}
+              onPress={() =>
+                setSelected(figure)
+              }
             />
           ))}
         </Grid>
@@ -198,7 +304,8 @@ export default function SeriesPage() {
           </Text>
         )}
       </View>
-            {/* Scanning compatibility disclaimer */}
+
+      {/* Scanning compatibility disclaimer */}
 
       <View style={s.disclaimer}>
         <Text style={s.disclaimerText}>
@@ -210,12 +317,9 @@ export default function SeriesPage() {
       {/* Scanning instructions */}
 
       <View style={s.section}>
-        <Text
-          accessibilityRole="header"
-          style={s.heading}
-        >
+        <Heading level={2}>
           How to scan {series.name}
-        </Text>
+        </Heading>
 
         <Grid columns={3}>
           {[
@@ -245,9 +349,9 @@ export default function SeriesPage() {
                 {i + 1}
               </Text>
 
-              <Text style={s.name}>
+              <Heading level={3}>
                 {title}
-              </Text>
+              </Heading>
 
               <Text style={s.body}>
                 {body}
@@ -260,12 +364,9 @@ export default function SeriesPage() {
       {/* Frequently asked questions */}
 
       <View style={s.section}>
-        <Text
-          accessibilityRole="header"
-          style={s.heading}
-        >
+        <Heading level={2}>
           Frequently asked questions
-        </Text>
+        </Heading>
 
         <FAQ
           question={`Can I scan every figure in ${series.name}?`}
@@ -293,19 +394,21 @@ export default function SeriesPage() {
         />
       </View>
 
- {/* Download CTA */}
+      {/* Download CTA */}
 
-<DownloadCTA accent={accent} />
-
-
+      <DownloadCTA
+        accent={accent}
+      />
 
       {/* Minifigure detail modal */}
 
       <Modal
-        visible={!!selected}
+        visible={selected !== null}
         transparent
         animationType="fade"
-        onRequestClose={() => setSelected(null)}
+        onRequestClose={() =>
+          setSelected(null)
+        }
       >
         <View
           style={{
@@ -317,71 +420,87 @@ export default function SeriesPage() {
           }}
         >
           <View
-            style={[
-              s.card,
-              {
-                flex: 0,
-                width: "100%",
-                maxWidth: 400,
-                maxHeight: "90%",
-              },
-            ]}
+            style={{
+              width: "100%",
+              maxWidth: 400,
+              maxHeight: "90%",
+              backgroundColor: c.panel,
+              borderWidth: 1,
+              borderColor: accent,
+              borderRadius: 16,
+              padding: 16,
+              flexShrink: 1,
+              overflow: "hidden",
+            }}
           >
-            <ScrollView>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => setSelected(null)}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Close minifigure details"
+              onPress={() =>
+                setSelected(null)
+              }
+              style={{
+                alignSelf: "flex-end",
+                padding: 8,
+                marginBottom: 8,
+              }}
+            >
+              <Text style={s.link}>
+                Close ×
+              </Text>
+            </Pressable>
+
+            {selected && (
+              <ScrollView
                 style={{
-                  alignSelf: "flex-end",
-                  padding: 8,
+                  flexGrow: 0,
+                  flexShrink: 1,
                 }}
+                contentContainerStyle={{
+                  gap: 12,
+                  paddingBottom: 4,
+                }}
+                showsVerticalScrollIndicator={
+                  false
+                }
               >
-                <Text style={s.link}>
-                  Close ×
+                <CatalogImage
+                  key={selected.id}
+                  path={selected.image}
+                  name={
+                    selected.name ??
+                    selected.id
+                  }
+                  height={220}
+                />
+
+                <Text
+                  style={[
+                    s.eyebrow,
+                    { color: accent },
+                  ]}
+                >
+                  {series.name} · {series.Set}
                 </Text>
-              </Pressable>
 
-              {selected && (
-                <View style={{ gap: 12 }}>
-                  <CatalogImage
-                    key={selected.image}
-                    path={selected.image}
-                    name={
-                      selected.name ??
-                      selected.id
-                    }
-                    height={220}
-                  />
+                <Text style={s.heading}>
+                  {selected.name ??
+                    selected.id}
+                </Text>
 
-                  <Text
-                    style={[
-                      s.eyebrow,
-                      { color: accent },
-                    ]}
-                  >
-                    {series.name} · {series.Set}
-                  </Text>
-
-                  <Text style={s.heading}>
-                    {selected.name ?? selected.id}
-                  </Text>
-
-                  <Text
-                    style={
-                      selected.canScan
-                        ? s.green
-                        : s.muted
-                    }
-                  >
-                    {selected.canScan
-                      ? "Code mapping available"
-                      : "Scanning pending"}
-                  </Text>
-
-                  <GooglePlayButton />
-                </View>
-              )}
-            </ScrollView>
+                <Text
+                  style={
+                    selected.canScan
+                      ? s.green
+                      : s.muted
+                  }
+                >
+                  {selected.canScan
+                    ? "✓ Code mapping available"
+                    : "Scanning pending"}
+                </Text>
+              </ScrollView>
+            )}
           </View>
         </View>
       </Modal>

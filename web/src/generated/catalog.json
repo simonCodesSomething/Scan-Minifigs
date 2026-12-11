@@ -1,0 +1,1295 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T19:18:50.440Z",
+  "catalogUpdatedAt": "2026-12-11T17:00:15.82168+00:00",
+  "statistics": {
+    "eligibleSeries": 10,
+    "retrievedFigures": 120,
+    "retrievedCodeRows": 336,
+    "scannableSeries": 10,
+    "scannableFigures": 120,
+    "uniqueCodes": 336
+  },
+  "series": [
+    {
+      "series_id": 54,
+      "id": "series-30",
+      "name": "Series 30",
+      "Set": "71054",
+      "release_year": 2027,
+      "release_order": 30,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/series-30.webp",
+      "accent_color": "#A78BFA",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "series-30-agility-trainer",
+          "seriesId": "series-30",
+          "name": "Agility Trainer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-agility-trainer.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-bear-costume-fan",
+          "seriesId": "series-30",
+          "name": "Bear Costume Fan",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-bear-costume-fan.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-champion-knight",
+          "seriesId": "series-30",
+          "name": "Champion Knight",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-champion-knight.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-cyber-samurai",
+          "seriesId": "series-30",
+          "name": "Cyber Samurai",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-cyber-samurai.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-florist",
+          "seriesId": "series-30",
+          "name": "Florist",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-florist.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-game-show-host",
+          "seriesId": "series-30",
+          "name": "Game Show Host",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-game-show-host.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-gondolier",
+          "seriesId": "series-30",
+          "name": "Gondolier",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-gondolier.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-kaiju",
+          "seriesId": "series-30",
+          "name": "Kaiju",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-kaiju.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-neo-drifter",
+          "seriesId": "series-30",
+          "name": "Neo Drifter",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-neo-drifter.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-spa-customer",
+          "seriesId": "series-30",
+          "name": "Spa Customer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-spa-customer.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-spring-elf",
+          "seriesId": "series-30",
+          "name": "Spring Elf",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-spring-elf.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        },
+        {
+          "id": "series-30-treehouse-defender",
+          "seriesId": "series-30",
+          "name": "Treehouse Defender",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-treehouse-defender.webp",
+          "Set": "71054",
+          "canScan": true,
+          "codeCount": 1
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 12,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 47,
+      "id": "shrek-2026",
+      "name": "Shrek",
+      "Set": "71053",
+      "release_year": 2026,
+      "release_order": 1,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/shrek-2026.webp",
+      "accent_color": "#84A947",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "shrek-2026-big-bad-wolf",
+          "seriesId": "shrek-2026",
+          "name": "Big Bad Wolf",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-big-bad-wolf.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-dragon",
+          "seriesId": "shrek-2026",
+          "name": "Dragon",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-dragon.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-fairy-godmother",
+          "seriesId": "shrek-2026",
+          "name": "Fairy Godmother",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-fairy-godmother.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-fiona-donkey",
+          "seriesId": "shrek-2026",
+          "name": "Fiona & Donkey",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-fiona-donkey.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-gingy",
+          "seriesId": "shrek-2026",
+          "name": "Gingy",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-gingy.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-lord-farquaad",
+          "seriesId": "shrek-2026",
+          "name": "Lord Farquaad",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-lord-farquaad.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-merlin",
+          "seriesId": "shrek-2026",
+          "name": "Merlin",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-merlin.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-pinocchio",
+          "seriesId": "shrek-2026",
+          "name": "Pinocchio",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-pinocchio.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-prince-charming",
+          "seriesId": "shrek-2026",
+          "name": "Prince Charming",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-prince-charming.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-puss-in-boots",
+          "seriesId": "shrek-2026",
+          "name": "Puss in Boots",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-puss-in-boots.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-shrek",
+          "seriesId": "shrek-2026",
+          "name": "Shrek",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-shrek.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "shrek-2026-thelonious",
+          "seriesId": "shrek-2026",
+          "name": "Thelonious",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/shrek-2026/shrek-thelonious.webp",
+          "Set": "71053",
+          "canScan": true,
+          "codeCount": 3
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 36,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 1,
+      "id": "series-29",
+      "name": "Series 29",
+      "Set": "71052",
+      "release_year": 2026,
+      "release_order": 2,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/series-29.webp",
+      "accent_color": "#F59E0B",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "series-29-bionicle-cosplayer",
+          "seriesId": "series-29",
+          "name": "Bionicle Cosplayer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-bionicle-cosplayer.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-boba-cup-fan",
+          "seriesId": "series-29",
+          "name": "Boba Cup Fan",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-boba-cup-fan.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-chocolatier",
+          "seriesId": "series-29",
+          "name": "Chocolatier",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-chocolatier.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-cute-witch",
+          "seriesId": "series-29",
+          "name": "Cute Witch",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-cute-witch.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-marine-biologist",
+          "seriesId": "series-29",
+          "name": "Marine Biologist",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-marine-biologist.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-monster-hunter",
+          "seriesId": "series-29",
+          "name": "Monster Hunter",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-monster-hunter.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-mysterious-ronin",
+          "seriesId": "series-29",
+          "name": "Mysterious Ronin",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-mysterious-ronin.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-robot-t-rex",
+          "seriesId": "series-29",
+          "name": "Robot T. rex",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-robot-t-rex.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-soccer-goalkeeper",
+          "seriesId": "series-29",
+          "name": "Soccer Goalkeeper",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-soccer-goalkeeper.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-trash-monster",
+          "seriesId": "series-29",
+          "name": "Trash Monster",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-trash-monster.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-tuba-player",
+          "seriesId": "series-29",
+          "name": "Tuba Player",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-tuba-player.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "series-29-unicorn-elf",
+          "seriesId": "series-29",
+          "name": "Unicorn Elf",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-29/series-29-unicorn-elf.webp",
+          "Set": "71052",
+          "canScan": true,
+          "codeCount": 4
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 48,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 46,
+      "id": "series-28",
+      "name": "Series 28",
+      "Set": "71051",
+      "release_year": 2026,
+      "release_order": 3,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/series-28.webp",
+      "accent_color": "#2DD4BF",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "series-28-crocodile-costume",
+          "seriesId": "series-28",
+          "name": "Crocodile Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-crocodile-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-cute-bunny-costume",
+          "seriesId": "series-28",
+          "name": "Cute Bunny Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-cute-bunny-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-dalmatian-costume",
+          "seriesId": "series-28",
+          "name": "Dalmatian Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-dalmatian-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-dolphin-costume",
+          "seriesId": "series-28",
+          "name": "Dolphin Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-dolphin-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-fluffy-cat-costume",
+          "seriesId": "series-28",
+          "name": "Fluffy Cat Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-fluffy-cat-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-frog-costume",
+          "seriesId": "series-28",
+          "name": "Frog Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-frog-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-goldfish-costume",
+          "seriesId": "series-28",
+          "name": "Goldfish Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-goldfish-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-koala-costume",
+          "seriesId": "series-28",
+          "name": "Koala Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-koala-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-lion-costume",
+          "seriesId": "series-28",
+          "name": "Lion Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-lion-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-monkey-costume",
+          "seriesId": "series-28",
+          "name": "Monkey Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-monkey-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-parrot-costume",
+          "seriesId": "series-28",
+          "name": "Parrot Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-parrot-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-28-peacock-costume",
+          "seriesId": "series-28",
+          "name": "Peacock Costume",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-28/series-28-peacock-costume.webp",
+          "Set": "71051",
+          "canScan": true,
+          "codeCount": 3
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 36,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 4,
+      "id": "spiderverse-2025",
+      "name": "Spider-Man: Across the Spider-Verse",
+      "Set": "71050",
+      "release_year": 2025,
+      "release_order": 2,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/spiderverse-2025.webp",
+      "accent_color": "#EC4899",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "spiderverse-2025-charlotte-webber-sun-spider",
+          "seriesId": "spiderverse-2025",
+          "name": "Charlotte Webber / Sun-Spider",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-charlotte-webber-sun-spider.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-gwen-stacy-spider-gwen",
+          "seriesId": "spiderverse-2025",
+          "name": "Gwen Stacy / Spider-Gwen",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-gwen-stacy-spider-gwen.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-hobie-brown-spider-punk",
+          "seriesId": "spiderverse-2025",
+          "name": "Hobie Brown / Spider-Punk",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-hobie-brown-spider-punk.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-margo-kess-spider-byte",
+          "seriesId": "spiderverse-2025",
+          "name": "Margo Kess / Spider-Byte",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-margo-kess-spider-byte.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-miguel-ohara-spider-man-2099",
+          "seriesId": "spiderverse-2025",
+          "name": "Miguel O'Hara / Spider-Man 2099",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-miguel-ohara-spider-man-2099.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-miles-g-morales-prowler",
+          "seriesId": "spiderverse-2025",
+          "name": "Miles G. Morales / Prowler",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-miles-g-morales-prowler.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-miles-morales-spider-man",
+          "seriesId": "spiderverse-2025",
+          "name": "Miles Morales / Spider-Man",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-miles-morales-spider-man.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-patrick-ohara-web-slinger",
+          "seriesId": "spiderverse-2025",
+          "name": "Patrick O'Hara / Web-Slinger",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-patrick-ohara-web-slinger.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-pavitr-prabhakar-spider-man-india",
+          "seriesId": "spiderverse-2025",
+          "name": "Pavitr Prabhakar / Spider-Man India",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-pavitr-prabhakar-spider-man-india.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-peter-b-parker-spider-man-mayday-parker",
+          "seriesId": "spiderverse-2025",
+          "name": "Peter B. Parker / Spider-Man & May 'Mayday' Parker",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-peter-b-parker-spider-man-mayday-parker.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-peter-parker-werewolf-spider-man",
+          "seriesId": "spiderverse-2025",
+          "name": "Peter Parker / Werewolf Spider-Man",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-peter-parker-werewolf-spider-man.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        },
+        {
+          "id": "spiderverse-2025-petra-parker-cyborg-spider-woman",
+          "seriesId": "spiderverse-2025",
+          "name": "Petra Parker / Cyborg Spider-Woman",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/spiderverse-2025/spiderverse-petra-parker-cyborg-spider-woman.webp",
+          "Set": "71050",
+          "canScan": true,
+          "codeCount": 4
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 48,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 5,
+      "id": "series-f1-2025",
+      "name": "F1 Series 1",
+      "Set": "71049",
+      "release_year": 2025,
+      "release_order": 3,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/series-f1-2025.webp",
+      "accent_color": "#E34C4C",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "series-f1-2025-aston-martin-aramco-f1-team",
+          "seriesId": "series-f1-2025",
+          "name": "Aston Martin Aramco F1 Team",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-aston-martin-aramco-f1-team.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-bwt-alpine-f1-team",
+          "seriesId": "series-f1-2025",
+          "name": "BWT Alpine F1 Team",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-bwt-alpine-f1-team.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-f1-academy-race-car",
+          "seriesId": "series-f1-2025",
+          "name": "F1 Academy Race Car",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-f1-academy-race-car.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-formula-1-race-car",
+          "seriesId": "series-f1-2025",
+          "name": "Formula 1 Race Car",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-formula-1-race-car.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-mclaren-formula-1-team",
+          "seriesId": "series-f1-2025",
+          "name": "McLaren Formula 1 Team",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-mclaren-formula-1-team.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-mercedes-amg-petronas-f1-team",
+          "seriesId": "series-f1-2025",
+          "name": "Mercedes-AMG Petronas F1 Team",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-mercedes-amg-petronas-f1-team.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-moneygram-haas-f1-team",
+          "seriesId": "series-f1-2025",
+          "name": "MoneyGram Haas F1 Team",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-moneygram-haas-f1-team.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-oracle-red-bull-racing-rb20",
+          "seriesId": "series-f1-2025",
+          "name": "Oracle Red Bull Racing RB20",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-oracle-red-bull-racing-rb20.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-scuderia-ferrari",
+          "seriesId": "series-f1-2025",
+          "name": "Scuderia Ferrari",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-scuderia-ferrari.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-stake-f1-team-kick-sauber",
+          "seriesId": "series-f1-2025",
+          "name": "Stake F1 Team Kick Sauber",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-stake-f1-team-kick-sauber.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-visa-cash-app-rb-formula-one-team",
+          "seriesId": "series-f1-2025",
+          "name": "Visa Cash App RB Formula One Team",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-visa-cash-app-rb-formula-one-team.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-f1-2025-williams-racing",
+          "seriesId": "series-f1-2025",
+          "name": "Williams Racing",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-f1-2025/series-f1-williams-racing.webp",
+          "Set": "71049",
+          "canScan": true,
+          "codeCount": 3
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 36,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 3,
+      "id": "series-27",
+      "name": "Series 27",
+      "Set": "71048",
+      "release_year": 2025,
+      "release_order": 1,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/series-27.webp",
+      "accent_color": "#FB923C",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "series-27-astronomer-kid",
+          "seriesId": "series-27",
+          "name": "Astronomer Kid",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-astronomer-kid.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-bogeyman",
+          "seriesId": "series-27",
+          "name": "Bogeyman",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-bogeyman.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-cat-lover",
+          "seriesId": "series-27",
+          "name": "Cat Lover",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-cat-lover.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-cupid",
+          "seriesId": "series-27",
+          "name": "Cupid",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-cupid.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-hamster-costume-fan",
+          "seriesId": "series-27",
+          "name": "Hamster Costume Fan",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-hamster-costume-fan.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-jetpack-racer",
+          "seriesId": "series-27",
+          "name": "Jetpack Racer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-jetpack-racer.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-longboarder",
+          "seriesId": "series-27",
+          "name": "Longboarder",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-longboarder.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-pirate-quartermaster",
+          "seriesId": "series-27",
+          "name": "Pirate Quartermaster",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-pirate-quartermaster.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-plush-toy-collector",
+          "seriesId": "series-27",
+          "name": "Plush Toy Collector",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-plush-toy-collector.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-pterodactyl-costume-fan",
+          "seriesId": "series-27",
+          "name": "Pterodactyl Costume Fan",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-pterodactyl-costume-fan.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-steampunk-inventor",
+          "seriesId": "series-27",
+          "name": "Steampunk Inventor",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-steampunk-inventor.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-27-wolfpack-beastmaster",
+          "seriesId": "series-27",
+          "name": "Wolfpack Beastmaster",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-27/series-27-wolfpack-beastmaster.webp",
+          "Set": "71048",
+          "canScan": true,
+          "codeCount": 2
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 24,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 8,
+      "id": "dnd-2024",
+      "name": "Dungeons & Dragons",
+      "Set": "71047",
+      "release_year": 2024,
+      "release_order": 3,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/dnd-2024.webp",
+      "accent_color": "#E5AD47",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "dnd-2024-aarakocra-ranger",
+          "seriesId": "dnd-2024",
+          "name": "Aarakocra Ranger",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-aarakocra-ranger.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-dragonborn-paladin",
+          "seriesId": "dnd-2024",
+          "name": "Dragonborn Paladin",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-dragonborn-paladin.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-dwarf-barbarian",
+          "seriesId": "dnd-2024",
+          "name": "Dwarf Barbarian",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-dwarf-barbarian.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-elf-bard",
+          "seriesId": "dnd-2024",
+          "name": "Elf Bard",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-elf-bard.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-gith-warlock",
+          "seriesId": "dnd-2024",
+          "name": "Gith Warlock",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-gith-warlock.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-halfling-druid",
+          "seriesId": "dnd-2024",
+          "name": "Halfling Druid",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-halfling-druid.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-mind-flayer",
+          "seriesId": "dnd-2024",
+          "name": "Mind Flayer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-mind-flayer.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-strahd-von-zarovich",
+          "seriesId": "dnd-2024",
+          "name": "Strahd von Zarovich",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-strahd-von-zarovich.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-szass-tam",
+          "seriesId": "dnd-2024",
+          "name": "Szass Tam",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-szass-tam.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-tasha-the-witch-queen",
+          "seriesId": "dnd-2024",
+          "name": "Tasha the Witch Queen",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-tasha-the-witch-queen.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-the-lady-of-pain",
+          "seriesId": "dnd-2024",
+          "name": "The Lady of Pain",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-the-lady-of-pain.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "dnd-2024-tiefling-sorcerer",
+          "seriesId": "dnd-2024",
+          "name": "Tiefling Sorcerer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/dnd-2024/dnd-tiefling-sorcerer.webp",
+          "Set": "71047",
+          "canScan": true,
+          "codeCount": 3
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 36,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 6,
+      "id": "series-26",
+      "name": "Series 26: Space",
+      "Set": "71046",
+      "release_year": 2024,
+      "release_order": 1,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/series-26.webp",
+      "accent_color": "#38BDF8",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "series-26-alien-beetlezoid",
+          "seriesId": "series-26",
+          "name": "Alien Beetlezoid",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-alien-beetlezoid.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-alien-tourist",
+          "seriesId": "series-26",
+          "name": "Alien Tourist",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-alien-tourist.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-blacktron-mutant",
+          "seriesId": "series-26",
+          "name": "Blacktron Mutant",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-blacktron-mutant.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-flying-saucer-costume-fan",
+          "seriesId": "series-26",
+          "name": "Flying Saucer Costume Fan",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-flying-saucer-costume-fan.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-ice-planet-explorer",
+          "seriesId": "series-26",
+          "name": "Ice Planet Explorer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-ice-planet-explorer.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-imposter",
+          "seriesId": "series-26",
+          "name": "Imposter",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-imposter.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-m-tron-powerlifter",
+          "seriesId": "series-26",
+          "name": "M-Tron Powerlifter",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-m-tron-powerlifter.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-nurse-android",
+          "seriesId": "series-26",
+          "name": "Nurse Android",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-nurse-android.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-orion",
+          "seriesId": "series-26",
+          "name": "Orion",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-orion.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-retro-space-heroine",
+          "seriesId": "series-26",
+          "name": "Retro Space Heroine",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-retro-space-heroine.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-robot-butler",
+          "seriesId": "series-26",
+          "name": "Robot Butler",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-robot-butler.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        },
+        {
+          "id": "series-26-spacewalking-astronaut",
+          "seriesId": "series-26",
+          "name": "Spacewalking Astronaut",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-26/series-26-spacewalking-astronaut.webp",
+          "Set": "71046",
+          "canScan": true,
+          "codeCount": 3
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 36,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 7,
+      "id": "series-25",
+      "name": "Series 25",
+      "Set": "71045",
+      "release_year": 2024,
+      "release_order": 2,
+      "total_figures": 12,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/series-25.webp",
+      "accent_color": "#60A5FA",
+      "can_scan": true,
+      "status": "available",
+      "figures": [
+        {
+          "id": "series-25-e-sports-gamer",
+          "seriesId": "series-25",
+          "name": "E-Sports Gamer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-e-sports-gamer.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-fierce-barbarian",
+          "seriesId": "series-25",
+          "name": "Fierce Barbarian",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-fierce-barbarian.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-film-noir-detective",
+          "seriesId": "series-25",
+          "name": "Film Noir Detective",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-film-noir-detective.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-fitness-instructor",
+          "seriesId": "series-25",
+          "name": "Fitness Instructor",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-fitness-instructor.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-goatherd",
+          "seriesId": "series-25",
+          "name": "Goatherd",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-goatherd.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-harpy",
+          "seriesId": "series-25",
+          "name": "Harpy",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-harpy.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-mushroom-sprite",
+          "seriesId": "series-25",
+          "name": "Mushroom Sprite",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-mushroom-sprite.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-pet-groomer",
+          "seriesId": "series-25",
+          "name": "Pet Groomer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-pet-groomer.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-sprinter",
+          "seriesId": "series-25",
+          "name": "Sprinter",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-sprinter.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-train-kid",
+          "seriesId": "series-25",
+          "name": "Train Kid",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-train-kid.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-triceratops-costume-fan",
+          "seriesId": "series-25",
+          "name": "Triceratops Costume Fan",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-triceratops-costume-fan.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "series-25-vampire-knight",
+          "seriesId": "series-25",
+          "name": "Vampire Knight",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-25/series-25-vampire-knight.webp",
+          "Set": "71045",
+          "canScan": true,
+          "codeCount": 2
+        }
+      ],
+      "catalogedFigures": 12,
+      "scannableFigures": 12,
+      "uniqueCodes": 24,
+      "coveragePercentage": 100
+    }
+  ]
+}

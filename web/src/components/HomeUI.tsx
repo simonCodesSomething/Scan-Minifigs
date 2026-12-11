@@ -1,11 +1,9 @@
 
 import {
-    Image,
     Pressable,
     StyleSheet,
     Text,
     View,
-    useWindowDimensions,
 } from "react-native";
 
 import { Link } from "expo-router";
@@ -15,12 +13,14 @@ import {
     FAQ,
     GooglePlayButton,
     Grid,
+    Heading,
     SeriesCard,
     SeriesImage,
     s,
     seriesAccent,
 } from "./CatalogUI";
 
+import { SITE } from "../config/site";
 import { homeStyles as h } from "../styles/home";
 import type { CatalogSeries } from "../types/catalog";
 
@@ -50,38 +50,25 @@ const FEATURES = [
 // Illustrative phone preview
 
 export function PhonePreview() {
-  const { width } = useWindowDimensions();
-  const isMobile = width < 800;
-
   return (
-    <View
-      accessible={false}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[
-        h.heroArt,
-        isMobile && h.heroArtMobile,
-      ]}
+    <div
+      className="sm-hero-art"
+      aria-hidden="true"
     >
       <View style={h.glow} />
 
-      <View
-        style={[
-          h.phone,
-          isMobile && h.phoneMobile,
-        ]}
-      >
+      <div className="sm-phone">
         <View style={h.notch} />
 
         <Text style={h.phoneTitle}>
-          Scan-Minifigs
+          {SITE.name}
         </Text>
 
         <View style={h.scanWindow}>
-          <Image
-            source={require("../../assets/branding/app-icon.png")}
-            style={h.scanLogo}
-            resizeMode="cover"
+          <img
+            src={SITE.paths.appIcon}
+            alt=""
+            className="sm-scan-logo"
           />
         </View>
 
@@ -94,47 +81,28 @@ export function PhonePreview() {
             Add it to your collection
           </Text>
         </View>
-      </View>
+      </div>
 
       <Text style={s.muted}>
         Illustrative app preview
       </Text>
-    </View>
+    </div>
   );
 }
 
 // Homepage hero section
 
 export function HomeHero() {
-  const { width } = useWindowDimensions();
-  const isMobile = width < 800;
-
   return (
-    <View
-      style={[
-        h.hero,
-        isMobile && h.heroMobile,
-      ]}
-    >
-      <View
-        style={[
-          h.heroContent,
-          isMobile && h.heroContentMobile,
-        ]}
-      >
+    <div className="sm-hero">
+      <div className="sm-hero-content">
         <Text style={s.eyebrow}>
           SCAN. IDENTIFY. COLLECT.
         </Text>
 
-        <Text
-          accessibilityRole="header"
-          style={[
-            h.heroTitle,
-            isMobile && h.heroTitleMobile,
-          ]}
-        >
+        <h1 className="sm-hero-title">
           Free LEGO® Minifigure Scanner
-        </Text>
+        </h1>
 
         <Text style={h.heroDescription}>
           Know what's inside compatible mystery boxes
@@ -153,7 +121,11 @@ export function HomeHero() {
         </Text>
 
         <View style={h.features}>
-          <Text style={s.name}>
+          <Text
+            accessibilityRole="header"
+            aria-level={2}
+            style={s.name}
+          >
             Built for minifigure collectors
           </Text>
 
@@ -180,10 +152,10 @@ export function HomeHero() {
             </View>
           ))}
         </View>
-      </View>
+      </div>
 
       <PhonePreview />
-    </View>
+    </div>
   );
 }
 
@@ -194,36 +166,21 @@ export function LatestSeriesSpotlight({
 }: {
   series: CatalogSeries;
 }) {
-  const { width } = useWindowDimensions();
-  const isMobile = width < 800;
   const accent = seriesAccent(series);
 
   return (
-    <View
-      style={[
-        h.spotlight,
-        {
-          borderColor: accent,
-          backgroundColor: accent + "12",
-        },
-        isMobile && h.spotlightMobile,
-      ]}
+    <div
+      className="sm-spotlight"
+      style={{
+        borderColor: accent,
+        backgroundColor: accent + "12",
+      }}
     >
-      <View
-        style={[
-          h.spotlightImage,
-          isMobile && h.spotlightMobileContent,
-        ]}
-      >
+      <div className="sm-spotlight-image">
         <SeriesImage series={series} hero />
-      </View>
+      </div>
 
-      <View
-        style={[
-          h.spotlightContent,
-          isMobile && h.spotlightMobileContent,
-        ]}
-      >
+      <div className="sm-spotlight-content">
         <Text
           style={[
             s.eyebrow,
@@ -247,6 +204,7 @@ export function LatestSeriesSpotlight({
 
         <Text
           accessibilityRole="header"
+          aria-level={2}
           style={h.spotlightTitle}
         >
           {series.name}
@@ -297,8 +255,8 @@ export function LatestSeriesSpotlight({
             </Text>
           </Pressable>
         </Link>
-      </View>
-    </View>
+      </div>
+    </div>
   );
 }
 
@@ -319,12 +277,9 @@ export function SupportedSeries({
             EXPLORE THE CATALOG
           </Text>
 
-          <Text
-            accessibilityRole="header"
-            style={s.heading}
-          >
+          <Heading level={2}>
             Explore supported series
-          </Text>
+          </Heading>
 
           <Text style={s.body}>
             Discover collections with supported
@@ -390,12 +345,9 @@ export function HowToScan() {
         SCAN BEFORE YOU BUY
       </Text>
 
-      <Text
-        accessibilityRole="header"
-        style={s.heading}
-      >
+      <Heading level={2}>
         How to scan LEGO minifigure boxes
-      </Text>
+      </Heading>
 
       <Grid columns={3}>
         {SCAN_STEPS.map((step, index) => (
@@ -412,9 +364,9 @@ export function HowToScan() {
               </Text>
             </View>
 
-            <Text style={s.name}>
+            <Heading level={3}>
               {step.title}
-            </Text>
+            </Heading>
 
             <Text style={s.body}>
               {step.description}
@@ -435,12 +387,9 @@ export function HomeFAQ({
 }) {
   return (
     <View style={h.section}>
-      <Text
-        accessibilityRole="header"
-        style={s.heading}
-      >
+      <Heading level={2}>
         Frequently asked questions
-      </Text>
+      </Heading>
 
       <FAQ
         question="Is Scan-Minifigs free?"

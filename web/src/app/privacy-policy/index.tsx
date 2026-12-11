@@ -7,9 +7,18 @@ import {
     View,
 } from "react-native";
 
-import Head from "expo-router/head";
+import type { Metadata } from "expo-router/server";
 
 import {
+    createPrivacyMetadata,
+} from "../../config/seo";
+
+export function generateMetadata(): Metadata {
+  return createPrivacyMetadata();
+}
+
+import {
+    Heading,
     Page,
     s,
 } from "../../components/CatalogUI";
@@ -59,12 +68,9 @@ function PolicySection({
 }) {
   return (
     <View style={l.section}>
-      <Text
-        accessibilityRole="header"
-        style={s.heading}
-      >
+      <Heading level={2}>
         {title}
-      </Text>
+      </Heading>
 
       {children}
     </View>
@@ -114,26 +120,6 @@ function Bullet({
 export default function PrivacyPolicyScreen() {
   return (
     <>
-      <Head>
-        <title>
-          Privacy Policy | Scan-Minifigs
-        </title>
-
-        <meta
-          name="description"
-          content="Privacy Policy for Scan-Minifigs: camera access, collections, Supabase, push notifications, ads, and optional purchases."
-        />
-
-        <link
-          rel="canonical"
-          href="https://scanminifigsapp.com/privacy-policy/"
-        />
-
-        <meta
-          name="theme-color"
-          content="#061426"
-        />
-      </Head>
 
       <Page>
         <View style={l.container}>

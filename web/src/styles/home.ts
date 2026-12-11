@@ -2,49 +2,7 @@ import { StyleSheet } from "react-native";
 import { colors as c } from "./theme";
 
 export const homeStyles = StyleSheet.create({
-  // Hero section
-
-  hero: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 32,
-    paddingVertical: 24,
-  },
-
-  heroMobile: {
-    flexDirection: "column",
-    alignItems: "stretch",
-    gap: 24,
-    paddingVertical: 8,
-  },
-
-  heroContent: {
-    flex: 1,
-    gap: 18,
-    minWidth: 0,
-  },
-
-  heroContentMobile: {
-    flex: undefined,
-    flexGrow: 0,
-    flexShrink: 0,
-    flexBasis: "auto",
-    width: "100%",
-  },
-
-  heroTitle: {
-    color: c.text,
-    fontSize: 48,
-    lineHeight: 54,
-    fontWeight: "800",
-    letterSpacing: -1.5,
-  },
-
-  heroTitleMobile: {
-    fontSize: 34,
-    lineHeight: 40,
-    letterSpacing: -0.8,
-  },
+  // Homepage hero content
 
   heroDescription: {
     color: c.muted,
@@ -102,23 +60,6 @@ export const homeStyles = StyleSheet.create({
 
   // Illustrative phone preview
 
-  heroArt: {
-    flex: 0.85,
-    minHeight: 440,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 20,
-  },
-
-  heroArtMobile: {
-    flex: undefined,
-    flexGrow: 0,
-    flexShrink: 0,
-    flexBasis: "auto",
-    width: "100%",
-    minHeight: 360,
-  },
-
   glow: {
     position: "absolute",
     width: 310,
@@ -127,23 +68,6 @@ export const homeStyles = StyleSheet.create({
     borderRadius: 155,
     backgroundColor: "#123D6A",
     opacity: 0.45,
-  },
-
-  phone: {
-    width: 250,
-    backgroundColor: "#071421",
-    borderWidth: 3,
-    borderColor: "#456580",
-    borderRadius: 32,
-    padding: 13,
-    gap: 18,
-    transform: [{ rotate: "8deg" }],
-  },
-
-  phoneMobile: {
-    width: 220,
-    maxWidth: "100%",
-    transform: [{ rotate: "0deg" }],
   },
 
   notch: {
@@ -171,11 +95,6 @@ export const homeStyles = StyleSheet.create({
     overflow: "hidden",
   },
 
-  scanLogo: {
-    width: "100%",
-    height: "100%",
-  },
-
   scanResult: {
     backgroundColor: "#10323E",
     borderRadius: 10,
@@ -195,49 +114,6 @@ export const homeStyles = StyleSheet.create({
   },
 
   // Latest scannable series spotlight
-
-  spotlight: {
-    width: "100%",
-    borderWidth: 1,
-    borderTopWidth: 5,
-    borderRadius: 16,
-    padding: 18,
-    gap: 24,
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  spotlightMobile: {
-    flexDirection: "column",
-    alignItems: "stretch",
-    gap: 20,
-    padding: 14,
-  },
-
-  spotlightImage: {
-    flex: 1.2,
-    minWidth: 0,
-  },
-
-  spotlightContent: {
-    flex: 1,
-    minWidth: 0,
-    gap: 12,
-  },
-
-  // Reset desktop flex sizing on mobile.
-  // Allows the image and text to occupy their
-  // natural heights without overlapping.
-
-  spotlightMobileContent: {
-    flex: undefined,
-    flexGrow: 0,
-    flexShrink: 0,
-    flexBasis: "auto",
-    width: "100%",
-    height: "auto",
-    alignSelf: "stretch",
-  },
 
   spotlightTitle: {
     fontSize: 30,

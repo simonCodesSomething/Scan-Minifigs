@@ -1,41 +1,89 @@
 
 import { Link } from "expo-router";
-import { useState, type ReactNode } from "react";
+
 import {
-  Image,
-  Linking,
+  Children,
+  useState,
+  type ReactNode,
+} from "react";
+
+import {
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
-  useWindowDimensions,
 } from "react-native";
 
+import { SITE } from "../config/site";
 import { colors as c } from "../styles/theme";
+
 import type {
   CatalogMinifigure,
   CatalogSeries,
 } from "../types/catalog";
 
-const play =
-  "https://play.google.com/store/apps/details?id=com.simonreact.scanminifigs";
+// Semantic HTML headings
+
+export function Heading({
+  children,
+  level = 2,
+  color,
+}: {
+  children: ReactNode;
+  level?: 1 | 2 | 3;
+  color?: string;
+}) {
+  const Tag =
+    level === 1
+      ? "h1"
+      : level === 2
+        ? "h2"
+        : "h3";
+
+  return (
+    <Tag
+      style={{
+        margin: 0,
+        padding: 0,
+        color: color ?? c.text,
+        fontSize:
+          level === 1
+            ? 34
+            : level === 2
+              ? 24
+              : 17,
+        fontWeight:
+          level === 1 ? 800 : 700,
+        fontFamily:
+          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+        overflowWrap: "break-word",
+      }}
+    >
+      {children}
+    </Tag>
+  );
+}
 
 // Series accent color
 
 export const seriesAccent = (
-  series: CatalogSeries
+  series: CatalogSeries,
 ): string => {
-  const value = series.accent_color?.trim();
+  const value =
+    series.accent_color?.trim();
 
-  return value && /^#[0-9a-fA-F]{6}$/.test(value)
+  return value &&
+    /^#[0-9a-fA-F]{6}$/.test(value)
     ? value
     : "#38BDF8";
 };
 
 // Resolve catalog image URLs
 
-export const imageUri = (path: string | null) =>
+export const imageUri = (
+  path: string | null,
+) =>
   !path
     ? undefined
     : /^https:\/\//i.test(path)
@@ -43,6 +91,38 @@ export const imageUri = (path: string | null) =>
       : `https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/${path
           .replace(/^\/+/, "")
           .replace(/^minifigs\//, "")}`;
+
+// Native HTML image
+
+function WebImage({
+  uri,
+  alt,
+  eager = false,
+  onError,
+}: {
+  uri: string;
+  alt: string;
+  eager?: boolean;
+  onError?: () => void;
+}) {
+  return (
+    <img
+      src={uri}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      onError={onError}
+      style={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        minWidth: 0,
+        minHeight: 0,
+        objectFit: "contain",
+      }}
+    />
+  );
+}
 
 // Individual figure image
 
@@ -55,21 +135,21 @@ export function CatalogImage({
   name: string;
   height?: number;
 }) {
-  const [failed, setFailed] = useState(false);
+  const [failedUri, setFailedUri] =
+    useState<string | null>(null);
+
   const uri = imageUri(path);
 
   return (
     <View style={[s.imageBox, { height }]}>
-      {uri && !failed ? (
-        <Image
-          accessibilityLabel={name}
-          source={{ uri }}
-          style={{
-            width: "100%",
-            height: "100%",
-          }}
-          resizeMode="contain"
-          onError={() => setFailed(true)}
+      {uri && failedUri !== uri ? (
+        <WebImage
+          key={uri}
+          uri={uri}
+          alt={name}
+          onError={() =>
+            setFailedUri(uri)
+          }
         />
       ) : (
         <Text
@@ -95,7 +175,8 @@ export function SeriesImage({
   hero?: boolean;
 }) {
   const group =
-    series.group_image_url?.trim() || null;
+    series.group_image_url?.trim() ||
+    null;
 
   const cover = series.imageURL;
 
@@ -108,7 +189,9 @@ export function SeriesImage({
   const useGroup =
     !!group && failedGroup !== group;
 
-  const path = useGroup ? group : cover;
+  const path =
+    useGroup ? group : cover;
+
   const uri = imageUri(path);
 
   return (
@@ -127,18 +210,17 @@ export function SeriesImage({
         justifyContent: "center",
       }}
     >
-      {uri && (useGroup || failedCover !== cover) ? (
-        <Image
+      {uri &&
+      (useGroup || failedCover !== cover) ? (
+        <WebImage
           key={uri}
-          accessibilityLabel={`${series.name} ${
-            useGroup ? "group image" : "cover"
+          uri={uri}
+          alt={`LEGO ${series.name} (${series.Set}) ${
+            useGroup
+              ? "complete collection"
+              : "series cover"
           }`}
-          source={{ uri }}
-          style={{
-            width: "100%",
-            height: "100%",
-          }}
-          resizeMode="contain"
+          eager={hero}
           onError={() =>
             useGroup
               ? setFailedGroup(group)
@@ -158,18 +240,36 @@ export function SeriesImage({
 
 export function GooglePlayButton() {
   return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel="Get Scan-Minifigs on Google Play"
-      onPress={() => Linking.openURL(play)}
-      style={s.googlePlayButton}
+    <a
+      href={SITE.googlePlayUrl}
+      aria-label="Get Scan-Minifigs on Google Play"
+      style={{
+        display: "flex",
+        width: 150,
+        height: 46,
+        flexShrink: 0,
+        alignSelf: "flex-start",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+        textDecoration: "none",
+      }}
     >
-      <Image
-        source={require("../../assets/branding/google-play-badge.png")}
-        style={s.googlePlayImage}
-        resizeMode="contain"
+      <img
+        src="/google-play-badge.png"
+        alt="Get it on Google Play"
+        width={195}
+        height={70}
+        style={{
+          display: "block",
+          width: 195,
+          height: 70,
+          flexShrink: 0,
+          objectFit: "contain",
+          transform: "scale(1.65)",
+        }}
       />
-    </Pressable>
+    </a>
   );
 }
 
@@ -192,7 +292,7 @@ export function AppStorePlaceholder() {
   );
 }
 
-// Reusable download CTA
+// Reusable responsive download CTA
 
 export function DownloadCTA({
   accent = "#38BDF8",
@@ -203,85 +303,81 @@ export function DownloadCTA({
   title?: string;
   description?: string;
 }) {
-  const { width } = useWindowDimensions();
-  const isMobile = width < 760;
-
   const safeAccent =
     /^#[0-9a-fA-F]{6}$/.test(accent)
       ? accent
       : "#38BDF8";
 
   return (
-    <View
-      style={[
-        s.downloadCTA,
-        {
-          borderColor: safeAccent,
-          backgroundColor: safeAccent + "18",
-          flexDirection: isMobile
-            ? "column"
-            : "row",
-          alignItems: isMobile
-            ? "flex-start"
-            : "center",
-        },
-      ]}
+    <div
+      className="sm-download-cta"
+      style={{
+        width: "100%",
+        boxSizing: "border-box",
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: safeAccent,
+        borderRadius: 14,
+        padding: "16px 20px",
+        backgroundColor:
+          safeAccent + "18",
+      }}
     >
-      {/* Heading and description */}
-
-      <View
-        style={[
-          s.downloadContent,
-          !isMobile && { flex: 1 },
-        ]}
-      >
-        <Text style={s.heading}>
+      <div className="sm-download-content">
+        <Heading level={2}>
           {title}
-        </Text>
+        </Heading>
 
         <Text style={s.body}>
           {description}
         </Text>
-      </View>
+      </div>
 
-      {/* Platform download badges */}
-
-      <View
-        style={[
-          s.downloadActions,
-          isMobile && {
-            width: "100%",
-            justifyContent: "flex-start",
-          },
-        ]}
-      >
+      <div className="sm-download-actions">
         <GooglePlayButton />
 
         <AppStorePlaceholder />
-      </View>
-    </View>
+      </div>
+    </div>
+  );
+}
+
+// Website branding
+
+function BrandLogo({
+  size,
+}: {
+  size: number;
+}) {
+  return (
+    <img
+      src={SITE.paths.appIcon}
+      alt="Scan-Minifigs app logo"
+      width={size}
+      height={size}
+      style={{
+        display: "block",
+        width: size,
+        height: size,
+        borderRadius: 8,
+        objectFit: "contain",
+        flexShrink: 0,
+      }}
+    />
   );
 }
 
 // Website header
-
 
 export function Header() {
   return (
     <View style={s.header}>
       <Link href="/" asChild>
         <Pressable style={s.brand}>
-          <Image
-            source={require("../../assets/branding/app-icon.png")}
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 8,
-            }}
-          />
+          <BrandLogo size={34} />
 
           <Text style={s.name}>
-            Scan-Minifigs
+            {SITE.name}
           </Text>
         </Pressable>
       </Link>
@@ -319,26 +415,17 @@ export function Header() {
   );
 }
 
-
 // Website footer
-
 
 export function Footer() {
   return (
     <View style={s.footer}>
       <Link href="/" asChild>
         <Pressable style={s.brand}>
-          <Image
-            source={require("../../assets/branding/app-icon.png")}
-            style={{
-              width: 28,
-              height: 28,
-              borderRadius: 7,
-            }}
-          />
+          <BrandLogo size={28} />
 
           <Text style={s.name}>
-            Scan-Minifigs
+            {SITE.name}
           </Text>
         </Pressable>
       </Link>
@@ -374,16 +461,17 @@ export function Footer() {
       </View>
 
       <Text style={s.muted}>
-        © 2026 Scan-Minifigs. LEGO®, the LEGO® logo,
-        and LEGO® Minifigures are trademarks of the
-        LEGO Group. Scan-Minifigs is an independent
-        app and is not affiliated with, sponsored,
-        authorized, or endorsed by the LEGO Group.
+        © {SITE.copyrightYear} {SITE.name}.
+        LEGO®, the LEGO® logo, and LEGO®
+        Minifigures are trademarks of the
+        LEGO Group. Scan-Minifigs is an
+        independent app and is not affiliated
+        with, sponsored, authorized, or
+        endorsed by the LEGO Group.
       </Text>
     </View>
   );
 }
-
 
 // Shared page layout
 
@@ -420,7 +508,8 @@ export function SeriesCard({
 }: {
   series: CatalogSeries;
 }) {
-  const accent = seriesAccent(series);
+  const accent =
+    seriesAccent(series);
 
   return (
     <Link
@@ -457,7 +546,8 @@ export function SeriesCard({
           style={{
             padding: 14,
             gap: 9,
-            backgroundColor: accent + "18",
+            backgroundColor:
+              accent + "18",
             flex: 1,
           }}
         >
@@ -473,9 +563,9 @@ export function SeriesCard({
               : ""}
           </Text>
 
-          <Text style={s.name}>
+          <Heading level={3}>
             {series.name}
-          </Text>
+          </Heading>
 
           <Text style={s.green}>
             {series.scannableFigures}/
@@ -558,7 +648,8 @@ export function ScanningCoverage({
       label: "Figures",
     },
     {
-      value: `${series.scannableFigures}/${total}`,
+      value:
+        `${series.scannableFigures}/${total}`,
       label: "Figures with codes",
     },
     {
@@ -570,7 +661,10 @@ export function ScanningCoverage({
   return (
     <View style={s.metrics}>
       {metrics.map(({ value, label }) => (
-        <View key={label} style={s.metric}>
+        <View
+          key={label}
+          style={s.metric}
+        >
           <Text style={s.number}>
             {value}
           </Text>
@@ -589,7 +683,7 @@ export function ScanningCoverage({
   );
 }
 
-// Expandable FAQ
+// Expandable, pre-rendered HTML FAQ
 
 export function FAQ({
   question,
@@ -598,87 +692,104 @@ export function FAQ({
   question: string;
   answer: string;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] =
+    useState(false);
 
   return (
-    <View style={s.card}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{
-          expanded: open,
-        }}
-        onPress={() => setOpen(!open)}
+    <details
+      onToggle={(event) =>
+        setOpen(
+          event.currentTarget.open,
+        )
+      }
+      style={{
+        backgroundColor: c.panel,
+        border: `1px solid ${c.border}`,
+        borderRadius: 12,
+        padding: 12,
+        boxSizing: "border-box",
+        width: "100%",
+        color: c.text,
+        fontFamily:
+          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      }}
+    >
+      <summary
         style={{
-          flexDirection: "row",
+          display: "flex",
+          alignItems: "center",
           justifyContent: "space-between",
           gap: 12,
+          cursor: "pointer",
+          listStyle: "none",
+          fontSize: 17,
+          fontWeight: 700,
         }}
       >
-        <Text
-          style={[
-            s.name,
-            { flex: 1 },
-          ]}
-        >
+        <span style={{ flex: 1 }}>
           {question}
-        </Text>
+        </span>
 
-        <Text style={s.link}>
+        <span
+          aria-hidden="true"
+          style={{
+            color: c.blue,
+            fontSize: 14,
+            fontWeight: 600,
+          }}
+        >
           {open ? "−" : "+"}
-        </Text>
-      </Pressable>
+        </span>
+      </summary>
 
-      {open && (
-        <Text style={s.body}>
-          {answer}
-        </Text>
-      )}
-    </View>
+      <div
+        style={{
+          marginTop: 10,
+          color: c.muted,
+          fontSize: 15,
+          lineHeight: "24px",
+        }}
+      >
+        {answer}
+      </div>
+    </details>
   );
 }
 
-// Responsive card grid
+// CSS-based responsive card grid.
+//
+// The browser determines the number of columns
+// immediately, including during static rendering.
+//
+// No useWindowDimensions or hydration-dependent
+// layout calculations are required.
 
 export function Grid({
   children,
   columns = 4,
 }: {
-  children: ReactNode[];
+  children: ReactNode;
   columns?: number;
 }) {
-  const { width } = useWindowDimensions();
-
-  const count =
+  const gridClass =
     columns === 3
-      ? width < 540
-        ? 1
-        : width < 900
-          ? 2
-          : 3
-      : width < 600
-        ? 2
-        : columns;
+      ? "sm-grid sm-grid-3"
+      : "sm-grid sm-grid-4";
 
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        flexWrap: "wrap",
-        marginHorizontal: -6,
-      }}
-    >
-      {children.map((child, i) => (
-        <View
-          key={i}
-          style={{
-            width: `${100 / count}%`,
-            padding: 6,
-          }}
-        >
-          {child}
-        </View>
-      ))}
-    </View>
+    <div className={gridClass}>
+      {Children.map(
+        children,
+        (child) =>
+          child == null
+            ? null
+            : (
+                <div className="sm-grid-item">
+                  {child}
+                </div>
+              ),
+      )}
+    </div>
   );
 }
 
@@ -853,7 +964,7 @@ export const s = StyleSheet.create({
     textAlign: "center",
   },
 
-  // Download CTA styles
+  // Retained shared CTA styles
 
   downloadCTA: {
     width: "100%",
@@ -877,8 +988,7 @@ export const s = StyleSheet.create({
     gap: 12,
   },
 
-  // Google Play badge
-  // Compensates for the PNG's apparent transparent padding
+  // Retained Google Play badge styles
 
   googlePlayButton: {
     width: 150,
@@ -896,7 +1006,6 @@ export const s = StyleSheet.create({
   },
 
   // App Store placeholder
-  // Matches the Google Play button dimensions
 
   appStorePlaceholder: {
     width: 150,

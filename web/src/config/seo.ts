@@ -1,0 +1,164 @@
+import type { Metadata } from "expo-router/server";
+
+import { seriesUrl, SITE, siteUrl } from "./site";
+
+import type { CatalogSeries } from "../types/catalog";
+
+type PageMetadataOptions = {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  imageAlt?: string;
+};
+
+// Resolve catalog image URLs.
+
+function resolveImage(path: string | null | undefined): string | undefined {
+  if (!path) {
+    return undefined;
+  }
+
+  if (/^https:\/\//i.test(path)) {
+    return path;
+  }
+
+  return (
+    "https://miyaurjujuibvcoyrncs.supabase.co" +
+    "/storage/v1/object/public/minifigs/" +
+    path.replace(/^\/+/, "").replace(/^minifigs\//, "")
+  );
+}
+
+// Shared page metadata.
+
+export function createPageMetadata({
+  title,
+  description,
+  path,
+  image,
+  imageAlt,
+}: PageMetadataOptions): Metadata {
+  const canonical = siteUrl(path);
+
+  const socialImage = image ?? siteUrl(SITE.paths.appIcon);
+
+  return {
+    title,
+
+    description,
+
+    applicationName: SITE.name,
+
+    alternates: {
+      canonical,
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      title,
+      description,
+      url: canonical,
+
+      images: [
+        {
+          url: socialImage,
+          alt: imageAlt ?? SITE.name,
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [socialImage],
+    },
+
+    other: {
+      "theme-color": SITE.themeColor,
+    },
+  };
+}
+
+// Homepage metadata.
+
+export function createHomeMetadata(): Metadata {
+  return createPageMetadata({
+    title: SITE.title,
+
+    description: SITE.description,
+
+    path: SITE.paths.home,
+
+    imageAlt: "Scan-Minifigs app logo",
+  });
+}
+
+// Series directory metadata.
+
+export function createSeriesDirectoryMetadata(): Metadata {
+  return createPageMetadata({
+    title: "Scannable LEGO Minifigure Series & Catalog | Scan-Minifigs",
+
+    description:
+      "Explore LEGO Minifigure series supported by Scan-Minifigs. Browse figures, Data Matrix scanning coverage, set numbers and collection guides.",
+
+    path: SITE.paths.series,
+  });
+}
+
+// Individual series metadata.
+
+export function createSeriesMetadata(series: CatalogSeries): Metadata {
+  const total = series.total_figures ?? series.catalogedFigures;
+
+  const title = `LEGO ${series.name} (${series.Set}) Scanner | Scan-Minifigs`;
+
+  const description =
+    `Explore LEGO ${series.name} (${series.Set}). ` +
+    `${series.scannableFigures} of ${total} figures have Data Matrix code mappings. ` +
+    "Identify compatible mystery boxes and track your collection.";
+
+  const image =
+    resolveImage(series.group_image_url) ?? resolveImage(series.imageURL);
+
+  return createPageMetadata({
+    title,
+
+    description,
+
+    path: new URL(seriesUrl(series.Set)).pathname,
+
+    image,
+
+    imageAlt: `LEGO ${series.name} (${series.Set}) collection`,
+  });
+}
+
+// Support page metadata.
+
+export function createSupportMetadata(): Metadata {
+  return createPageMetadata({
+    title: "LEGO Minifigure Scanner Help & Support | Scan-Minifigs",
+
+    description:
+      "Get help with the Scan-Minifigs LEGO minifigure scanner, supported Data Matrix codes, collection tracking, app settings and troubleshooting.",
+
+    path: SITE.paths.support,
+  });
+}
+
+// Privacy policy metadata.
+
+export function createPrivacyMetadata(): Metadata {
+  return createPageMetadata({
+    title: "Privacy Policy | Scan-Minifigs",
+
+    description:
+      "Privacy Policy for Scan-Minifigs: camera access, collections, Supabase, push notifications, ads, and optional purchases.",
+
+    path: SITE.paths.privacyPolicy,
+  });
+}

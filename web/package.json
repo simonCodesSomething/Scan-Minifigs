@@ -38,7 +38,15 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
+    "catalog:generate": "node scripts/generate-catalog.mjs",
+    "export:web": "expo export --platform web --clear",
+    "pages:prepare": "node scripts/prepare-pages.mjs",
+    "sitemap:generate": "node scripts/generate-sitemap.mjs",
+    "assets:prepare": "node scripts/prepare-assets.mjs",
+    "build": "npm run catalog:generate && npm run typecheck && npm run export:web && npm run pages:prepare && npm run sitemap:generate && npm run assets:prepare",
+    "preview": "python3 -m http.server 8082 --directory dist"
   },
   "private": true
 }
