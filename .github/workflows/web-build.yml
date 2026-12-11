@@ -1,0 +1,153 @@
+name: Scan-Minifigs Web Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan-minifigs-web-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and Validate Web Catalog
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: web
+
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_NO_TELEMETRY: "1"
+      CI: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Validate environment configuration
+        shell: bash
+        run: |
+          if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ]; then
+            echo "::error::Missing EXPO_PUBLIC_SUPABASE_URL"
+            exit 1
+          fi
+
+          if [ -z "$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Missing EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+            exit 1
+          fi
+
+          if [[ "$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY" != sb_publishable_* ]]; then
+            echo "::error::A Supabase publishable key is required."
+            exit 1
+          fi
+
+          echo "Environment configuration validated."
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production website
+        run: npm run build
+
+      - name: Validate deployment output
+        shell: bash
+        run: |
+          required_files=(
+            "index.html"
+            "series/index.html"
+            "support/index.html"
+            "privacy-policy/index.html"
+            "404.html"
+            "sitemap.xml"
+            "robots.txt"
+            "app-ads.txt"
+            "CNAME"
+            ".nojekyll"
+            "favicon.ico"
+            "app-icon.png"
+            "google-play-badge.png"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [ ! -f "dist/$file" ]; then
+              echo "::error::Missing deployment file: $file"
+              exit 1
+            fi
+
+            echo "PASS: $file"
+          done
+
+          echo "Deployment output validated."
+
+      - name: Generate build summary
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from "node:fs";
+
+          const catalog = JSON.parse(
+            readFileSync(
+              "src/generated/catalog.json",
+              "utf8"
+            )
+          );
+
+          const sitemap = readFileSync(
+            "dist/sitemap.xml",
+            "utf8"
+          );
+
+          const totalUrls =
+            (sitemap.match(/<loc>/g) ?? []).length;
+
+          const summary = [
+            "## Scan-Minifigs Web Build",
+            "",
+            "| Metric | Result |",
+            "|---|---|",
+            `| Published series | ${catalog.series.length} |`,
+            `| Cataloged figures | ${catalog.statistics.retrievedFigures} |`,
+            `| Scannable figures | ${catalog.statistics.scannableFigures} |`,
+            `| Known code mappings | ${catalog.statistics.uniqueCodes} |`,
+            `| Sitemap URLs | ${totalUrls} |`,
+            `| Catalog updated | ${catalog.catalogUpdatedAt} |`,
+            "| TypeScript validation | Passed |",
+            "| Static export | Passed |",
+            "| Route validation | Passed |",
+            "| Deployment assets | Passed |",
+            "| Production deployment | Not performed |",
+            "",
+            "The website build is available as a workflow artifact.",
+            ""
+          ].join("\n");
+
+          appendFileSync(
+            process.env.GITHUB_STEP_SUMMARY,
+            summary
+          );
+          NODE
+
+      - name: Upload website build
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-minifigs-web-build
+          path: web/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

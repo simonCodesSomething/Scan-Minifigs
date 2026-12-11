@@ -138,8 +138,8 @@ export default function PrivacyPolicyScreen() {
             </Text>
 
             <Text style={s.body}>
-              How Scan-Minifigs collects, uses,
-              and protects information.
+              How the Scan-Minifigs mobile app and website
+              collect, use, and protect information.
             </Text>
           </View>
 
@@ -155,13 +155,97 @@ export default function PrivacyPolicyScreen() {
             <Paragraph>
               We aim to collect and process only
               the information necessary to operate
-              and improve the app.
+              and improve the app and website.
             </Paragraph>
 
             <Text style={l.updated}>
-              Last updated: December 3, 2026
+              Last updated: December 11, 2026
             </Text>
           </PolicyCard>
+
+          {/* Website privacy */}
+
+          <PolicySection title="Website Privacy and Catalog Browsing">
+            <PolicyCard title="Website Functionality">
+              <Paragraph>
+                The Scan-Minifigs website provides access to
+                publicly available minifigure catalog information
+                without requiring a user account.
+              </Paragraph>
+
+              <Paragraph>
+                The website does not currently request camera
+                access, register push notification tokens, or
+                store or synchronize your personal collection.
+                The mobile app disclosures below describe features
+                of supported versions of the mobile application.
+              </Paragraph>
+            </PolicyCard>
+
+            <PolicyCard title="Hosting and Catalog Services">
+              <Paragraph>
+                The website is hosted using GitHub Pages and
+                retrieves catalog information and images from
+                Supabase. These providers may process technical
+                information, including IP addresses, browser
+                information and request metadata, to deliver
+                content, maintain security and operate their services.
+              </Paragraph>
+
+              <Paragraph>
+                Technical information may be retained by these
+                providers according to their own privacy policies
+                and retention practices. For more information:
+              </Paragraph>
+
+              <Bullet>
+                <PolicyLink url="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+                  GitHub General Privacy Statement
+                </PolicyLink>
+              </Bullet>
+
+              <Bullet>
+                <PolicyLink url="https://supabase.com/privacy">
+                  Supabase Privacy Policy
+                </PolicyLink>
+              </Bullet>
+            </PolicyCard>
+
+            <PolicyCard title="Browser Storage and Advertising">
+              <Paragraph>
+                Catalog information may be temporarily cached in
+                browser memory to improve performance. Your browser
+                may also cache website resources according to its
+                settings.
+              </Paragraph>
+
+              <Paragraph>
+                Scan-Minifigs does not currently display advertisements
+                on the website or intentionally set advertising cookies
+                or deploy analytics trackers on the website. This does
+                not exclude technical processing by hosting and catalog
+                service providers. The advertising disclosures below
+                relate to supported versions of the mobile application.
+              </Paragraph>
+            </PolicyCard>
+
+            <PolicyCard title="External Websites and Contact">
+              <Paragraph>
+                The website links to external services, including
+                Google Play and Buy Me a Coffee. When you follow these
+                links, those services operate under their own privacy
+                policies and terms.
+              </Paragraph>
+
+              <Paragraph>
+                If you contact us by email, we receive your email
+                address, message and any information you voluntarily
+                provide. We use this information to respond to your
+                inquiry and maintain relevant support correspondence.
+                Please avoid sending unnecessary sensitive information.
+              </Paragraph>
+            </PolicyCard>
+          </PolicySection>
 
           {/* Information collection */}
 
@@ -760,8 +844,8 @@ export default function PrivacyPolicyScreen() {
             <PolicyCard>
               <Paragraph>
                 This Privacy Policy may be updated
-                from time to time as the app, its
-                services, or applicable requirements
+                from time to time as the app, website,
+                their services, or applicable requirements
                 change.
               </Paragraph>
 
