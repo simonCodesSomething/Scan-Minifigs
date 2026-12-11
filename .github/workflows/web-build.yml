@@ -2,6 +2,9 @@ name: Scan-Minifigs Web Build
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/web-catalog
 
 permissions:
   contents: read
