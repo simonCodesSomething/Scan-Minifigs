@@ -12,11 +12,27 @@ export const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.lg,
   },
+
+  // Scrollable Home content
+  scrollView: {
+    flex: 1,
+  },
   content: {
     flexGrow: 1,
     paddingTop: spacing.md,
-    paddingBottom: 0,
+    paddingBottom: spacing.md,
   },
+
+  // Anchored Home advertisement
+  anchoredAdContainer: {
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+    backgroundColor: colors.backgroundDark,
+  },
+
   // Catalog loading and error states
   catalogStatusContainer: {
     flex: 1,
@@ -54,6 +70,7 @@ export const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "700",
   },
+
   // Header
   header: {
     marginBottom: spacing.lg,
@@ -69,6 +86,7 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
     color: colors.textSecondaryOnDark,
   },
+
   // Scan Card
   scanCard: {
     backgroundColor: colors.surfaceDark,
@@ -150,6 +168,7 @@ export const styles = StyleSheet.create({
     ...typography.captionBold,
     color: colors.textOnPrimary,
   },
+
   // Sections
   section: {
     marginBottom: spacing.xxl,
@@ -159,6 +178,7 @@ export const styles = StyleSheet.create({
     color: colors.textOnDark,
     marginBottom: spacing.md + 2,
   },
+
   // Placeholder
   placeholderCard: {
     backgroundColor: colors.surfaceCardDark,
@@ -170,6 +190,7 @@ export const styles = StyleSheet.create({
     ...typography.body,
     textAlign: "center",
   },
+
   // Collection Progress
   progressCard: {
     backgroundColor: colors.surfaceCardDark,
@@ -206,6 +227,7 @@ export const styles = StyleSheet.create({
     marginTop: spacing.md,
     fontWeight: "600",
   },
+
   // Recent Discoveries
   recentCard: {
     flexDirection: "row",

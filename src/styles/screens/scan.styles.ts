@@ -241,6 +241,8 @@ export const styles = StyleSheet.create({
     color: colors.white,
     textAlign: "center",
     marginBottom: 10,
+    width: "100%",
+    flexShrink: 1,
   },
 
   resultSubtitle: {
