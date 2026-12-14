@@ -7,9 +7,9 @@ import {
 
 import { Link } from "expo-router";
 
-import type {
-    Metadata,
-} from "expo-router/server";
+import type { Metadata } from "expo-router/server";
+
+import AdBanner from "../components/AdBanner.web";
 
 import {
     DownloadCTA,
@@ -25,21 +25,13 @@ import {
     SupportedSeries,
 } from "../components/HomeUI";
 
-import {
-    useCatalog,
-} from "../components/useCatalog";
+import { useCatalog } from "../components/useCatalog";
 
-import {
-    createHomeMetadata,
-} from "../config/seo";
+import { createHomeMetadata } from "../config/seo";
 
-import {
-    homeStyles as h,
-} from "../styles/home";
+import { homeStyles as h } from "../styles/home";
 
-import {
-    colors as c,
-} from "../styles/theme";
+import { colors as c } from "../styles/theme";
 
 // Static homepage metadata.
 
@@ -50,23 +42,21 @@ export function generateMetadata(): Metadata {
 // Homepage.
 
 export default function HomeScreen() {
-  const {
-    data,
-    loading,
-    error,
-  } = useCatalog();
+  const { data, loading, error } = useCatalog();
 
-  const latestSeries =
-    data[0];
+  const latestSeries = data[0];
 
-  const featuredSeries =
-    data.slice(1, 4);
+  const featuredSeries = data.slice(1, 4);
 
   return (
     <Page>
       {/* Homepage introduction */}
 
       <HomeHero />
+
+      {/* Upper homepage advertisement */}
+
+      <AdBanner placement="homeUpper" />
 
       {/* Catalog loading state */}
 
@@ -117,10 +107,16 @@ export default function HomeScreen() {
       {/* Additional supported series */}
 
       {data.length > 1 && (
-        <SupportedSeries
-          series={featuredSeries}
-          total={data.length}
-        />
+        <>
+          <SupportedSeries
+            series={featuredSeries}
+            total={data.length}
+          />
+
+          {/* Mid-page homepage advertisement */}
+
+          <AdBanner placement="homeMid" />
+        </>
       )}
 
       {/* Scanning instructions */}
@@ -129,9 +125,7 @@ export default function HomeScreen() {
 
       {/* Frequently asked questions */}
 
-      <HomeFAQ
-        latestSeries={latestSeries}
-      />
+      <HomeFAQ latestSeries={latestSeries} />
 
       {/* Download call to action */}
 

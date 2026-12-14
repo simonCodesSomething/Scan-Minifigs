@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T21:13:24.666Z",
-  "catalogUpdatedAt": "2026-12-11T17:00:15.82168+00:00",
+  "generatedAt": "2026-12-14T21:17:55.748Z",
+  "catalogUpdatedAt": "2026-12-14T15:57:46.594237+00:00",
   "statistics": {
     "eligibleSeries": 10,
     "retrievedFigures": 120,
-    "retrievedCodeRows": 336,
+    "retrievedCodeRows": 348,
     "scannableSeries": 10,
     "scannableFigures": 120,
-    "uniqueCodes": 336
+    "uniqueCodes": 348
   },
   "series": [
     {
@@ -32,7 +32,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-agility-trainer.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-bear-costume-fan",
@@ -41,7 +41,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-bear-costume-fan.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-champion-knight",
@@ -50,7 +50,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-champion-knight.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-cyber-samurai",
@@ -59,7 +59,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-cyber-samurai.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-florist",
@@ -68,7 +68,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-florist.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-game-show-host",
@@ -77,7 +77,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-game-show-host.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-gondolier",
@@ -86,7 +86,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-gondolier.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-kaiju",
@@ -95,7 +95,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-kaiju.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-neo-drifter",
@@ -104,7 +104,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-neo-drifter.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-spa-customer",
@@ -113,7 +113,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-spa-customer.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-spring-elf",
@@ -122,7 +122,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-spring-elf.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         },
         {
           "id": "series-30-treehouse-defender",
@@ -131,12 +131,12 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-treehouse-defender.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 1
+          "codeCount": 2
         }
       ],
       "catalogedFigures": 12,
       "scannableFigures": 12,
-      "uniqueCodes": 12,
+      "uniqueCodes": 24,
       "coveragePercentage": 100
     },
     {

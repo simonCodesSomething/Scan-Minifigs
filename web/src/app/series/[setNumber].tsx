@@ -19,6 +19,8 @@ import {
     View,
 } from "react-native";
 
+import AdBanner from "../../components/AdBanner.web";
+
 import {
     CatalogImage,
     DownloadCTA,
@@ -34,18 +36,14 @@ import {
     SeriesImage,
 } from "../../components/CatalogUI";
 
-import {
-    useCatalog,
-} from "../../components/useCatalog";
+import { useCatalog } from "../../components/useCatalog";
 
 import {
     createPageMetadata,
     createSeriesMetadata,
 } from "../../config/seo";
 
-import {
-    colors as c,
-} from "../../styles/theme";
+import { colors as c } from "../../styles/theme";
 
 import type {
     CatalogMinifigure,
@@ -65,11 +63,9 @@ const publishedCatalog =
 export async function generateStaticParams(): Promise<
   Record<string, string>[]
 > {
-  return publishedCatalog.map(
-    (series) => ({
-      setNumber: series.Set,
-    }),
-  );
+  return publishedCatalog.map((series) => ({
+    setNumber: series.Set,
+  }));
 }
 
 // Generate unique SEO metadata for each series.
@@ -83,17 +79,14 @@ export const generateMetadata: GenerateMetadataFunction = (
       ? params.setNumber
       : "";
 
-  const series =
-    publishedCatalog.find(
-      (item) =>
-        item.Set === setNumber,
-    );
+  const series = publishedCatalog.find(
+    (item) => item.Set === setNumber,
+  );
 
   if (!series) {
     return {
       ...createPageMetadata({
-        title:
-          "Series Not Found | Scan-Minifigs",
+        title: "Series Not Found | Scan-Minifigs",
 
         description:
           "Browse supported LEGO Minifigure series in the Scan-Minifigs catalog.",
@@ -119,20 +112,13 @@ export default function SeriesPage() {
       setNumber: string;
     }>();
 
-  const {
-    data,
-    loading,
-    error,
-  } = useCatalog();
+  const { data, loading, error } = useCatalog();
 
   const [selected, setSelected] =
-    useState<CatalogMinifigure | null>(
-      null,
-    );
+    useState<CatalogMinifigure | null>(null);
 
   const series = data.find(
-    (item) =>
-      item.Set === setNumber,
+    (item) => item.Set === setNumber,
   );
 
   // Loading and error states.
@@ -141,31 +127,23 @@ export default function SeriesPage() {
     return (
       <Page>
         {loading ? (
-          <ActivityIndicator
-            color={c.blue}
-          />
+          <ActivityIndicator color={c.blue} />
         ) : (
           <Text style={s.body}>
-            {error ??
-              "Series not found."}
+            {error ?? "Series not found."}
           </Text>
         )}
 
-        <Link
-          href="/series"
-          style={s.link}
-        >
+        <Link href="/series" style={s.link}>
           Browse series
         </Link>
       </Page>
     );
   }
 
-  const accent =
-    seriesAccent(series);
+  const accent = seriesAccent(series);
 
-  const figures =
-    series.figures;
+  const figures = series.figures;
 
   return (
     <Page>
@@ -179,27 +157,17 @@ export default function SeriesPage() {
           gap: 8,
         }}
       >
-        <Link
-          href="/"
-          style={s.link}
-        >
+        <Link href="/" style={s.link}>
           Home
         </Link>
 
-        <Text style={s.muted}>
-          /
-        </Text>
+        <Text style={s.muted}>/</Text>
 
-        <Link
-          href="/series"
-          style={s.link}
-        >
+        <Link href="/series" style={s.link}>
           Series
         </Link>
 
-        <Text style={s.muted}>
-          /
-        </Text>
+        <Text style={s.muted}>/</Text>
 
         <Text
           style={[
@@ -266,44 +234,58 @@ export default function SeriesPage() {
         />
       </View>
 
-      {/* Collection and scanning coverage */}
 
-      <View style={s.section}>
-        <Text
-          style={[
-            s.eyebrow,
-            { color: accent },
-          ]}
-        >
-          EXPLORE THE COLLECTION
-        </Text>
+{/* Collection and scanning coverage */}
 
-        <Heading level={2}>
-          Meet all {series.catalogedFigures} figures
-        </Heading>
+<View style={s.section}>
+  <Text
+    style={[
+      s.eyebrow,
+      { color: accent },
+    ]}
+  >
+    EXPLORE THE COLLECTION
+  </Text>
 
-        <ScanningCoverage
-          series={series}
-        />
+  <Heading level={2}>
+    Meet all {series.catalogedFigures} figures
+  </Heading>
 
-        <Grid>
-          {figures.map((figure) => (
-            <MinifigureCard
-              key={figure.id}
-              figure={figure}
-              onPress={() =>
-                setSelected(figure)
-              }
-            />
-          ))}
-        </Grid>
+  <ScanningCoverage series={series} />
 
-        {!figures.length && (
-          <Text style={s.body}>
-            No figures available for this series.
-          </Text>
-        )}
-      </View>
+  {/* Upper series details advertisement */}
+
+  {figures.length > 0 && (
+    <AdBanner placement="seriesDetailsUpper" />
+  )}
+
+  {/* Complete minifigure collection */}
+
+  <Grid>
+    {figures.map((figure) => (
+      <MinifigureCard
+        key={figure.id}
+        figure={figure}
+        onPress={() =>
+          setSelected(figure)
+        }
+      />
+    ))}
+  </Grid>
+
+  {/* Advertisement below the collection */}
+
+  {figures.length > 0 && (
+    <AdBanner placement="seriesDetailsMid" />
+  )}
+
+  {!figures.length && (
+    <Text style={s.body}>
+      No figures available for this series.
+    </Text>
+  )}
+</View>
+
 
       {/* Scanning compatibility disclaimer */}
 
@@ -396,9 +378,7 @@ export default function SeriesPage() {
 
       {/* Download CTA */}
 
-      <DownloadCTA
-        accent={accent}
-      />
+      <DownloadCTA accent={accent} />
 
       {/* Minifigure detail modal */}
 
@@ -460,9 +440,7 @@ export default function SeriesPage() {
                   gap: 12,
                   paddingBottom: 4,
                 }}
-                showsVerticalScrollIndicator={
-                  false
-                }
+                showsVerticalScrollIndicator={false}
               >
                 <CatalogImage
                   key={selected.id}

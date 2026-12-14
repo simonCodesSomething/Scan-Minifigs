@@ -159,7 +159,7 @@ export default function PrivacyPolicyScreen() {
             </Paragraph>
 
             <Text style={l.updated}>
-              Last updated: December 11, 2026
+              Last updated: December 14, 2026
             </Text>
           </PolicyCard>
 
@@ -211,23 +211,184 @@ export default function PrivacyPolicyScreen() {
               </Bullet>
             </PolicyCard>
 
-            <PolicyCard title="Browser Storage and Advertising">
-              <Paragraph>
-                Catalog information may be temporarily cached in
-                browser memory to improve performance. Your browser
-                may also cache website resources according to its
-                settings.
-              </Paragraph>
+<PolicyCard title="Browser Storage and Cookies">
+  <Paragraph>
+    Catalog information may be temporarily cached in
+    browser memory to improve performance. Your browser
+    may also cache website resources according to its
+    settings.
+  </Paragraph>
 
-              <Paragraph>
-                Scan-Minifigs does not currently display advertisements
-                on the website or intentionally set advertising cookies
-                or deploy analytics trackers on the website. This does
-                not exclude technical processing by hosting and catalog
-                service providers. The advertising disclosures below
-                relate to supported versions of the mobile application.
-              </Paragraph>
-            </PolicyCard>
+  <Paragraph>
+    When website advertising and privacy management
+    features are enabled, Google and its advertising
+    partners may use cookies, local storage, web beacons,
+    and similar technologies to provide advertising
+    services and remember privacy preferences.
+  </Paragraph>
+
+  <Paragraph>
+    These technologies may be used to deliver
+    advertisements, measure advertising performance,
+    prevent fraud and abuse, and support personalized
+    advertising where permitted by applicable requirements
+    and your privacy choices.
+  </Paragraph>
+
+  <Paragraph>
+    You can manage cookies through your browser settings.
+    Blocking or deleting cookies may affect certain
+    website features and saved privacy preferences.
+  </Paragraph>
+</PolicyCard>
+
+<PolicyCard title="Website Advertising and Google AdSense">
+  <Paragraph>
+    The Scan-Minifigs website may display advertisements
+    through Google AdSense when website advertising is
+    enabled. Google AdSense is separate from the Google
+    AdMob advertising service used in the mobile app.
+  </Paragraph>
+
+  <Paragraph>
+    Google and third-party advertising vendors may collect
+    or process information when advertising services are
+    initialized or advertisements are requested or
+    displayed.
+  </Paragraph>
+
+  <Paragraph>
+    This information may include:
+  </Paragraph>
+
+  <Bullet>
+    IP addresses and approximate geographic location.
+  </Bullet>
+
+  <Bullet>
+    Browser information, device information, cookies,
+    and other online identifiers.
+  </Bullet>
+
+  <Bullet>
+    Website visits, advertisement impressions,
+    clicks, and interactions with advertisements.
+  </Bullet>
+
+  <Bullet>
+    Advertising performance, diagnostic information,
+    and fraud prevention information.
+  </Bullet>
+
+  <Paragraph>
+    Google and its advertising partners may use
+    advertising cookies and other identifiers to
+    personalize advertisements based on visits to this
+    website and other websites, subject to applicable
+    requirements and your privacy choices.
+  </Paragraph>
+
+  <Paragraph>
+    Third-party advertising providers may place or read
+    cookies in your browser, use web beacons, or process
+    IP addresses and other identifiers when providing
+    advertising services.
+  </Paragraph>
+
+  <Paragraph>
+    For more information about Google's advertising
+    technologies and privacy practices, please review:
+  </Paragraph>
+
+  <Bullet>
+    <PolicyLink url="https://policies.google.com/privacy">
+      Google Privacy Policy
+    </PolicyLink>
+  </Bullet>
+
+  <Bullet>
+    <PolicyLink url="https://policies.google.com/technologies/partner-sites">
+      How Google uses information from sites or apps
+      that use its services
+    </PolicyLink>
+  </Bullet>
+
+  <Bullet>
+    <PolicyLink url="https://myadcenter.google.com/">
+      Google My Ad Center
+    </PolicyLink>
+  </Bullet>
+
+  <Bullet>
+    <PolicyLink url="https://www.aboutads.info/choices/">
+      Digital Advertising Alliance Privacy Choices
+    </PolicyLink>
+  </Bullet>
+</PolicyCard>
+
+<PolicyCard title="Website Consent and Privacy Choices">
+  <Paragraph>
+    When enabled, Scan-Minifigs uses Google's Privacy
+    &amp; Messaging consent management platform to
+    communicate applicable advertising privacy choices
+    to website visitors.
+  </Paragraph>
+
+  <Paragraph>
+    Visitors in the European Economic Area, United
+    Kingdom, and Switzerland may be presented with
+    options to provide or decline consent and manage
+    advertising privacy preferences.
+  </Paragraph>
+
+  <Paragraph>
+    Visitors in applicable US states may be provided
+    with privacy options, including the ability to
+    opt out of the sale or sharing of personal
+    information or targeted advertising, where
+    applicable.
+  </Paragraph>
+
+  <Paragraph>
+    Where available, visitors can revisit their
+    privacy choices or withdraw previously provided
+    consent through the privacy settings or activation
+    link displayed on the website.
+  </Paragraph>
+
+  <Paragraph>
+    Advertising consent is not required to browse
+    the Scan-Minifigs catalog. Declining personalized
+    advertising may still result in eligible
+    non-personalized or limited advertisements,
+    depending on applicable requirements and privacy
+    preferences.
+  </Paragraph>
+
+  <Paragraph>
+    Information about participating advertising
+    partners and their processing purposes may be
+    available through the consent management
+    interface.
+  </Paragraph>
+
+  <Paragraph>
+    You may contact us using the email address in
+    the Contact section for assistance with applicable
+    privacy rights or requests.
+  </Paragraph>
+</PolicyCard>
+
+<PolicyCard title="Website Analytics">
+  <Paragraph>
+    Scan-Minifigs does not currently intentionally
+    deploy dedicated website analytics trackers.
+    This does not exclude technical processing by
+    hosting providers, catalog services, or advertising
+    providers when their respective services are enabled.
+  </Paragraph>
+</PolicyCard>
+
 
             <PolicyCard title="External Websites and Contact">
               <Paragraph>
@@ -861,14 +1022,14 @@ export default function PrivacyPolicyScreen() {
 
           <PolicySection title="Contact">
             <PolicyCard>
-              <Paragraph>
-                If you have questions about this
-                Privacy Policy or how Scan-Minifigs
-                handles information, or wish to
-                request deletion of notification
-                registration information, please
-                contact us at:
-              </Paragraph>
+<Paragraph>
+  If you have questions about this Privacy Policy,
+  how Scan-Minifigs handles information, website
+  advertising privacy choices, or wish to exercise
+  applicable privacy rights or request deletion of
+  notification registration information, please
+  contact us at:
+</Paragraph>
 
               <Paragraph>
                 <PolicyLink url="mailto:developersims@icloud.com">
