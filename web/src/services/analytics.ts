@@ -112,7 +112,7 @@ export function trackEvent(
   // No analytics requests are sent.
   if (__DEV__) {
     if (ANALYTICS_CONFIG.debugEnabled) {
-      console.debug(`[Analytics] ${eventName}`, sanitizedParameters);
+      console.log(`[Analytics] ${eventName}`, sanitizedParameters);
     }
 
     return;

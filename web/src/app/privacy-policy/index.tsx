@@ -379,15 +379,95 @@ export default function PrivacyPolicyScreen() {
   </Paragraph>
 </PolicyCard>
 
+
 <PolicyCard title="Website Analytics">
   <Paragraph>
-    Scan-Minifigs does not currently intentionally
-    deploy dedicated website analytics trackers.
-    This does not exclude technical processing by
-    hosting providers, catalog services, or advertising
-    providers when their respective services are enabled.
+    When enabled, Scan-Minifigs uses Google
+    Analytics 4 (GA4) to understand how visitors
+    use the website and improve its content,
+    functionality, and performance.
   </Paragraph>
+
+  <Paragraph>
+    Website analytics is optional and is only
+    initialized after you grant analytics consent.
+    Declining analytics does not prevent you
+    from using the website.
+  </Paragraph>
+
+  <Paragraph>
+    Analytics information may include:
+  </Paragraph>
+
+  <Bullet>
+    Website pages visited and navigation activity.
+  </Bullet>
+
+  <Bullet>
+    Traffic sources and referring websites.
+  </Bullet>
+
+  <Bullet>
+    Browser, device, and approximate geographic
+    information.
+  </Bullet>
+
+  <Bullet>
+    Interactions with LEGO series and minifigure
+    catalog entries.
+  </Bullet>
+
+  <Bullet>
+    Clicks on Google Play download buttons
+    and website support options.
+  </Bullet>
+
+  <Bullet>
+    Website engagement and usage statistics.
+  </Bullet>
+
+  <Paragraph>
+    Google Analytics may use cookies and similar
+    identifiers to measure website activity.
+    Scan-Minifigs does not intentionally send
+    personal contact information or individual
+    collection data to website analytics.
+  </Paragraph>
+
+  <Paragraph>
+    You can change or withdraw your analytics
+    consent at any time using the Analytics
+    Preferences option in the website footer.
+    Withdrawing consent disables further analytics
+    collection and attempts to remove accessible
+    analytics cookies from your browser.
+  </Paragraph>
+
+  <Paragraph>
+    Analytics consent is managed separately
+    from advertising consent. Accepting analytics
+    does not constitute acceptance of personalized
+    advertising.
+  </Paragraph>
+
+  <Paragraph>
+    For additional information, please review:
+  </Paragraph>
+
+  <Bullet>
+    <PolicyLink url="https://policies.google.com/privacy">
+      Google Privacy Policy
+    </PolicyLink>
+  </Bullet>
+
+  <Bullet>
+    <PolicyLink url="https://policies.google.com/technologies/partner-sites">
+      How Google uses information from sites
+      or apps that use its services
+    </PolicyLink>
+  </Bullet>
 </PolicyCard>
+
 
 
             <PolicyCard title="External Websites and Contact">
