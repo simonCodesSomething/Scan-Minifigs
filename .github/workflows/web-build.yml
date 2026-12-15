@@ -6,6 +6,7 @@ on:
     branches:
       - feature/web-catalog
       - feature/web-adsense
+      - feature/web-analytics
 
 permissions:
   contents: read

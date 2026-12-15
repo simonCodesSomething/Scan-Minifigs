@@ -1,8 +1,8 @@
 export const ANALYTICS_CONFIG = {
   // Global analytics switch.
   // Keep disabled until implementation,
-  // consent configuration, and testing are complete.
-  enabled: false,
+  // Enable consent-based website analytics.
+  enabled: true,
 
   // Enable console logging during development.
   debugEnabled: __DEV__,
