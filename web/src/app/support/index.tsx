@@ -1,12 +1,12 @@
 
 import { useState, type ReactNode } from "react";
-
 import {
     Linking,
     Pressable,
     Text,
     View,
 } from "react-native";
+import { trackEvent } from "../../services/analytics";
 
 import { Link } from "expo-router";
 
@@ -48,6 +48,24 @@ const MAIL_URL =
 
 const COFFEE_URL =
   SITE.buyMeACoffeeUrl;
+
+
+function openSupportEmail() {
+  trackEvent("supportClick", {
+    support_type: "email",
+  });
+
+  void Linking.openURL(MAIL_URL);
+}
+
+function openBuyMeACoffee() {
+  trackEvent("supportClick", {
+    support_type: "buy_me_a_coffee",
+  });
+
+  void Linking.openURL(COFFEE_URL);
+}
+
 
 // Support option card.
 
@@ -200,18 +218,14 @@ export default function SupportScreen() {
             icon="✉"
             title="Contact Support"
             description="Have a question or need help? Send us a message."
-            onPress={() =>
-              Linking.openURL(MAIL_URL)
-            }
+            onPress={openSupportEmail}
           />
 
           <SupportOption
             icon="☕"
             title="Buy Me a Coffee"
             description="Enjoying Scan-Minifigs? Support my independent apps and future projects."
-            onPress={() =>
-              Linking.openURL(COFFEE_URL)
-            }
+            onPress={openBuyMeACoffee}
           />
         </View>
 
@@ -294,9 +308,7 @@ export default function SupportScreen() {
               <Text
                 accessibilityRole="link"
                 style={l.link}
-                onPress={() =>
-                  Linking.openURL(COFFEE_URL)
-                }
+                onPress={openBuyMeACoffee}
               >
                 Buy Me a Coffee
               </Text>.
@@ -316,9 +328,7 @@ export default function SupportScreen() {
             <Text
               accessibilityRole="link"
               style={l.link}
-              onPress={() =>
-                Linking.openURL(MAIL_URL)
-              }
+              onPress={openSupportEmail}
             >
               {SUPPORT_EMAIL}
             </Text>{" "}
@@ -330,9 +340,7 @@ export default function SupportScreen() {
 
           <Pressable
             accessibilityRole="link"
-            onPress={() =>
-              Linking.openURL(MAIL_URL)
-            }
+            onPress={openSupportEmail}
             style={l.button}
           >
             <Text style={l.buttonText}>

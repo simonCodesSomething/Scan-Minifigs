@@ -1,11 +1,11 @@
 
 import { Link } from "expo-router";
-
 import {
   Children,
   useState,
   type ReactNode,
 } from "react";
+import { trackEvent } from "../services/analytics";
 
 import {
   Pressable,
@@ -22,6 +22,14 @@ import type {
   CatalogMinifigure,
   CatalogSeries,
 } from "../types/catalog";
+
+import {
+  ANALYTICS_CONFIG,
+} from "../config/analytics";
+
+import {
+  useAnalyticsConsent,
+} from "./AnalyticsConsent.web";
 
 // Semantic HTML headings
 
@@ -238,11 +246,19 @@ export function SeriesImage({
 
 // Google Play download button
 
+
 export function GooglePlayButton() {
   return (
     <a
       href={SITE.googlePlayUrl}
       aria-label="Get Scan-Minifigs on Google Play"
+      onClick={() => {
+        trackEvent("downloadAppClick", {
+          platform: "android",
+          store: "google_play",
+          page_path: window.location.pathname,
+        });
+      }}
       style={{
         display: "flex",
         width: 150,
@@ -272,6 +288,7 @@ export function GooglePlayButton() {
     </a>
   );
 }
+
 
 // Future Apple App Store placeholder
 
@@ -415,9 +432,22 @@ export function Header() {
   );
 }
 
+
 // Website footer
 
 export function Footer() {
+  const {
+    consentReady,
+    openPreferences,
+  } = useAnalyticsConsent();
+
+  const showAnalyticsPreferences =
+    consentReady &&
+    (
+      ANALYTICS_CONFIG.enabled ||
+      (__DEV__ && ANALYTICS_CONFIG.debugEnabled)
+    );
+
   return (
     <View style={s.footer}>
       <Link href="/" asChild>
@@ -458,6 +488,18 @@ export function Footer() {
         >
           Support
         </Link>
+
+        {showAnalyticsPreferences && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Manage analytics preferences"
+            onPress={openPreferences}
+          >
+            <Text style={s.link}>
+              Analytics Preferences
+            </Text>
+          </Pressable>
+        )}
       </View>
 
       <Text style={s.muted}>
@@ -472,6 +514,7 @@ export function Footer() {
     </View>
   );
 }
+
 
 // Shared page layout
 
@@ -593,6 +636,7 @@ export function SeriesCard({
 
 // Individual minifigure card
 
+
 export function MinifigureCard({
   figure,
   onPress,
@@ -603,7 +647,16 @@ export function MinifigureCard({
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={onPress}
+      onPress={() => {
+        trackEvent("viewMinifigure", {
+          minifigure_id: figure.id,
+          minifigure_name: figure.name ?? figure.id,
+          set_number: figure.Set,
+          can_scan: figure.canScan,
+        });
+
+        onPress();
+      }}
       style={s.card}
     >
       <CatalogImage
@@ -630,6 +683,7 @@ export function MinifigureCard({
     </Pressable>
   );
 }
+
 
 // Scanning coverage statistics
 
