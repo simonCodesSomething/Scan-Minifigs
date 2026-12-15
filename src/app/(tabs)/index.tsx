@@ -257,11 +257,62 @@ export default function Index() {
         </Text>
       </View>
 
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
+<ScrollView
+  style={styles.scrollView}
+  contentContainerStyle={styles.content}
+  showsVerticalScrollIndicator={false}
+>
         
+        {/* Collection */}
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>
+            Collection Progress
+          </Text>
+
+          <View style={styles.progressCard}>
+            <Text style={styles.progressNumber}>
+              {uniqueFigures} of {totalMinifigures}
+            </Text>
+
+            <Text style={styles.progressLabel}>
+              Minifigures Collected
+            </Text>
+
+            <View style={styles.progressBackground}>
+              <View
+                style={[
+                  styles.progressFill,
+                  {
+                    width: `${collectionPercent}%`,
+                  },
+                ]}
+              />
+            </View>
+
+            <Text style={styles.progressPercent}>
+              {collectionPercent}% Complete
+            </Text>
+
+            <View style={styles.progressDivider} />
+
+            <View style={styles.favoritesCount}>
+              <Ionicons
+                name="bookmark"
+                size={16}
+                color="#FBBF24"
+              />
+
+              <Text style={styles.favoritesCountText}>
+                {favoritedFigures} Favorited{" "}
+                {favoritedFigures === 1
+                  ? "Minifigure"
+                  : "Minifigures"}
+              </Text>
+            </View>
+          </View>
+        </View>
+
         {/* Scan */}
 
         <TouchableOpacity
@@ -344,68 +395,6 @@ export default function Index() {
             </View>
           )}
         </View>
-
-        {/* Advertisement */}
-        <View
-          style={{
-            alignItems: "center",
-            marginVertical: 16,
-          }}
-        >
-          <AdBanner placement="home" />
-        </View>
-
-        {/* Collection */}
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>
-            Collection Progress
-          </Text>
-
-          <View style={styles.progressCard}>
-            <Text style={styles.progressNumber}>
-              {uniqueFigures} of {totalMinifigures}
-            </Text>
-
-            <Text style={styles.progressLabel}>
-              Minifigures Collected
-            </Text>
-
-            <View style={styles.progressBackground}>
-              <View
-                style={[
-                  styles.progressFill,
-                  {
-                    width: `${collectionPercent}%`,
-                  },
-                ]}
-              />
-            </View>
-
-            <Text style={styles.progressPercent}>
-              {collectionPercent}% Complete
-            </Text>
-
-            <View style={styles.progressDivider} />
-
-            <View style={styles.favoritesCount}>
-              <Ionicons
-                name="bookmark"
-                size={16}
-                color="#FBBF24"
-              />
-
-              <Text style={styles.favoritesCountText}>
-                {favoritedFigures} Favorited{" "}
-                {favoritedFigures === 1
-                  ? "Minifigure"
-                  : "Minifigures"}
-              </Text>
-            </View>
-          </View>
-        </View>
-
-
 
         {/* Application Updates */}
         <View style={styles.section}>
@@ -524,6 +513,11 @@ export default function Index() {
           )}
         </View>
       </ScrollView>
+
+      {/* Anchored Home advertisement */}
+      <View style={styles.anchoredAdContainer}>
+        <AdBanner placement="home" />
+      </View>
     </SafeAreaView>
   );
 }

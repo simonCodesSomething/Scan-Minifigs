@@ -249,7 +249,13 @@ export default function ScanScreen() {
               <>
                 <Image source={{ uri: scanResult.image }} style={styles.resultImage} resizeMode="contain" />
                 <View style={styles.resultInfo}>
-                  <Text style={styles.resultTitle} numberOfLines={2}>{scanResult.name}</Text>
+                  <Text
+  key={scanResult.id}
+  style={styles.resultTitle}
+  numberOfLines={2}
+>
+  {scanResult.name}
+</Text>
                   <View style={styles.quantityRow}>
                     <TouchableOpacity style={styles.quantityButton} onPress={() => { if (alreadyOwned) decrement(scanResult.id); }} disabled={!alreadyOwned}>
                       <Ionicons name="remove" size={20} color={alreadyOwned ? "#111827" : "#9CA3AF"} />
