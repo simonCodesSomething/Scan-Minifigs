@@ -1,53 +1,55 @@
 
 import {
-    Link,
-    useLocalSearchParams,
+  Link,
+  useLocalSearchParams,
 } from "expo-router";
 
 import type {
-    GenerateMetadataFunction,
+  GenerateMetadataFunction,
 } from "expo-router/server";
 
 import { useState } from "react";
 
 import {
-    ActivityIndicator,
-    Modal,
-    Pressable,
-    ScrollView,
-    Text,
-    View,
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
 } from "react-native";
 
 import AdBanner from "../../components/AdBanner.web";
 
 import {
-    CatalogImage,
-    DownloadCTA,
-    FAQ,
-    GooglePlayButton,
-    Grid,
-    Heading,
-    MinifigureCard,
-    Page,
-    s,
-    ScanningCoverage,
-    seriesAccent,
-    SeriesImage,
+  AppStorePlaceholder,
+  CatalogImage,
+  DownloadCTA,
+  FAQ,
+  GooglePlayButton,
+  Grid,
+  Heading,
+  MinifigureCard,
+  Page,
+  s,
+  ScanningCoverage,
+  seriesAccent,
+  SeriesImage,
+  WebScannerButton,
 } from "../../components/CatalogUI";
 
 import { useCatalog } from "../../components/useCatalog";
 
 import {
-    createPageMetadata,
-    createSeriesMetadata,
+  createPageMetadata,
+  createSeriesMetadata,
 } from "../../config/seo";
 
 import { colors as c } from "../../styles/theme";
 
 import type {
-    CatalogMinifigure,
-    CatalogSeries,
+  CatalogMinifigure,
+  CatalogSeries,
 } from "../../types/catalog";
 
 import catalogSnapshot from "../../generated/catalog.json";
@@ -221,10 +223,21 @@ export default function SeriesPage() {
             Scan-Minifigs.
           </Text>
 
-          <GooglePlayButton />
+          <View
+            style={{
+              flexDirection: "row",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: 12,
+            }}
+          >
+            <GooglePlayButton />
+            <AppStorePlaceholder />
+            <WebScannerButton />
+          </View>
 
           <Text style={s.muted}>
-            Free on Android · Contains ads
+            Free Android app (contains ads) · Free web scanner (Beta), no download required
           </Text>
         </View>
 
@@ -235,56 +248,56 @@ export default function SeriesPage() {
       </View>
 
 
-{/* Collection and scanning coverage */}
+      {/* Collection and scanning coverage */}
 
-<View style={s.section}>
-  <Text
-    style={[
-      s.eyebrow,
-      { color: accent },
-    ]}
-  >
-    EXPLORE THE COLLECTION
-  </Text>
+      <View style={s.section}>
+        <Text
+          style={[
+            s.eyebrow,
+            { color: accent },
+          ]}
+        >
+          EXPLORE THE COLLECTION
+        </Text>
 
-  <Heading level={2}>
-    Meet all {series.catalogedFigures} figures
-  </Heading>
+        <Heading level={2}>
+          Meet all {series.catalogedFigures} figures
+        </Heading>
 
-  <ScanningCoverage series={series} />
+        <ScanningCoverage series={series} />
 
-  {/* Upper series details advertisement */}
+        {/* Upper series details advertisement */}
 
-  {figures.length > 0 && (
-    <AdBanner placement="seriesDetailsUpper" />
-  )}
+        {figures.length > 0 && (
+          <AdBanner placement="seriesDetailsUpper" />
+        )}
 
-  {/* Complete minifigure collection */}
+        {/* Complete minifigure collection */}
 
-  <Grid>
-    {figures.map((figure) => (
-      <MinifigureCard
-        key={figure.id}
-        figure={figure}
-        onPress={() =>
-          setSelected(figure)
-        }
-      />
-    ))}
-  </Grid>
+        <Grid>
+          {figures.map((figure) => (
+            <MinifigureCard
+              key={figure.id}
+              figure={figure}
+              onPress={() =>
+                setSelected(figure)
+              }
+            />
+          ))}
+        </Grid>
 
-  {/* Advertisement below the collection */}
+        {/* Advertisement below the collection */}
 
-  {figures.length > 0 && (
-    <AdBanner placement="seriesDetailsMid" />
-  )}
+        {figures.length > 0 && (
+          <AdBanner placement="seriesDetailsMid" />
+        )}
 
-  {!figures.length && (
-    <Text style={s.body}>
-      No figures available for this series.
-    </Text>
-  )}
-</View>
+        {!figures.length && (
+          <Text style={s.body}>
+            No figures available for this series.
+          </Text>
+        )}
+      </View>
 
 
       {/* Scanning compatibility disclaimer */}
@@ -311,7 +324,7 @@ export default function SeriesPage() {
             ],
             [
               "Open Scan-Minifigs",
-              "Use the Android scanner in good lighting.",
+              "Open the Android app or launch the web scanner, allow camera access and align the code in good lighting.",
             ],
             [
               "Identify your figure",
@@ -352,12 +365,10 @@ export default function SeriesPage() {
 
         <FAQ
           question={`Can I scan every figure in ${series.name}?`}
-          answer={`${
-            series.scannableFigures
-          } of ${
-            series.total_figures ??
+          answer={`${series.scannableFigures
+            } of ${series.total_figures ??
             series.catalogedFigures
-          } figures have code mappings. Not every packaging variant is necessarily supported.`}
+            } figures have code mappings. Not every packaging variant is necessarily supported.`}
         />
 
         <FAQ
@@ -367,7 +378,12 @@ export default function SeriesPage() {
 
         <FAQ
           question="Does it work on iPhone?"
-          answer="Scan-Minifigs is currently available on Android. A browser scanner is planned but not available yet."
+          answer="Yes. Use the web scanner in a compatible iPhone browser and allow camera access. A native iOS app is not yet available."
+        />
+
+        <FAQ
+          question="Can I track my collection with the web scanner?"
+          answer="Yes. The web scanner keeps a temporary collection in your browser session, which expires after 24 hours of inactivity. Use the Android app for permanent collection tracking."
         />
 
         <FAQ
