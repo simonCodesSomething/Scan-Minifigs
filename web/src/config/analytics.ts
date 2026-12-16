@@ -22,6 +22,17 @@ export const ANALYTICS_CONFIG = {
     viewMinifigure: "view_minifigure",
     downloadAppClick: "download_app_click",
     supportClick: "support_click",
+
+    // Web scanner analytics
+    webScannerOpen: "web_scanner_open",
+    webScannerStart: "web_scanner_start",
+    webScannerError: "web_scanner_error",
+    webScanSuccess: "web_scan_success",
+    webScanUnknown: "web_scan_unknown",
+    webCollectionAdd: "web_collection_add",
+    webCollectionRemove: "web_collection_remove",
+    webCollectionView: "web_collection_view",
+    webCollectionClear: "web_collection_clear",
   },
 
   consentDefaults: {

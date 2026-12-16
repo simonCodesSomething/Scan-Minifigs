@@ -45,22 +45,17 @@ export function createPageMetadata({
 
   return {
     title,
-
     description,
-
     applicationName: SITE.name,
-
     alternates: {
       canonical,
     },
-
     openGraph: {
       type: "website",
       siteName: SITE.name,
       title,
       description,
       url: canonical,
-
       images: [
         {
           url: socialImage,
@@ -68,14 +63,12 @@ export function createPageMetadata({
         },
       ],
     },
-
     twitter: {
       card: "summary_large_image",
       title,
       description,
       images: [socialImage],
     },
-
     other: {
       "theme-color": SITE.themeColor,
     },
@@ -87,12 +80,21 @@ export function createPageMetadata({
 export function createHomeMetadata(): Metadata {
   return createPageMetadata({
     title: SITE.title,
-
     description: SITE.description,
-
     path: SITE.paths.home,
-
     imageAlt: "Scan-Minifigs app logo",
+  });
+}
+
+// Web scanner metadata.
+
+export function createScannerMetadata(): Metadata {
+  return createPageMetadata({
+    title: "Free Online LEGO Minifigure Scanner | Scan-Minifigs",
+    description:
+      "Scan LEGO minifigure Data Matrix codes directly in your browser on iPhone or Android. Identify mystery boxes for free. No app download required.",
+    path: SITE.paths.scan,
+    imageAlt: "Scan-Minifigs online LEGO minifigure scanner",
   });
 }
 
@@ -101,10 +103,8 @@ export function createHomeMetadata(): Metadata {
 export function createSeriesDirectoryMetadata(): Metadata {
   return createPageMetadata({
     title: "Scannable LEGO Minifigure Series & Catalog | Scan-Minifigs",
-
     description:
       "Explore LEGO Minifigure series supported by Scan-Minifigs. Browse figures, Data Matrix scanning coverage, set numbers and collection guides.",
-
     path: SITE.paths.series,
   });
 }
@@ -119,20 +119,16 @@ export function createSeriesMetadata(series: CatalogSeries): Metadata {
   const description =
     `Explore LEGO ${series.name} (${series.Set}). ` +
     `${series.scannableFigures} of ${total} figures have Data Matrix code mappings. ` +
-    "Identify compatible mystery boxes and track your collection.";
+    "Scan mystery boxes on iPhone or Android.";
 
   const image =
     resolveImage(series.group_image_url) ?? resolveImage(series.imageURL);
 
   return createPageMetadata({
     title,
-
     description,
-
     path: new URL(seriesUrl(series.Set)).pathname,
-
     image,
-
     imageAlt: `LEGO ${series.name} (${series.Set}) collection`,
   });
 }
@@ -142,10 +138,8 @@ export function createSeriesMetadata(series: CatalogSeries): Metadata {
 export function createSupportMetadata(): Metadata {
   return createPageMetadata({
     title: "LEGO Minifigure Scanner Help & Support | Scan-Minifigs",
-
     description:
       "Get help with the Scan-Minifigs LEGO minifigure scanner, supported Data Matrix codes, collection tracking, app settings and troubleshooting.",
-
     path: SITE.paths.support,
   });
 }
@@ -155,10 +149,8 @@ export function createSupportMetadata(): Metadata {
 export function createPrivacyMetadata(): Metadata {
   return createPageMetadata({
     title: "Privacy Policy | Scan-Minifigs",
-
     description:
-      "Privacy Policy for Scan-Minifigs: camera access, collections, Supabase, push notifications, ads, and optional purchases.",
-
+      "Privacy Policy for Scan-Minifigs: mobile and browser camera access, temporary collections, analytics, notifications, advertising and data storage.",
     path: SITE.paths.privacyPolicy,
   });
 }

@@ -2,15 +2,15 @@
 import type { ReactNode } from "react";
 
 import {
-    Linking,
-    Text,
-    View,
+  Linking,
+  Text,
+  View,
 } from "react-native";
 
 import type { Metadata } from "expo-router/server";
 
 import {
-    createPrivacyMetadata,
+  createPrivacyMetadata,
 } from "../../config/seo";
 
 export function generateMetadata(): Metadata {
@@ -18,13 +18,13 @@ export function generateMetadata(): Metadata {
 }
 
 import {
-    Heading,
-    Page,
-    s,
+  Heading,
+  Page,
+  s,
 } from "../../components/CatalogUI";
 
 import {
-    legalStyles as l,
+  legalStyles as l,
 } from "../../styles/legal";
 
 function Paragraph({
@@ -159,7 +159,7 @@ export default function PrivacyPolicyScreen() {
             </Paragraph>
 
             <Text style={l.updated}>
-              Last updated: December 14, 2026
+              Last updated: December 16, 2026
             </Text>
           </PolicyCard>
 
@@ -174,11 +174,14 @@ export default function PrivacyPolicyScreen() {
               </Paragraph>
 
               <Paragraph>
-                The website does not currently request camera
-                access, register push notification tokens, or
-                store or synchronize your personal collection.
-                The mobile app disclosures below describe features
-                of supported versions of the mobile application.
+                The website also offers an optional browser-based
+                scanner and temporary collection without requiring
+                an account. Camera access is requested only when
+                you choose to enable the scanner. The website does
+                not register push notification tokens or synchronize
+                your collection with the mobile app. The mobile app
+                disclosures below describe features of supported
+                versions of the mobile application.
               </Paragraph>
             </PolicyCard>
 
@@ -211,262 +214,264 @@ export default function PrivacyPolicyScreen() {
               </Bullet>
             </PolicyCard>
 
-<PolicyCard title="Browser Storage and Cookies">
-  <Paragraph>
-    Catalog information may be temporarily cached in
-    browser memory to improve performance. Your browser
-    may also cache website resources according to its
-    settings.
-  </Paragraph>
+            <PolicyCard title="Browser Storage and Cookies">
+              <Paragraph>
+                Catalog information may be temporarily cached in
+                browser memory to improve performance. Your browser
+                may also cache website resources according to its
+                settings. The web scanner also uses browser session storage
+                for its temporary collection, as described in the Web Scanner
+                (Beta) section below.
+              </Paragraph>
 
-  <Paragraph>
-    When website advertising and privacy management
-    features are enabled, Google and its advertising
-    partners may use cookies, local storage, web beacons,
-    and similar technologies to provide advertising
-    services and remember privacy preferences.
-  </Paragraph>
+              <Paragraph>
+                When website advertising and privacy management
+                features are enabled, Google and its advertising
+                partners may use cookies, local storage, web beacons,
+                and similar technologies to provide advertising
+                services and remember privacy preferences.
+              </Paragraph>
 
-  <Paragraph>
-    These technologies may be used to deliver
-    advertisements, measure advertising performance,
-    prevent fraud and abuse, and support personalized
-    advertising where permitted by applicable requirements
-    and your privacy choices.
-  </Paragraph>
+              <Paragraph>
+                These technologies may be used to deliver
+                advertisements, measure advertising performance,
+                prevent fraud and abuse, and support personalized
+                advertising where permitted by applicable requirements
+                and your privacy choices.
+              </Paragraph>
 
-  <Paragraph>
-    You can manage cookies through your browser settings.
-    Blocking or deleting cookies may affect certain
-    website features and saved privacy preferences.
-  </Paragraph>
-</PolicyCard>
+              <Paragraph>
+                You can manage cookies through your browser settings.
+                Blocking or deleting cookies may affect certain
+                website features and saved privacy preferences.
+              </Paragraph>
+            </PolicyCard>
 
-<PolicyCard title="Website Advertising and Google AdSense">
-  <Paragraph>
-    The Scan-Minifigs website may display advertisements
-    through Google AdSense when website advertising is
-    enabled. Google AdSense is separate from the Google
-    AdMob advertising service used in the mobile app.
-  </Paragraph>
+            <PolicyCard title="Website Advertising and Google AdSense">
+              <Paragraph>
+                The Scan-Minifigs website may display advertisements
+                through Google AdSense when website advertising is
+                enabled. Google AdSense is separate from the Google
+                AdMob advertising service used in the mobile app.
+              </Paragraph>
 
-  <Paragraph>
-    Google and third-party advertising vendors may collect
-    or process information when advertising services are
-    initialized or advertisements are requested or
-    displayed.
-  </Paragraph>
+              <Paragraph>
+                Google and third-party advertising vendors may collect
+                or process information when advertising services are
+                initialized or advertisements are requested or
+                displayed.
+              </Paragraph>
 
-  <Paragraph>
-    This information may include:
-  </Paragraph>
+              <Paragraph>
+                This information may include:
+              </Paragraph>
 
-  <Bullet>
-    IP addresses and approximate geographic location.
-  </Bullet>
+              <Bullet>
+                IP addresses and approximate geographic location.
+              </Bullet>
 
-  <Bullet>
-    Browser information, device information, cookies,
-    and other online identifiers.
-  </Bullet>
+              <Bullet>
+                Browser information, device information, cookies,
+                and other online identifiers.
+              </Bullet>
 
-  <Bullet>
-    Website visits, advertisement impressions,
-    clicks, and interactions with advertisements.
-  </Bullet>
+              <Bullet>
+                Website visits, advertisement impressions,
+                clicks, and interactions with advertisements.
+              </Bullet>
 
-  <Bullet>
-    Advertising performance, diagnostic information,
-    and fraud prevention information.
-  </Bullet>
+              <Bullet>
+                Advertising performance, diagnostic information,
+                and fraud prevention information.
+              </Bullet>
 
-  <Paragraph>
-    Google and its advertising partners may use
-    advertising cookies and other identifiers to
-    personalize advertisements based on visits to this
-    website and other websites, subject to applicable
-    requirements and your privacy choices.
-  </Paragraph>
+              <Paragraph>
+                Google and its advertising partners may use
+                advertising cookies and other identifiers to
+                personalize advertisements based on visits to this
+                website and other websites, subject to applicable
+                requirements and your privacy choices.
+              </Paragraph>
 
-  <Paragraph>
-    Third-party advertising providers may place or read
-    cookies in your browser, use web beacons, or process
-    IP addresses and other identifiers when providing
-    advertising services.
-  </Paragraph>
+              <Paragraph>
+                Third-party advertising providers may place or read
+                cookies in your browser, use web beacons, or process
+                IP addresses and other identifiers when providing
+                advertising services.
+              </Paragraph>
 
-  <Paragraph>
-    For more information about Google's advertising
-    technologies and privacy practices, please review:
-  </Paragraph>
+              <Paragraph>
+                For more information about Google's advertising
+                technologies and privacy practices, please review:
+              </Paragraph>
 
-  <Bullet>
-    <PolicyLink url="https://policies.google.com/privacy">
-      Google Privacy Policy
-    </PolicyLink>
-  </Bullet>
+              <Bullet>
+                <PolicyLink url="https://policies.google.com/privacy">
+                  Google Privacy Policy
+                </PolicyLink>
+              </Bullet>
 
-  <Bullet>
-    <PolicyLink url="https://policies.google.com/technologies/partner-sites">
-      How Google uses information from sites or apps
-      that use its services
-    </PolicyLink>
-  </Bullet>
+              <Bullet>
+                <PolicyLink url="https://policies.google.com/technologies/partner-sites">
+                  How Google uses information from sites or apps
+                  that use its services
+                </PolicyLink>
+              </Bullet>
 
-  <Bullet>
-    <PolicyLink url="https://myadcenter.google.com/">
-      Google My Ad Center
-    </PolicyLink>
-  </Bullet>
+              <Bullet>
+                <PolicyLink url="https://myadcenter.google.com/">
+                  Google My Ad Center
+                </PolicyLink>
+              </Bullet>
 
-  <Bullet>
-    <PolicyLink url="https://www.aboutads.info/choices/">
-      Digital Advertising Alliance Privacy Choices
-    </PolicyLink>
-  </Bullet>
-</PolicyCard>
+              <Bullet>
+                <PolicyLink url="https://www.aboutads.info/choices/">
+                  Digital Advertising Alliance Privacy Choices
+                </PolicyLink>
+              </Bullet>
+            </PolicyCard>
 
-<PolicyCard title="Website Consent and Privacy Choices">
-  <Paragraph>
-    When enabled, Scan-Minifigs uses Google's Privacy
-    &amp; Messaging consent management platform to
-    communicate applicable advertising privacy choices
-    to website visitors.
-  </Paragraph>
+            <PolicyCard title="Website Consent and Privacy Choices">
+              <Paragraph>
+                When enabled, Scan-Minifigs uses Google's Privacy
+                &amp; Messaging consent management platform to
+                communicate applicable advertising privacy choices
+                to website visitors.
+              </Paragraph>
 
-  <Paragraph>
-    Visitors in the European Economic Area, United
-    Kingdom, and Switzerland may be presented with
-    options to provide or decline consent and manage
-    advertising privacy preferences.
-  </Paragraph>
+              <Paragraph>
+                Visitors in the European Economic Area, United
+                Kingdom, and Switzerland may be presented with
+                options to provide or decline consent and manage
+                advertising privacy preferences.
+              </Paragraph>
 
-  <Paragraph>
-    Visitors in applicable US states may be provided
-    with privacy options, including the ability to
-    opt out of the sale or sharing of personal
-    information or targeted advertising, where
-    applicable.
-  </Paragraph>
+              <Paragraph>
+                Visitors in applicable US states may be provided
+                with privacy options, including the ability to
+                opt out of the sale or sharing of personal
+                information or targeted advertising, where
+                applicable.
+              </Paragraph>
 
-  <Paragraph>
-    Where available, visitors can revisit their
-    privacy choices or withdraw previously provided
-    consent through the privacy settings or activation
-    link displayed on the website.
-  </Paragraph>
+              <Paragraph>
+                Where available, visitors can revisit their
+                privacy choices or withdraw previously provided
+                consent through the privacy settings or activation
+                link displayed on the website.
+              </Paragraph>
 
-  <Paragraph>
-    Advertising consent is not required to browse
-    the Scan-Minifigs catalog. Declining personalized
-    advertising may still result in eligible
-    non-personalized or limited advertisements,
-    depending on applicable requirements and privacy
-    preferences.
-  </Paragraph>
+              <Paragraph>
+                Advertising consent is not required to browse
+                the Scan-Minifigs catalog. Declining personalized
+                advertising may still result in eligible
+                non-personalized or limited advertisements,
+                depending on applicable requirements and privacy
+                preferences.
+              </Paragraph>
 
-  <Paragraph>
-    Information about participating advertising
-    partners and their processing purposes may be
-    available through the consent management
-    interface.
-  </Paragraph>
+              <Paragraph>
+                Information about participating advertising
+                partners and their processing purposes may be
+                available through the consent management
+                interface.
+              </Paragraph>
 
-  <Paragraph>
-    You may contact us using the email address in
-    the Contact section for assistance with applicable
-    privacy rights or requests.
-  </Paragraph>
-</PolicyCard>
+              <Paragraph>
+                You may contact us using the email address in
+                the Contact section for assistance with applicable
+                privacy rights or requests.
+              </Paragraph>
+            </PolicyCard>
 
 
-<PolicyCard title="Website Analytics">
-  <Paragraph>
-    When enabled, Scan-Minifigs uses Google
-    Analytics 4 (GA4) to understand how visitors
-    use the website and improve its content,
-    functionality, and performance.
-  </Paragraph>
+            <PolicyCard title="Website Analytics">
+              <Paragraph>
+                When enabled, Scan-Minifigs uses Google
+                Analytics 4 (GA4) to understand how visitors
+                use the website and improve its content,
+                functionality, and performance.
+              </Paragraph>
 
-  <Paragraph>
-    Website analytics is optional and is only
-    initialized after you grant analytics consent.
-    Declining analytics does not prevent you
-    from using the website.
-  </Paragraph>
+              <Paragraph>
+                Website analytics is optional and is only
+                initialized after you grant analytics consent.
+                Declining analytics does not prevent you
+                from using the website.
+              </Paragraph>
 
-  <Paragraph>
-    Analytics information may include:
-  </Paragraph>
+              <Paragraph>
+                Analytics information may include:
+              </Paragraph>
 
-  <Bullet>
-    Website pages visited and navigation activity.
-  </Bullet>
+              <Bullet>
+                Website pages visited and navigation activity.
+              </Bullet>
 
-  <Bullet>
-    Traffic sources and referring websites.
-  </Bullet>
+              <Bullet>
+                Traffic sources and referring websites.
+              </Bullet>
 
-  <Bullet>
-    Browser, device, and approximate geographic
-    information.
-  </Bullet>
+              <Bullet>
+                Browser, device, and approximate geographic
+                information.
+              </Bullet>
 
-  <Bullet>
-    Interactions with LEGO series and minifigure
-    catalog entries.
-  </Bullet>
+              <Bullet>
+                Interactions with LEGO series and minifigure
+                catalog entries.
+              </Bullet>
 
-  <Bullet>
-    Clicks on Google Play download buttons
-    and website support options.
-  </Bullet>
+              <Bullet>
+                Clicks on Google Play download buttons
+                and website support options.
+              </Bullet>
 
-  <Bullet>
-    Website engagement and usage statistics.
-  </Bullet>
+              <Bullet>
+                Website engagement and usage statistics.
+              </Bullet>
 
-  <Paragraph>
-    Google Analytics may use cookies and similar
-    identifiers to measure website activity.
-    Scan-Minifigs does not intentionally send
-    personal contact information or individual
-    collection data to website analytics.
-  </Paragraph>
+              <Paragraph>
+                Google Analytics may use cookies and similar
+                identifiers to measure website activity.
+                Scan-Minifigs does not intentionally send
+                personal contact information or individual
+                collection data to website analytics.
+              </Paragraph>
 
-  <Paragraph>
-    You can change or withdraw your analytics
-    consent at any time using the Analytics
-    Preferences option in the website footer.
-    Withdrawing consent disables further analytics
-    collection and attempts to remove accessible
-    analytics cookies from your browser.
-  </Paragraph>
+              <Paragraph>
+                You can change or withdraw your analytics
+                consent at any time using the Analytics
+                Preferences option in the website footer.
+                Withdrawing consent disables further analytics
+                collection and attempts to remove accessible
+                analytics cookies from your browser.
+              </Paragraph>
 
-  <Paragraph>
-    Analytics consent is managed separately
-    from advertising consent. Accepting analytics
-    does not constitute acceptance of personalized
-    advertising.
-  </Paragraph>
+              <Paragraph>
+                Analytics consent is managed separately
+                from advertising consent. Accepting analytics
+                does not constitute acceptance of personalized
+                advertising.
+              </Paragraph>
 
-  <Paragraph>
-    For additional information, please review:
-  </Paragraph>
+              <Paragraph>
+                For additional information, please review:
+              </Paragraph>
 
-  <Bullet>
-    <PolicyLink url="https://policies.google.com/privacy">
-      Google Privacy Policy
-    </PolicyLink>
-  </Bullet>
+              <Bullet>
+                <PolicyLink url="https://policies.google.com/privacy">
+                  Google Privacy Policy
+                </PolicyLink>
+              </Bullet>
 
-  <Bullet>
-    <PolicyLink url="https://policies.google.com/technologies/partner-sites">
-      How Google uses information from sites
-      or apps that use its services
-    </PolicyLink>
-  </Bullet>
-</PolicyCard>
+              <Bullet>
+                <PolicyLink url="https://policies.google.com/technologies/partner-sites">
+                  How Google uses information from sites
+                  or apps that use its services
+                </PolicyLink>
+              </Bullet>
+            </PolicyCard>
 
 
 
@@ -488,9 +493,95 @@ export default function PrivacyPolicyScreen() {
             </PolicyCard>
           </PolicySection>
 
-          {/* Information collection */}
+          {/* Browser scanner privacy */}
 
-          <PolicySection title="Information We Collect">
+          <PolicySection title="Web Scanner (Beta)">
+            <PolicyCard title="Camera Permission and Local Processing">
+              <Paragraph>
+                The web scanner uses your device camera to read Data
+                Matrix codes on compatible LEGO Minifigure packaging.
+                Camera access requires your browser's permission.
+                You may decline access, pause the camera, or revoke
+                permission through your browser or device settings.
+                Catalog browsing remains available without camera access.
+              </Paragraph>
+
+              <Paragraph>
+                Camera frames and code recognition are processed locally
+                in your browser. Scan-Minifigs does not upload or retain
+                camera photographs or videos. Recognized codes are matched
+                locally against downloaded catalog mappings; individual
+                scanned code values are not sent to our catalog service
+                as part of the identification process.
+              </Paragraph>
+            </PolicyCard>
+
+            <PolicyCard title="Catalog Access and Internet Connection">
+              <Paragraph>
+                Internet access is needed to load the scanner and its
+                catalog information, including code mappings and figure
+                images from Supabase. Hosting and catalog providers may
+                process technical request information as described in
+                Website Privacy and Catalog Browsing above. No user
+                account is required to scan or use the temporary collection.
+              </Paragraph>
+            </PolicyCard>
+
+            <PolicyCard title="Temporary Collection and Data Retention">
+              <Paragraph>
+                When browser storage is available, the web scanner uses
+                session storage to keep identifiers of minifigures you
+                add to your temporary collection and a timestamp used to
+                measure inactivity. This information remains in your
+                browser and is not uploaded to Scan-Minifigs or synchronized
+                with the mobile app or other devices.
+              </Paragraph>
+
+              <Paragraph>
+                The temporary collection expires after 24 hours of
+                inactivity. Recognized scans and collection changes may
+                renew the inactivity period. Expired information is cleared
+                when the scanner checks for expiration, including when it
+                resumes or is reopened. Cleanup may occur later if the
+                browser is closed, suspended, or otherwise unable to run
+                the scanner.
+              </Paragraph>
+
+              <Paragraph>
+                Session storage is normally limited to the browser tab
+                or session. Closing the tab, ending the browser session,
+                clearing site data, or browser storage restrictions may
+                remove the collection sooner. Browser session restoration
+                may preserve it until the next expiration check. If storage
+                is unavailable, collection information may be lost on refresh.
+                The web scanner is not intended for permanent collection storage.
+              </Paragraph>
+            </PolicyCard>
+
+            <PolicyCard title="Collection Deletion and Analytics Choices">
+              <Paragraph>
+                You can remove individual figures or use Clear Collection
+                to delete the temporary collection from the scanner. You
+                can also clear website data using your browser settings.
+                These actions do not delete information independently
+                processed by hosting or analytics providers.
+              </Paragraph>
+
+              <Paragraph>
+                Website analytics is optional and subject to the existing
+                analytics consent preferences. If scanner usage analytics
+                is enabled, it may measure general scanner interactions
+                and usage outcomes. Camera images, raw scanned codes and
+                individual temporary collection contents are not intended
+                to be included in analytics. Declining analytics does not
+                prevent use of the scanner or temporary collection.
+              </Paragraph>
+            </PolicyCard>
+          </PolicySection>
+
+          {/* Mobile app information collection */}
+
+          <PolicySection title="Mobile App Information We Collect">
             <PolicyCard title="Camera Access">
               <Paragraph>
                 Scan-Minifigs requests access to
@@ -1039,6 +1130,10 @@ export default function PrivacyPolicyScreen() {
                 camera permission. Without camera
                 permission, the scanning
                 functionality will not be available.
+                For the web scanner, camera permission can also
+                be managed in your browser or device settings.
+                You can clear the temporary web collection at any
+                time without affecting your mobile app collection.
               </Paragraph>
 
               <Paragraph>
@@ -1102,14 +1197,14 @@ export default function PrivacyPolicyScreen() {
 
           <PolicySection title="Contact">
             <PolicyCard>
-<Paragraph>
-  If you have questions about this Privacy Policy,
-  how Scan-Minifigs handles information, website
-  advertising privacy choices, or wish to exercise
-  applicable privacy rights or request deletion of
-  notification registration information, please
-  contact us at:
-</Paragraph>
+              <Paragraph>
+                If you have questions about this Privacy Policy,
+                how Scan-Minifigs handles information, website
+                advertising privacy choices, or wish to exercise
+                applicable privacy rights or request deletion of
+                notification registration information, please
+                contact us at:
+              </Paragraph>
 
               <Paragraph>
                 <PolicyLink url="mailto:developersims@icloud.com">

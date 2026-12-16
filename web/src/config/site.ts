@@ -5,10 +5,10 @@ export const SITE = {
 
   themeColor: "#061426",
 
-  title: "LEGO Minifigure Scanner & Collection Tracker | Scan-Minifigs",
+  title: "Free LEGO Minifigure Scanner for iPhone & Android | Scan-Minifigs",
 
   description:
-    "Free LEGO minifigure scanner for Android. Identify compatible mystery box Data Matrix codes, track your collection and avoid buying duplicates.",
+    "Scan LEGO minifigure mystery boxes on iPhone, Android or your browser. Identify Data Matrix codes, track your collection and avoid duplicates.",
 
   googlePlayUrl:
     "https://play.google.com/store/apps/details?id=com.simonreact.scanminifigs",
@@ -24,6 +24,7 @@ export const SITE = {
   paths: {
     home: "/",
     series: "/series/",
+    scan: "/scan/",
     support: "/support/",
     privacyPolicy: "/privacy-policy/",
     appIcon: "/app-icon.png",

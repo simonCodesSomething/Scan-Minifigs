@@ -1,11 +1,11 @@
 import { supabase } from "./supabase";
 
 import type {
-    CatalogMinifigure,
-    CatalogSeries,
-    Minifigure,
-    MinifigureCode,
-    Series,
+  CatalogMinifigure,
+  CatalogSeries,
+  Minifigure,
+  MinifigureCode,
+  Series,
 } from "../types/catalog";
 
 // Database query configuration
@@ -318,4 +318,139 @@ export async function fetchSeriesBySetNumber(
   const catalog = await fetchScannableCatalog();
 
   return catalog.find((series) => series.Set === setNumber) ?? null;
+}
+
+// Web scanner lookup
+
+export interface ScannerMatch {
+  code: string;
+  minifigure: Minifigure;
+  series: Series;
+}
+
+export type ScannerLookup = Map<string, ScannerMatch>;
+
+const SCANNER_CACHE_DURATION = 5 * 60 * 1000;
+
+let cachedScannerLookup: ScannerLookup | null = null;
+let scannerLookupFetchedAt = 0;
+
+let pendingScannerLookup: Promise<ScannerLookup> | null = null;
+
+// Use the same parsing logic as the Android scanner.
+export function normalizeDataMatrixCode(raw: string): string {
+  return raw.trim().split(/\s+/)[0] ?? "";
+}
+
+// Build the lookup once instead of querying Supabase
+// every time a Data Matrix code is detected.
+async function buildScannerLookup(): Promise<ScannerLookup> {
+  const series = await fetchEligibleSeries();
+
+  if (!series.length) {
+    throw new Error("No scannable series are available.");
+  }
+
+  const figures = await fetchEligibleFigures(series.map((item) => item.id));
+
+  const codes = await fetchEligibleCodes(figures.map((figure) => figure.id));
+
+  if (!figures.length || !codes.length) {
+    throw new Error("The scanner catalog is incomplete.");
+  }
+
+  const seriesById = new Map(series.map((item) => [item.id, item]));
+
+  const figuresById = new Map(figures.map((figure) => [figure.id, figure]));
+
+  const lookup: ScannerLookup = new Map();
+
+  const conflictingCodes = new Set<string>();
+
+  for (const mapping of codes) {
+    const code = mapping.code?.trim();
+
+    if (!code || !mapping.minifigure_id) {
+      continue;
+    }
+
+    const minifigure = figuresById.get(mapping.minifigure_id);
+
+    if (!minifigure) {
+      continue;
+    }
+
+    const figureSeries = seriesById.get(minifigure.seriesId);
+
+    if (!figureSeries) {
+      continue;
+    }
+
+    if (conflictingCodes.has(code)) {
+      continue;
+    }
+
+    const existing = lookup.get(code);
+
+    // Do not identify a figure incorrectly if the
+    // same code is assigned to different figures.
+    if (existing && existing.minifigure.id !== minifigure.id) {
+      lookup.delete(code);
+      conflictingCodes.add(code);
+
+      if (__DEV__) {
+        console.warn("[Web Scanner] Conflicting catalog code:", code);
+      }
+
+      continue;
+    }
+
+    lookup.set(code, {
+      code,
+      minifigure,
+      series: figureSeries,
+    });
+  }
+
+  if (!lookup.size) {
+    throw new Error("No valid scanning codes are available.");
+  }
+
+  if (__DEV__) {
+    console.log("[Web Scanner] Catalog loaded", {
+      series: series.length,
+      figures: figures.length,
+      codeRows: codes.length,
+      uniqueCodes: lookup.size,
+      conflictingCodes: conflictingCodes.size,
+    });
+  }
+
+  return lookup;
+}
+
+export async function fetchScannerLookup(): Promise<ScannerLookup> {
+  if (
+    cachedScannerLookup &&
+    Date.now() - scannerLookupFetchedAt < SCANNER_CACHE_DURATION
+  ) {
+    return cachedScannerLookup;
+  }
+
+  if (pendingScannerLookup) {
+    return pendingScannerLookup;
+  }
+
+  pendingScannerLookup = buildScannerLookup()
+    .then((lookup) => {
+      cachedScannerLookup = lookup;
+      scannerLookupFetchedAt = Date.now();
+
+      return lookup;
+    })
+    .finally(() => {
+      pendingScannerLookup = null;
+    });
+
+  return pendingScannerLookup;
 }

@@ -97,8 +97,8 @@ export const imageUri = (
     : /^https:\/\//i.test(path)
       ? path
       : `https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/${path
-          .replace(/^\/+/, "")
-          .replace(/^minifigs\//, "")}`;
+        .replace(/^\/+/, "")
+        .replace(/^minifigs\//, "")}`;
 
 // Native HTML image
 
@@ -219,15 +219,14 @@ export function SeriesImage({
       }}
     >
       {uri &&
-      (useGroup || failedCover !== cover) ? (
+        (useGroup || failedCover !== cover) ? (
         <WebImage
           key={uri}
           uri={uri}
-          alt={`LEGO ${series.name} (${series.Set}) ${
-            useGroup
-              ? "complete collection"
-              : "series cover"
-          }`}
+          alt={`LEGO ${series.name} (${series.Set}) ${useGroup
+            ? "complete collection"
+            : "series cover"
+            }`}
           eager={hero}
           onError={() =>
             useGroup
@@ -269,6 +268,12 @@ export function GooglePlayButton() {
         justifyContent: "center",
         overflow: "hidden",
         textDecoration: "none",
+        backgroundColor: "#000000",
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: "#A6A6A6",
+        borderRadius: 8,
+        boxSizing: "border-box",
       }}
     >
       <img
@@ -289,6 +294,38 @@ export function GooglePlayButton() {
   );
 }
 
+
+// Web scanner button
+
+export function WebScannerButton() {
+  return (
+    <Link href="/scan" asChild>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel="Launch Scan-Minifigs web scanner"
+        style={{
+          minHeight: 46,
+          paddingHorizontal: 16,
+          backgroundColor: "#7CC6FA",
+          borderRadius: 8,
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+        }}
+      >
+        <Text
+          style={{
+            color: "#061426",
+            fontSize: 15,
+            fontWeight: "700",
+          }}
+        >
+          Web Scanner
+        </Text>
+      </Pressable>
+    </Link>
+  );
+}
 
 // Future Apple App Store placeholder
 
@@ -354,6 +391,8 @@ export function DownloadCTA({
         <GooglePlayButton />
 
         <AppStorePlaceholder />
+
+        <WebScannerButton />
       </div>
     </div>
   );
@@ -415,6 +454,13 @@ export function Header() {
         </Link>
 
         <Link
+          href="/scan"
+          style={s.link}
+        >
+          Scan Minifigures
+        </Link>
+
+        <Link
           href="/privacy-policy"
           style={s.link}
         >
@@ -473,6 +519,13 @@ export function Footer() {
           style={s.link}
         >
           Series
+        </Link>
+
+        <Link
+          href="/scan"
+          style={s.link}
+        >
+          Scan Minifigures
         </Link>
 
         <Link
@@ -838,10 +891,10 @@ export function Grid({
           child == null
             ? null
             : (
-                <div className="sm-grid-item">
-                  {child}
-                </div>
-              ),
+              <div className="sm-grid-item">
+                {child}
+              </div>
+            ),
       )}
     </div>
   );

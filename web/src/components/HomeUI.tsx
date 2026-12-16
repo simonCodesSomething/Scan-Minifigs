@@ -1,23 +1,24 @@
 
 import {
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
 import { Link } from "expo-router";
 
 import {
-    AppStorePlaceholder,
-    FAQ,
-    GooglePlayButton,
-    Grid,
-    Heading,
-    SeriesCard,
-    SeriesImage,
-    s,
-    seriesAccent,
+  AppStorePlaceholder,
+  FAQ,
+  GooglePlayButton,
+  Grid,
+  Heading,
+  SeriesCard,
+  SeriesImage,
+  WebScannerButton,
+  s,
+  seriesAccent,
 } from "./CatalogUI";
 
 import { SITE } from "../config/site";
@@ -37,7 +38,7 @@ const FEATURES = [
     icon: "☷",
     title: "Build Your Collection",
     description:
-      "Track owned minifigures, quantities and favorites as you complete each series.",
+      "Track figures temporarily in the web scanner, or manage your full collection, quantities and favorites in the Android app.",
   },
   {
     icon: "☁",
@@ -114,10 +115,11 @@ export function HomeHero() {
         <View style={h.heroActions}>
           <GooglePlayButton />
           <AppStorePlaceholder />
+          <WebScannerButton />
         </View>
 
         <Text style={h.platformNote}>
-          Free to download on Android · Contains ads
+          Free Android app (contains ads) · Free web scanner (Beta), no download required
         </Text>
 
         <View style={h.features}>
@@ -329,7 +331,7 @@ const SCAN_STEPS = [
   {
     title: "Open the scanner",
     description:
-      "Launch Scan-Minifigs on Android and align the code within the camera view in good lighting.",
+      "Open the web scanner or Android app, allow camera access, and align the code within the camera view in good lighting.",
   },
   {
     title: "Identify your minifigure",
@@ -393,7 +395,7 @@ export function HomeFAQ({
 
       <FAQ
         question="Is Scan-Minifigs free?"
-        answer="Yes. The Android app is free to download and contains ads. Optional support purchases are voluntary."
+        answer="Yes. The web scanner is free to use without downloading an app. The Android app is free to download and contains ads. Optional support purchases are voluntary."
       />
 
       <FAQ
@@ -404,16 +406,20 @@ export function HomeFAQ({
       {latestSeries && (
         <FAQ
           question={`Can I scan ${latestSeries.name}?`}
-          answer={`Our catalog contains code mappings for ${latestSeries.scannableFigures} of ${
-            latestSeries.total_figures ??
+          answer={`Our catalog contains code mappings for ${latestSeries.scannableFigures} of ${latestSeries.total_figures ??
             latestSeries.catalogedFigures
-          } figures in ${latestSeries.name} (${latestSeries.Set}). Not every packaging variant is necessarily supported.`}
+            } figures in ${latestSeries.name} (${latestSeries.Set}). Not every packaging variant is necessarily supported.`}
         />
       )}
 
       <FAQ
         question="Does Scan-Minifigs work on iPhone?"
-        answer="Scan-Minifigs is currently available on Android. An iPhone-compatible browser scanner is planned but is not available yet."
+        answer="Yes. Open the web scanner (Beta) in a compatible browser on your iPhone and allow camera access. No App Store download is required. A native iOS app is not yet available."
+      />
+
+      <FAQ
+        question="Does the web scanner save my collection?"
+        answer="The web scanner keeps a temporary collection in your browser session. It expires after 24 hours of inactivity when the session is checked, and can be cleared manually. Use the Android app for long-term collection tracking."
       />
 
       <FAQ
