@@ -3,6 +3,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { RecentScan, ScannedMinifigure } from "@/models/scannedMinifig";
+import { trackEvent } from "@/services/analytics";
+import { useMinifigureStore } from "@/store/minifigureStore";
 
 interface CollectionState {
   collection: ScannedMinifigure[];
@@ -18,6 +20,82 @@ interface CollectionState {
   clearCollection: () => void;
 }
 
+// Determine whether all cataloged figures in a series are owned.
+function isSeriesCompleted(
+  seriesFigureIds: string[],
+  collection: ScannedMinifigure[],
+): boolean {
+  if (seriesFigureIds.length === 0) return false;
+
+  const ownedIds = new Set(
+    collection.filter((item) => item.quantity > 0).map((item) => item.id),
+  );
+
+  return seriesFigureIds.every((id) => ownedIds.has(id));
+}
+
+// Track actual collection changes without affecting store operations.
+function trackCollectionChange(
+  id: string,
+  previousCollection: ScannedMinifigure[],
+  nextCollection: ScannedMinifigure[],
+): void {
+  try {
+    const previousQuantity =
+      previousCollection.find((item) => item.id === id)?.quantity ?? 0;
+
+    const nextQuantity =
+      nextCollection.find((item) => item.id === id)?.quantity ?? 0;
+
+    // Ignore operations that did not change the collection.
+    if (previousQuantity === nextQuantity) return;
+
+    const catalog = useMinifigureStore.getState();
+
+    if (!catalog.loaded) return;
+
+    const minifigure = catalog.minifigures.find((figure) => figure.id === id);
+
+    if (!minifigure) return;
+
+    const eventParams = {
+      series_id: minifigure.seriesId,
+      minifigure_id: minifigure.id,
+    };
+
+    if (nextQuantity > previousQuantity) {
+      void trackEvent("minifigure_added", eventParams);
+
+      // Additional copies cannot complete a previously incomplete series.
+      if (previousQuantity > 0) return;
+
+      const seriesFigureIds = catalog.minifigures
+        .filter((figure) => figure.seriesId === minifigure.seriesId)
+        .map((figure) => figure.id);
+
+      const wasCompleted = isSeriesCompleted(
+        seriesFigureIds,
+        previousCollection,
+      );
+
+      const nowCompleted = isSeriesCompleted(seriesFigureIds, nextCollection);
+
+      // Only track the transition from incomplete to complete.
+      if (!wasCompleted && nowCompleted) {
+        void trackEvent("collection_completed", {
+          series_id: minifigure.seriesId,
+        });
+      }
+    } else {
+      void trackEvent("minifigure_removed", eventParams);
+    }
+  } catch (error) {
+    if (__DEV__) {
+      console.warn("[Analytics] Collection tracking failed:", error);
+    }
+  }
+}
+
 export const useCollectionStore = create<CollectionState>()(
   persist(
     (set, get) => ({
@@ -25,9 +103,12 @@ export const useCollectionStore = create<CollectionState>()(
       recentScans: [],
       favorites: [],
 
-      addScan: (id) =>
+      addScan: (id) => {
+        const previousCollection = get().collection;
+
         set((state) => {
           const existing = state.collection.find((item) => item.id === id);
+
           const now = new Date().toISOString();
 
           if (existing) {
@@ -55,7 +136,10 @@ export const useCollectionStore = create<CollectionState>()(
               },
             ],
           };
-        }),
+        });
+
+        trackCollectionChange(id, previousCollection, get().collection);
+      },
 
       addScanToHistory: (id) =>
         set((state) => ({
@@ -68,9 +152,12 @@ export const useCollectionStore = create<CollectionState>()(
           ].slice(0, 20),
         })),
 
-      increment: (id) =>
+      increment: (id) => {
+        const previousCollection = get().collection;
+
         set((state) => {
           const existing = state.collection.find((item) => item.id === id);
+
           const now = new Date().toISOString();
 
           if (existing) {
@@ -97,9 +184,14 @@ export const useCollectionStore = create<CollectionState>()(
               },
             ],
           };
-        }),
+        });
 
-      decrement: (id) =>
+        trackCollectionChange(id, previousCollection, get().collection);
+      },
+
+      decrement: (id) => {
+        const previousCollection = get().collection;
+
         set((state) => ({
           collection: state.collection
             .map((item) =>
@@ -111,7 +203,10 @@ export const useCollectionStore = create<CollectionState>()(
                 : item,
             )
             .filter((item) => item.quantity > 0),
-        })),
+        }));
+
+        trackCollectionChange(id, previousCollection, get().collection);
+      },
 
       toggleFavorite: (id) =>
         set((state) => ({
@@ -129,6 +224,7 @@ export const useCollectionStore = create<CollectionState>()(
           favorites: [],
         }),
     }),
+
     {
       name: "minifigure-collection",
       storage: createJSONStorage(() => AsyncStorage),

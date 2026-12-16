@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { Minifigure } from "@/models/minifigure";
+import { trackEvent } from "@/services/analytics";
 
 import {
   DataMatrixMapping,
@@ -59,6 +60,11 @@ export const useMinifigureStore = create<MinifigureState>()(
          */
         if (get().loading) {
           console.log("⏭️ Minifigure catalog is already loading.");
+
+          void trackEvent("catalog_refresh", {
+            result: "skipped",
+          });
+
           return;
         }
 
@@ -104,6 +110,11 @@ export const useMinifigureStore = create<MinifigureState>()(
             set({
               loading: false,
               error: null,
+            });
+
+            // No catalog download was necessary.
+            void trackEvent("catalog_refresh", {
+              result: "skipped",
             });
 
             return;
@@ -153,6 +164,11 @@ export const useMinifigureStore = create<MinifigureState>()(
           console.log(`✅ Loaded ${dataMatrix.length} Data Matrix mappings.`);
           console.log(`✅ Catalog synchronized at ${serverUpdatedAt}.`);
           console.log(`✅ Catalog cache version: ${CATALOG_CACHE_VERSION}.`);
+
+          // Catalog downloaded and applied successfully.
+          void trackEvent("catalog_refresh", {
+            result: "success",
+          });
         } catch (error) {
           console.error("❌ Failed to load minifigure catalog:", error);
 
@@ -162,6 +178,11 @@ export const useMinifigureStore = create<MinifigureState>()(
               error instanceof Error
                 ? error.message
                 : "Failed to load minifigure catalog.",
+          });
+
+          // Track the failure without transmitting error details.
+          void trackEvent("catalog_refresh", {
+            result: "failure",
           });
         }
       },

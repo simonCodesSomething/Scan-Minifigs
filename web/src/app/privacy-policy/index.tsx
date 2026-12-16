@@ -607,11 +607,22 @@ export default function PrivacyPolicyScreen() {
               </Paragraph>
 
               <Paragraph>
-                This information is stored locally
-                on your device and is not
-                transmitted to Scan-Minifigs'
-                servers as part of the normal
+                Your collection records are stored locally on your
+                device. Scan-Minifigs does not upload your complete
+                collection database to its backend as part of normal
                 collection functionality.
+              </Paragraph>
+
+              <Paragraph>
+                Individual collection interactions, such as adding
+                or removing a Minifigure or completing a series,
+                may be reported to Firebase Analytics together
+                with the relevant Minifigure or series identifier.
+              </Paragraph>
+
+              <Paragraph>
+                These events are used to understand how collection
+                features are used and improve the mobile app.
               </Paragraph>
             </PolicyCard>
 
@@ -624,9 +635,28 @@ export default function PrivacyPolicyScreen() {
               </Paragraph>
 
               <Paragraph>
-                The scanned code may be retained
-                locally as part of your scan
-                history.
+                The scanned code may be retained locally as part
+                of your scan history.
+              </Paragraph>
+
+              <Paragraph>
+                Successful mobile app scans may generate analytics
+                events containing the identified Minifigure and
+                series identifiers.
+              </Paragraph>
+
+              <Paragraph>
+                When a scanned code cannot be matched to the
+                catalog, the extracted seven-digit product
+                identification code may be sent to Firebase
+                Analytics to help identify missing or unsupported
+                code mappings.
+              </Paragraph>
+
+              <Paragraph>
+                Unknown-code analytics events do not intentionally
+                include the complete raw Data Matrix payload
+                or camera images.
               </Paragraph>
             </PolicyCard>
           </PolicySection>
@@ -670,6 +700,199 @@ export default function PrivacyPolicyScreen() {
                 Supabase as part of normal
                 catalog access.
               </Paragraph>
+            </PolicyCard>
+          </PolicySection>
+
+          {/* Mobile app analytics */}
+
+          <PolicySection title="Mobile App Analytics and Usage">
+            <PolicyCard title="Google Analytics for Firebase">
+              <Paragraph>
+                Scan-Minifigs uses Google Analytics for Firebase
+                in supported versions of the mobile app to
+                understand feature usage, evaluate performance,
+                identify catalog issues, and improve the overall
+                user experience.
+              </Paragraph>
+
+              <Paragraph>
+                This mobile analytics service is separate from
+                the website analytics configuration described
+                in the Website Analytics section above.
+              </Paragraph>
+
+              <Paragraph>
+                Custom mobile analytics events may include:
+              </Paragraph>
+
+              <Bullet>
+                Screen views and application navigation.
+              </Bullet>
+
+              <Bullet>
+                Scanner usage and successful or unsuccessful
+                scan attempts.
+              </Bullet>
+
+              <Bullet>
+                Minifigure and series identifiers associated
+                with successful scans and collection interactions.
+              </Bullet>
+
+              <Bullet>
+                Seven-digit product identification codes
+                that cannot be matched to the catalog.
+              </Bullet>
+
+              <Bullet>
+                Series viewed, Minifigures added or removed,
+                and series completion events.
+              </Bullet>
+
+              <Bullet>
+                Successful, unsuccessful, and skipped catalog
+                refresh outcomes.
+              </Bullet>
+
+              <Bullet>
+                Interactions with application announcements
+                and updates, including update identifiers.
+              </Bullet>
+            </PolicyCard>
+
+            <PolicyCard title="Automatically Collected Information">
+              <Paragraph>
+                The Firebase Analytics SDK may also automatically
+                collect information associated with app usage
+                and the device on which the app is installed.
+              </Paragraph>
+
+              <Bullet>
+                App-instance identifiers and other applicable
+                device or installation identifiers.
+              </Bullet>
+
+              <Bullet>
+                Device model, operating system, platform,
+                app version, language, and technical information.
+              </Bullet>
+
+              <Bullet>
+                App launches, session activity, engagement
+                duration, and event timestamps.
+              </Bullet>
+
+              <Bullet>
+                Approximate geographic information derived
+                from network information.
+              </Bullet>
+
+              <Bullet>
+                Advertising-related events, such as advertisement
+                impressions, where applicable.
+              </Bullet>
+
+              <Paragraph>
+                Analytics identifiers may allow events from
+                the same app installation to be associated
+                with one another. Although Scan-Minifigs does
+                not require a user account, this information
+                should not be considered completely anonymous.
+              </Paragraph>
+
+              <Paragraph>
+                Scan-Minifigs does not intentionally include
+                names, email addresses, phone numbers, payment
+                card information, camera images, notification
+                tokens, or installation secrets in its custom
+                mobile analytics events.
+              </Paragraph>
+            </PolicyCard>
+
+            <PolicyCard title="Mobile Analytics Consent">
+              <Paragraph>
+                Unlike website analytics, analytics storage
+                is enabled by default in supported versions
+                of the mobile app, subject to applicable
+                consent settings and privacy requirements.
+              </Paragraph>
+
+              <Paragraph>
+                The mobile app uses Google's User Messaging
+                Platform and Consent Mode to communicate
+                supported consent choices to Google services,
+                including Firebase Analytics and Google Mobile Ads.
+              </Paragraph>
+
+              <Paragraph>
+                Where applicable consent options are provided,
+                your choices may affect analytics storage,
+                advertising storage, advertising user data,
+                and advertising personalization.
+              </Paragraph>
+
+              <Paragraph>
+                Depending on the consent configuration, Google
+                services may process limited measurement or
+                consent-related signals even when storage
+                consent has been denied.
+              </Paragraph>
+
+              <Paragraph>
+                Website analytics preferences are separate
+                from mobile app privacy choices. Changing
+                website analytics consent does not change
+                the mobile app's analytics configuration.
+              </Paragraph>
+            </PolicyCard>
+
+            <PolicyCard title="Mobile Analytics Data Retention">
+              <Paragraph>
+                Analytics information is processed and stored
+                by Google according to applicable Google
+                Analytics and Firebase retention settings,
+                privacy policies, and terms.
+              </Paragraph>
+
+              <Paragraph>
+                Analytics reports are used to understand usage
+                patterns, improve scanning accuracy, maintain
+                catalog coverage, and prioritize improvements.
+              </Paragraph>
+
+              <Paragraph>
+                Clearing mobile app data or uninstalling the app
+                does not automatically delete analytics information
+                previously transmitted to Google.
+              </Paragraph>
+
+              <Paragraph>
+                You may contact the developer regarding
+                applicable privacy rights or requests
+                concerning analytics information.
+              </Paragraph>
+
+              <Paragraph>
+                For additional information, please review:
+              </Paragraph>
+
+              <Bullet>
+                <PolicyLink url="https://firebase.google.com/support/privacy/">
+                  Firebase Privacy and Security
+                </PolicyLink>
+              </Bullet>
+
+              <Bullet>
+                <PolicyLink url="https://support.google.com/firebase/answer/6318039">
+                  Firebase Analytics Data Collection
+                </PolicyLink>
+              </Bullet>
+
+              <Bullet>
+                <PolicyLink url="https://policies.google.com/privacy">
+                  Google Privacy Policy
+                </PolicyLink>
+              </Bullet>
             </PolicyCard>
           </PolicySection>
 
@@ -822,6 +1045,18 @@ export default function PrivacyPolicyScreen() {
             </PolicyCard>
           </PolicySection>
 
+          <PolicySection title="Mobile Analytics and App Improvement">
+            <PolicyCard>
+              <Paragraph>
+                Mobile analytics information is used to understand
+                feature usage, evaluate application engagement,
+                identify unsupported scanning codes, monitor
+                catalog refresh outcomes, and prioritize
+                improvements to Scan-Minifigs.
+              </Paragraph>
+            </PolicyCard>
+          </PolicySection>
+
           {/* Local storage */}
 
           <PolicySection title="Local Storage">
@@ -850,14 +1085,12 @@ export default function PrivacyPolicyScreen() {
               </Paragraph>
 
               <Paragraph>
-                Removing collection entries or
-                clearing app data affects locally
-                stored information; it does not
-                automatically delete information
-                processed independently by
-                advertising or payment providers,
-                or notification registrations
-                stored on our backend.
+                Removing collection entries or clearing app data
+                affects locally stored information; it does not
+                automatically delete analytics information,
+                advertising information, payment records,
+                or notification registrations previously
+                processed by external services or our backend.
               </Paragraph>
             </PolicyCard>
           </PolicySection>
@@ -880,11 +1113,13 @@ export default function PrivacyPolicyScreen() {
                 and Firebase Cloud Messaging for
                 notification delivery (and Apple
                 Push Notification service where
-                supported), Google Mobile Ads for
-                advertising, and Google Play
-                services for app distribution and
-                processing optional in-app support
-                purchases.
+                supported), Google Analytics for Firebase for
+                mobile application usage measurement and improvement,
+                Google Mobile Ads for advertising, Google's
+                User Messaging Platform for applicable consent
+                choices, and Google Play services for app
+                distribution and processing optional in-app
+                support purchases.
               </Paragraph>
 
               <Paragraph>
@@ -985,14 +1220,43 @@ export default function PrivacyPolicyScreen() {
               </Paragraph>
 
               <Paragraph>
-                Depending on applicable consent
-                requirements, user choices, and
-                device settings, information may
-                also be used to provide personalized
-                advertising. Where required, consent
-                choices will be requested before
-                applicable advertising technologies
-                are used.
+                Depending on applicable consent requirements,
+                user choices, and device settings, information
+                may also be used to provide personalized
+                advertising.
+              </Paragraph>
+
+              <Paragraph>
+                The mobile app uses Google's User Messaging
+                Platform to request applicable privacy choices
+                and determine whether advertisements may
+                be requested.
+              </Paragraph>
+
+              <Paragraph>
+                Google's Consent Mode is configured to
+                communicate supported advertising and analytics
+                consent choices to applicable Google services.
+              </Paragraph>
+
+              <Paragraph>
+                Firebase advertising storage, advertising
+                user data, and advertising personalization
+                consent settings are configured as denied
+                by default, subject to applicable consent
+                updates.
+              </Paragraph>
+
+              <Paragraph>
+                These Firebase consent settings do not replace
+                the separate privacy and advertising controls
+                used by Google Mobile Ads.
+              </Paragraph>
+
+              <Paragraph>
+                Depending on applicable settings and consent
+                choices, non-personalized or limited
+                advertisements may still be displayed.
               </Paragraph>
 
               <Paragraph>
@@ -1074,6 +1338,72 @@ export default function PrivacyPolicyScreen() {
                 additional features, content, or
                 services within the app unless
                 explicitly stated otherwise.
+              </Paragraph>
+            </PolicyCard>
+          </PolicySection>
+
+          {/* Data retention and deletion */}
+
+          <PolicySection title="Data Retention and Deletion">
+            <PolicyCard>
+              <Paragraph>
+                Mobile collection information is retained
+                locally until removed through available
+                application or device controls.
+              </Paragraph>
+
+              <Paragraph>
+                Temporary website collection information
+                is subject to the expiration and deletion
+                practices described in the Web Scanner section.
+              </Paragraph>
+
+              <Paragraph>
+                Notification registration information may
+                be retained while needed for delivery,
+                security, and maintenance.
+              </Paragraph>
+
+              <Paragraph>
+                Analytics information is retained according
+                to applicable Google Analytics and Firebase
+                retention settings and practices.
+              </Paragraph>
+
+              <Paragraph>
+                Information processed independently by
+                advertising, payment, notification, hosting,
+                or other third-party service providers may
+                be retained according to their respective
+                policies and applicable requirements.
+              </Paragraph>
+
+              <Paragraph>
+                You may contact the developer to request
+                access to or deletion of applicable information,
+                or exercise other privacy rights available
+                under applicable law.
+              </Paragraph>
+
+              <Paragraph>
+                Because Scan-Minifigs does not require a user
+                account, additional information may be needed
+                to identify relevant installation, registration,
+                or analytics records and verify a request.
+              </Paragraph>
+
+              <Paragraph>
+                Requests will be considered subject to applicable
+                legal requirements, technical limitations,
+                and the information available to identify
+                the relevant records.
+              </Paragraph>
+
+              <Paragraph>
+                Deleting previously collected information does
+                not necessarily prevent new information from
+                being generated if you continue using the
+                app or website and its enabled services.
               </Paragraph>
             </PolicyCard>
           </PolicySection>
@@ -1163,13 +1493,35 @@ export default function PrivacyPolicyScreen() {
               </Paragraph>
 
               <Paragraph>
-                Where available, you can review
-                or update advertising consent
-                preferences through the app’s
-                Privacy Choices option. Information
-                processed by third-party services
-                may be subject to their own
-                retention and privacy practices.
+                Where available, you can review or update applicable
+                advertising and analytics consent preferences
+                through the mobile app's Manage Privacy Choices
+                option.
+              </Paragraph>
+
+              <Paragraph>
+                The availability and scope of these options
+                may depend on your location, applicable privacy
+                requirements, device settings, and Google
+                service configuration.
+              </Paragraph>
+
+              <Paragraph>
+                Changing advertising preferences does not
+                necessarily disable all mobile application
+                analytics or measurement.
+              </Paragraph>
+
+              <Paragraph>
+                Website analytics consent can be managed
+                separately through the Analytics Preferences
+                option in the website footer.
+              </Paragraph>
+
+              <Paragraph>
+                Information processed by third-party services
+                may be subject to their own retention and
+                privacy practices.
               </Paragraph>
             </PolicyCard>
           </PolicySection>
@@ -1201,9 +1553,10 @@ export default function PrivacyPolicyScreen() {
                 If you have questions about this Privacy Policy,
                 how Scan-Minifigs handles information, website
                 advertising privacy choices, or wish to exercise
-                applicable privacy rights or request deletion of
-                notification registration information, please
-                contact us at:
+                applicable privacy rights or submit requests concerning
+                notification registration information, analytics
+                information, or other applicable data privacy
+                matters, please contact us at:
               </Paragraph>
 
               <Paragraph>
@@ -1213,9 +1566,9 @@ export default function PrivacyPolicyScreen() {
               </Paragraph>
 
               <Paragraph>
-                We may need additional information
-                to identify the relevant registration
-                and verify a deletion request.
+                We may need additional information to identify
+                relevant registration or analytics records
+                and verify a privacy request.
                 If you continue using notifications,
                 the app may register again.
                 Information processed independently

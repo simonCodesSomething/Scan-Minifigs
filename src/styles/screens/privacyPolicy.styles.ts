@@ -252,9 +252,26 @@ export const styles = StyleSheet.create({
 
   // ---------- Privacy Policy Links ----------
 
+  linkRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 44,
+    paddingVertical: spacing.xs,
+    gap: spacing.sm,
+  },
+
   linkText: {
-    color: colors.primary,
+    ...typography.body,
+    color: "#60A5FA",
+    fontWeight: "600",
     textDecorationLine: "underline",
+    textAlign: "center",
+    flexShrink: 1,
+  },
+
+  linkIcon: {
+    color: "#60A5FA",
   },
 
   // ---------- Advertising ----------

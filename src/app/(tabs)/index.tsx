@@ -1,3 +1,4 @@
+
 import { useCallback, useRef, useState } from "react";
 
 import AdBanner from "@/app/components/ads/adBanner";
@@ -27,6 +28,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import type { ApplicationUpdate } from "@/models/applicationUpdate";
+import { trackEvent } from "@/services/analytics";
 import { fetchApplicationUpdates } from "@/services/applicationUpdate";
 import { maybeRequestAppReview } from "@/services/appReview";
 
@@ -47,27 +49,35 @@ function getCategoryLabel(category: ApplicationUpdate["category"]) {
 
 export default function Index() {
   const collection = useCollectionStore(
-    (state) => state.collection
+    (state) => state.collection,
   );
 
   const recentScans = useCollectionStore(
-    (state) => state.recentScans
+    (state) => state.recentScans,
   );
 
   const minifigures = useMinifigureStore(
-    (state) => state.minifigures
+    (state) => state.minifigures,
   );
 
   const minifiguresLoaded = useMinifigureStore(
-    (state) => state.loaded
+    (state) => state.loaded,
   );
 
-  const minifiguresLoading = useMinifigureStore((state) => state.loading);
-  const minifiguresError = useMinifigureStore((state) => state.error);
-  const loadMinifigures = useMinifigureStore((state) => state.loadMinifigures);
+  const minifiguresLoading = useMinifigureStore(
+    (state) => state.loading,
+  );
+
+  const minifiguresError = useMinifigureStore(
+    (state) => state.error,
+  );
+
+  const loadMinifigures = useMinifigureStore(
+    (state) => state.loadMinifigures,
+  );
 
   const favorites = useCollectionStore(
-    (state) => state.favorites ?? []
+    (state) => state.favorites ?? [],
   );
 
   const favoritedFigures = favorites.length;
@@ -80,8 +90,10 @@ export default function Index() {
   const updateScrollRef = useRef<ScrollView>(null);
   const updateIdsRef = useRef("");
 
-  const [updateLoading, setUpdateLoading] = useState(true);
+  // Track the selected announcement synchronously.
+  const activeUpdateRef = useRef(0);
 
+  const [updateLoading, setUpdateLoading] = useState(true);
   const [updateError, setUpdateError] = useState(false);
 
   // Check review eligibility only while Home is focused and
@@ -95,7 +107,7 @@ export default function Index() {
       }, 1000);
 
       return () => clearTimeout(timeout);
-    }, [minifiguresLoaded])
+    }, [minifiguresLoaded]),
   );
 
   // Refresh announcements on Home focus and when returning to the app.
@@ -115,15 +127,27 @@ export default function Index() {
             setApplicationUpdates(updates);
             setUpdateError(false);
 
-            const updateIds = JSON.stringify(updates.map((update) => update.id));
+            const updateIds = JSON.stringify(
+              updates.map((update) => update.id),
+            );
+
             if (updateIdsRef.current !== updateIds) {
               updateIdsRef.current = updateIds;
+
+              activeUpdateRef.current = 0;
               setActiveUpdate(0);
-              updateScrollRef.current?.scrollTo({ x: 0, animated: false });
+
+              updateScrollRef.current?.scrollTo({
+                x: 0,
+                animated: false,
+              });
             }
           }
         } catch (error) {
-          console.error("Failed to load application updates:", error);
+          console.error(
+            "Failed to load application updates:",
+            error,
+          );
 
           if (isActive && currentRequest === requestId) {
             setUpdateError(true);
@@ -137,32 +161,73 @@ export default function Index() {
 
       void loadApplicationUpdates();
 
-      const subscription = AppState.addEventListener("change", (state) => {
-        if (
-          state === "active" &&
-          (previousAppState === "background" || previousAppState === "inactive")
-        ) {
-          void loadApplicationUpdates();
-        }
-        previousAppState = state;
-      });
+      const subscription = AppState.addEventListener(
+        "change",
+        (state) => {
+          if (
+            state === "active" &&
+            (previousAppState === "background" ||
+              previousAppState === "inactive")
+          ) {
+            void loadApplicationUpdates();
+          }
+
+          previousAppState = state;
+        },
+      );
 
       return () => {
         isActive = false;
         subscription.remove();
       };
-    }, [])
+    }, []),
   );
 
-  const handleUpdateScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    if (!carouselWidth) return;
-    const page = Math.round(event.nativeEvent.contentOffset.x / carouselWidth);
-    setActiveUpdate(Math.max(0, Math.min(page, applicationUpdates.length - 1)));
+  // Track deliberate announcement selection.
+  // Repeated callbacks for the same page do not create new events.
+  const selectUpdate = (index: number) => {
+    const update = applicationUpdates[index];
+
+    if (!update) return;
+
+    if (activeUpdateRef.current === index) return;
+
+    activeUpdateRef.current = index;
+    setActiveUpdate(index);
+
+    void trackEvent("application_update_opened", {
+      update_id: update.id,
+    });
+  };
+
+  const handleUpdateScroll = (
+    event: NativeSyntheticEvent<NativeScrollEvent>,
+  ) => {
+    if (!carouselWidth || applicationUpdates.length === 0) {
+      return;
+    }
+
+    const page = Math.round(
+      event.nativeEvent.contentOffset.x / carouselWidth,
+    );
+
+    const index = Math.max(
+      0,
+      Math.min(page, applicationUpdates.length - 1),
+    );
+
+    selectUpdate(index);
   };
 
   const goToUpdate = (index: number) => {
-    updateScrollRef.current?.scrollTo({ x: index * carouselWidth, animated: true });
-    setActiveUpdate(index);
+    if (!applicationUpdates[index]) return;
+
+    updateScrollRef.current?.scrollTo({
+      x: index * carouselWidth,
+      animated: true,
+    });
+
+    selectUpdate(index);
   };
 
   /*
@@ -170,7 +235,7 @@ export default function Index() {
    * currently in the collection.
    */
   const uniqueFigures = collection.filter(
-    (item) => item.quantity > 0
+    (item) => item.quantity > 0,
   ).length;
 
   /*
@@ -180,8 +245,8 @@ export default function Index() {
   const latestMinifig =
     recentScans.length > 0
       ? minifigures.find(
-          (figure) => figure.id === recentScans[0].id
-        )
+        (figure) => figure.id === recentScans[0].id,
+      )
       : undefined;
 
   const handleScan = () => {
@@ -197,8 +262,8 @@ export default function Index() {
   const collectionPercent =
     totalMinifigures > 0
       ? Math.round(
-          (uniqueFigures / totalMinifigures) * 100
-        )
+        (uniqueFigures / totalMinifigures) * 100,
+      )
       : 0;
 
   /*
@@ -206,20 +271,28 @@ export default function Index() {
    * preloaded by _layout.tsx.
    */
   if (!minifiguresLoaded) {
-    const hasError = !minifiguresLoading && !!minifiguresError;
+    const hasError =
+      !minifiguresLoading && !!minifiguresError;
 
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.catalogStatusContainer}>
           {hasError ? (
             <>
-              <Ionicons name="cloud-offline-outline" size={48} color="#FBBF24" />
+              <Ionicons
+                name="cloud-offline-outline"
+                size={48}
+                color="#FBBF24"
+              />
+
               <Text style={styles.catalogStatusTitle}>
                 Unable to load catalog
               </Text>
+
               <Text style={styles.catalogStatusDescription}>
                 Please check your internet connection and try again.
               </Text>
+
               <TouchableOpacity
                 style={styles.catalogRetryButton}
                 onPress={() => void loadMinifigures()}
@@ -227,13 +300,24 @@ export default function Index() {
                 accessibilityLabel="Retry loading catalog"
                 activeOpacity={0.8}
               >
-                <Ionicons name="refresh-outline" size={20} color="#0F172A" />
-                <Text style={styles.catalogRetryText}>Try Again</Text>
+                <Ionicons
+                  name="refresh-outline"
+                  size={20}
+                  color="#0F172A"
+                />
+
+                <Text style={styles.catalogRetryText}>
+                  Try Again
+                </Text>
               </TouchableOpacity>
             </>
           ) : (
             <>
-              <ActivityIndicator size="large" color="#FBBF24" />
+              <ActivityIndicator
+                size="large"
+                color="#FBBF24"
+              />
+
               <Text style={styles.catalogStatusDescription}>
                 Loading minifigures...
               </Text>
@@ -245,7 +329,10 @@ export default function Index() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
+    <SafeAreaView
+      style={styles.container}
+      edges={["top", "left", "right"]}
+    >
       <View style={styles.header}>
         <Text style={styles.title}>
           Scan Minifigs
@@ -257,12 +344,11 @@ export default function Index() {
         </Text>
       </View>
 
-<ScrollView
-  style={styles.scrollView}
-  contentContainerStyle={styles.content}
-  showsVerticalScrollIndicator={false}
->
-        
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Collection */}
 
         <View style={styles.section}>
@@ -397,11 +483,18 @@ export default function Index() {
         </View>
 
         {/* Application Updates */}
+
         <View style={styles.section}>
           <View style={styles.updateSectionHeader}>
-            <Text style={[styles.sectionTitle, styles.updateSectionTitle]}>
+            <Text
+              style={[
+                styles.sectionTitle,
+                styles.updateSectionTitle,
+              ]}
+            >
               Application Updates
             </Text>
+
             {applicationUpdates.length > 1 ? (
               <Text style={styles.updateCounter}>
                 {activeUpdate + 1} / {applicationUpdates.length}
@@ -410,8 +503,14 @@ export default function Index() {
           </View>
 
           {updateLoading ? (
-            <View style={[styles.placeholderCard, styles.updateLoadingRow]}>
+            <View
+              style={[
+                styles.placeholderCard,
+                styles.updateLoadingRow,
+              ]}
+            >
               <ActivityIndicator color="#FBBF24" />
+
               <Text style={styles.updateStatusText}>
                 Loading application updates...
               </Text>
@@ -429,10 +528,17 @@ export default function Index() {
               <View
                 onLayout={({ nativeEvent }) => {
                   const width = nativeEvent.layout.width;
+
                   if (width !== carouselWidth) {
                     setCarouselWidth(width);
+
+                    activeUpdateRef.current = 0;
                     setActiveUpdate(0);
-                    updateScrollRef.current?.scrollTo({ x: 0, animated: false });
+
+                    updateScrollRef.current?.scrollTo({
+                      x: 0,
+                      animated: false,
+                    });
                   }
                 }}
               >
@@ -447,39 +553,66 @@ export default function Index() {
                     onMomentumScrollEnd={handleUpdateScroll}
                     onScrollEndDrag={handleUpdateScroll}
                     scrollEnabled={applicationUpdates.length > 1}
-                    contentContainerStyle={styles.updateCarouselContent}
+                    contentContainerStyle={
+                      styles.updateCarouselContent
+                    }
                   >
-                {applicationUpdates.map((update) => {
-                  const publishedDate = new Date(update.published_at);
-                  const dateLabel = Number.isNaN(publishedDate.getTime())
-                    ? ""
-                    : publishedDate.toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      });
+                    {applicationUpdates.map((update) => {
+                      const publishedDate = new Date(
+                        update.published_at,
+                      );
 
-                  return (
-                    <View key={update.id} style={[styles.updatePage, { width: carouselWidth }]}>
-                    <View style={styles.updateCard}>
-                      <View style={styles.updateHeader}>
-                        <View style={styles.updateCategoryBadge}>
-                          <Text style={styles.updateCategoryText}>
-                            {getCategoryLabel(update.category)}
-                          </Text>
+                      const dateLabel = Number.isNaN(
+                        publishedDate.getTime(),
+                      )
+                        ? ""
+                        : publishedDate.toLocaleDateString(
+                          "en-US",
+                          {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          },
+                        );
+
+                      return (
+                        <View
+                          key={update.id}
+                          style={[
+                            styles.updatePage,
+                            { width: carouselWidth },
+                          ]}
+                        >
+                          <View style={styles.updateCard}>
+                            <View style={styles.updateHeader}>
+                              <View
+                                style={styles.updateCategoryBadge}
+                              >
+                                <Text
+                                  style={styles.updateCategoryText}
+                                >
+                                  {getCategoryLabel(update.category)}
+                                </Text>
+                              </View>
+
+                              {dateLabel ? (
+                                <Text style={styles.updateDate}>
+                                  {dateLabel}
+                                </Text>
+                              ) : null}
+                            </View>
+
+                            <Text style={styles.updateTitle}>
+                              {update.title}
+                            </Text>
+
+                            <Text style={styles.updateDescription}>
+                              {update.description}
+                            </Text>
+                          </View>
                         </View>
-                        {dateLabel ? (
-                          <Text style={styles.updateDate}>{dateLabel}</Text>
-                        ) : null}
-                      </View>
-                      <Text style={styles.updateTitle}>{update.title}</Text>
-                      <Text style={styles.updateDescription}>
-                        {update.description}
-                      </Text>
-                    </View>
-                    </View>
-                  );
-                })}
+                      );
+                    })}
                   </ScrollView>
                 ) : null}
               </View>
@@ -491,14 +624,19 @@ export default function Index() {
                       key={update.id}
                       accessibilityRole="button"
                       accessibilityLabel={`Show update ${index + 1} of ${applicationUpdates.length}`}
-                      accessibilityState={{ selected: activeUpdate === index }}
+                      accessibilityState={{
+                        selected: activeUpdate === index,
+                      }}
                       onPress={() => goToUpdate(index)}
                       style={styles.updateDotButton}
                     >
-                      <View style={[
-                        styles.updateDot,
-                        activeUpdate === index && styles.updateDotActive,
-                      ]} />
+                      <View
+                        style={[
+                          styles.updateDot,
+                          activeUpdate === index &&
+                          styles.updateDotActive,
+                        ]}
+                      />
                     </TouchableOpacity>
                   ))}
                 </View>
@@ -515,6 +653,7 @@ export default function Index() {
       </ScrollView>
 
       {/* Anchored Home advertisement */}
+
       <View style={styles.anchoredAdContainer}>
         <AdBanner placement="home" />
       </View>

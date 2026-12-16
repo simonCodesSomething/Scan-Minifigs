@@ -1,8 +1,10 @@
+
 import ForceUpdateScreen from "@/app/components/updates/ForceUpdateScreen";
 import {
   initializeAdsWithConsent,
   retryAdsInitializationIfNeeded,
 } from "@/services/adsService";
+import { trackScreen } from "@/services/analytics";
 import {
   AppVersionCheckResult,
   checkAppVersion,
@@ -11,7 +13,7 @@ import { useMinifigureStore } from "@/store/minifigureStore";
 
 import { registerForPushNotifications } from "@/services/notificationService";
 import * as Notifications from "expo-notifications";
-import { Stack } from "expo-router";
+import { Stack, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import {
   useCallback,
@@ -30,6 +32,27 @@ void SplashScreen.preventAutoHideAsync().catch((error) => {
 const CATALOG_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const STARTUP_VERSION_WAIT_MS = 5000;
 
+// Normalize route names and avoid tracking an uninitialized route.
+function getAnalyticsScreenName(
+  segments: readonly string[],
+): string | null {
+  if (segments.length === 0) {
+    return null;
+  }
+
+  const route = segments.join("/");
+
+  if (
+    route === "(tabs)" ||
+    route === "(tabs)/index" ||
+    route === "index"
+  ) {
+    return "home";
+  }
+
+  return route;
+}
+
 export default function RootLayout() {
   const loadMinifigures = useMinifigureStore(
     (state) => state.loadMinifigures,
@@ -42,6 +65,11 @@ export default function RootLayout() {
 
   const versionCheckInProgress = useRef(false);
   const versionCheckSequence = useRef(0);
+
+  // Analytics screen tracking.
+  const segments = useSegments();
+  const screenName = getAnalyticsScreenName(segments);
+  const previousScreen = useRef<string | null>(null);
 
   // Catalog refresh tracking.
   const catalogRefreshInProgress = useRef(false);
@@ -56,6 +84,29 @@ export default function RootLayout() {
   const previousAppState = useRef(
     AppState.currentState,
   );
+
+  // Track navigation only after the route is initialized.
+  useEffect(() => {
+    if (
+      !isReady ||
+      versionResult?.updateRequired ||
+      !screenName
+    ) {
+      return;
+    }
+
+    if (previousScreen.current === screenName) {
+      return;
+    }
+
+    previousScreen.current = screenName;
+
+    void trackScreen(screenName);
+  }, [
+    screenName,
+    isReady,
+    versionResult?.updateRequired,
+  ]);
 
   // Check the minimum supported app version.
   const refreshAppVersion = useCallback(async () => {
@@ -123,7 +174,7 @@ export default function RootLayout() {
         useMinifigureStore.getState().loaded &&
         timeSinceLastCheck >= 0 &&
         timeSinceLastCheck <
-          CATALOG_REFRESH_INTERVAL_MS
+        CATALOG_REFRESH_INTERVAL_MS
       ) {
         console.log(
           "[Catalog] Refresh skipped: cooldown active.",
@@ -186,7 +237,10 @@ export default function RootLayout() {
 
     // Give the minimum-version check a short head start. A delayed
     // response can still display ForceUpdateScreen when it arrives.
-    const startupTimer = setTimeout(markReady, STARTUP_VERSION_WAIT_MS);
+    const startupTimer = setTimeout(
+      markReady,
+      STARTUP_VERSION_WAIT_MS,
+    );
 
     void refreshAppVersion().finally(() => {
       clearTimeout(startupTimer);
@@ -196,7 +250,10 @@ export default function RootLayout() {
     // The Home screen handles catalog loading, errors and retries.
     void loadMinifigures()
       .catch((error) => {
-        console.error("Failed to load minifigures:", error);
+        console.error(
+          "Failed to load minifigures:",
+          error,
+        );
       })
       .finally(() => {
         lastCatalogCheckAt.current = Date.now();
@@ -236,9 +293,15 @@ export default function RootLayout() {
 
           if (!versionResult?.updateRequired) {
             void refreshCatalog("app_resume");
-            void retryAdsInitializationIfNeeded().catch((error) => {
-              console.warn("Failed to retry ad initialization:", error);
-            });
+
+            void retryAdsInitializationIfNeeded().catch(
+              (error) => {
+                console.warn(
+                  "Failed to retry ad initialization:",
+                  error,
+                );
+              },
+            );
           }
         }
       },
@@ -287,7 +350,7 @@ export default function RootLayout() {
 
       const notificationId =
         typeof data?.notificationId === "string" &&
-        data.notificationId.length > 0
+          data.notificationId.length > 0
           ? data.notificationId
           : request.identifier;
 
@@ -402,7 +465,10 @@ export default function RootLayout() {
   useEffect(() => {
     if (isReady) {
       void SplashScreen.hideAsync().catch((error) => {
-        console.warn("Failed to hide splash screen:", error);
+        console.warn(
+          "Failed to hide splash screen:",
+          error,
+        );
       });
     }
   }, [isReady]);
@@ -420,7 +486,10 @@ export default function RootLayout() {
       try {
         await initializeAdsWithConsent();
       } catch (error) {
-        console.warn("Failed to prepare ads:", error);
+        console.warn(
+          "Failed to prepare ads:",
+          error,
+        );
       }
 
       if (!isActive) return;
@@ -428,7 +497,10 @@ export default function RootLayout() {
       try {
         await registerForPushNotifications();
       } catch (error) {
-        console.warn("Failed to register push notifications:", error);
+        console.warn(
+          "Failed to register push notifications:",
+          error,
+        );
       }
     }
 

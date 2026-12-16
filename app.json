@@ -2,7 +2,7 @@
   "expo": {
     "name": "Scan-Minifigs",
     "slug": "scan-minifigs",
-    "version": "2.1.4",
+    "version": "2.1.5",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "scanminifigs",
@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.simonreact.scanminifigs"
     },
     "android": {
-      "versionCode": 32,
+      "versionCode": 33,
       "googleServicesFile": "./google-services.json",
       "permissions": ["com.google.android.gms.permission.AD_ID"],
       "adaptiveIcon": {
@@ -78,7 +78,9 @@
         {
           "configureAndroidBackup": true
         }
-      ]
+      ],
+      "@react-native-firebase/app",
+      "@react-native-firebase/analytics"
     ],
     "experiments": {
       "typedRoutes": true,
