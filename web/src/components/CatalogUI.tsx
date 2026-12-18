@@ -260,10 +260,7 @@ export function GooglePlayButton() {
       }}
       style={{
         display: "flex",
-        width: 150,
         height: 46,
-        flexShrink: 0,
-        alignSelf: "flex-start",
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
@@ -279,15 +276,13 @@ export function GooglePlayButton() {
       <img
         src="/google-play-badge.png"
         alt="Get it on Google Play"
-        width={195}
-        height={70}
         style={{
           display: "block",
-          width: 195,
-          height: 70,
+          // Trim the badge artwork’s own border inside the responsive button.
+          clipPath: "inset(31% 6%)",
+          width: "110%",
+          height: "auto",
           flexShrink: 0,
-          objectFit: "contain",
-          transform: "scale(1.65)",
         }}
       />
     </a>
@@ -305,7 +300,6 @@ export function WebScannerButton() {
         accessibilityLabel="Launch Scan-Minifigs web scanner"
         style={{
           minHeight: 46,
-          paddingHorizontal: 16,
           backgroundColor: "#7CC6FA",
           borderRadius: 8,
           alignItems: "center",
@@ -313,15 +307,7 @@ export function WebScannerButton() {
           flexShrink: 0,
         }}
       >
-        <Text
-          style={{
-            color: "#061426",
-            fontSize: 15,
-            fontWeight: "700",
-          }}
-        >
-          Web Scanner
-        </Text>
+        <span className="sm-scanner-label">Web Scanner</span>
       </Pressable>
     </Link>
   );
@@ -331,18 +317,23 @@ export function WebScannerButton() {
 
 export function AppStorePlaceholder() {
   return (
-    <View
-      accessibilityLabel="Scan-Minifigs is not yet available on the App Store"
-      style={s.appStorePlaceholder}
+    <div
+      className="sm-app-store"
+      aria-label="Scan-Minifigs is not yet available on the App Store"
     >
-      <Text style={s.appStoreCaption}>
-        Not yet available
-      </Text>
+      <span>Not yet available</span>
+      <strong>App Store</strong>
+    </div>
+  );
+}
 
-      <Text style={s.appStoreTitle}>
-        App Store
-      </Text>
-    </View>
+export function DownloadActions() {
+  return (
+    <div className="sm-download-actions">
+      <GooglePlayButton />
+      <AppStorePlaceholder />
+      <WebScannerButton />
+    </div>
   );
 }
 
@@ -372,7 +363,6 @@ export function DownloadCTA({
         borderStyle: "solid",
         borderColor: safeAccent,
         borderRadius: 14,
-        padding: "16px 20px",
         backgroundColor:
           safeAccent + "18",
       }}
@@ -387,13 +377,7 @@ export function DownloadCTA({
         </Text>
       </div>
 
-      <div className="sm-download-actions">
-        <GooglePlayButton />
-
-        <AppStorePlaceholder />
-
-        <WebScannerButton />
-      </div>
+      <DownloadActions />
     </div>
   );
 }
@@ -1085,55 +1069,5 @@ export const s = StyleSheet.create({
 
   downloadContent: {
     gap: 6,
-  },
-
-  downloadActions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    justifyContent: "flex-end",
-    gap: 12,
-  },
-
-  // Retained Google Play badge styles
-
-  googlePlayButton: {
-    width: 150,
-    height: 46,
-    overflow: "hidden",
-    alignSelf: "flex-start",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  googlePlayImage: {
-    width: 195,
-    height: 70,
-    transform: [{ scale: 1.65 }],
-  },
-
-  // App Store placeholder
-
-  appStorePlaceholder: {
-    width: 150,
-    height: 46,
-    borderWidth: 1,
-    borderColor: "#475569",
-    borderRadius: 7,
-    backgroundColor: "#1E293B",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  appStoreCaption: {
-    color: "#94A3B8",
-    fontSize: 10,
-    fontWeight: "500",
-  },
-
-  appStoreTitle: {
-    color: "#94A3B8",
-    fontSize: 18,
-    fontWeight: "600",
   },
 });

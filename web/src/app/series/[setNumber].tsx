@@ -22,11 +22,10 @@ import {
 import AdBanner from "../../components/AdBanner.web";
 
 import {
-  AppStorePlaceholder,
+  DownloadActions,
   CatalogImage,
   DownloadCTA,
   FAQ,
-  GooglePlayButton,
   Grid,
   Heading,
   MinifigureCard,
@@ -35,7 +34,6 @@ import {
   ScanningCoverage,
   seriesAccent,
   SeriesImage,
-  WebScannerButton,
 } from "../../components/CatalogUI";
 
 import { useCatalog } from "../../components/useCatalog";
@@ -223,18 +221,7 @@ export default function SeriesPage() {
             Scan-Minifigs.
           </Text>
 
-          <View
-            style={{
-              flexDirection: "row",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: 12,
-            }}
-          >
-            <GooglePlayButton />
-            <AppStorePlaceholder />
-            <WebScannerButton />
-          </View>
+          <DownloadActions />
 
           <Text style={s.muted}>
             Free Android app (contains ads) · Free web scanner (Beta), no download required

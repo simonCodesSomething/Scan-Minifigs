@@ -9,14 +9,12 @@ import {
 import { Link } from "expo-router";
 
 import {
-  AppStorePlaceholder,
+  DownloadActions,
   FAQ,
-  GooglePlayButton,
   Grid,
   Heading,
   SeriesCard,
   SeriesImage,
-  WebScannerButton,
   s,
   seriesAccent,
 } from "./CatalogUI";
@@ -112,11 +110,7 @@ export function HomeHero() {
           collection.
         </Text>
 
-        <View style={h.heroActions}>
-          <GooglePlayButton />
-          <AppStorePlaceholder />
-          <WebScannerButton />
-        </View>
+        <DownloadActions />
 
         <Text style={h.platformNote}>
           Free Android app (contains ads) · Free web scanner (Beta), no download required

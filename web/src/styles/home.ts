@@ -11,13 +11,6 @@ export const homeStyles = StyleSheet.create({
     maxWidth: 550,
   },
 
-  heroActions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 12,
-  },
-
   platformNote: {
     color: c.muted,
     fontSize: 12,
