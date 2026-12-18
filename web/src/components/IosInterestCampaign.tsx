@@ -1,22 +1,49 @@
 import { useState } from "react";
+import { useIosInterest } from "../hooks/useIosInterest";
 import {
-  useIosInterest,
-  type IosInterestSource,
-} from "../hooks/useIosInterest";
+  useIosInterestImpression,
+  type IosModalSource,
+} from "../hooks/useIosInterestImpression";
+import { trackEvent } from "../services/analytics";
 import { colors as c } from "../styles/theme";
 
-export function IosInterestCampaign({ source }: { source: IosInterestSource }) {
+type CampaignProps =
+  | { source: "homepage" | "scanner"; hidden?: boolean }
+  | { source: "popup"; modalSource: IosModalSource };
+
+export function IosInterestCampaign(props: CampaignProps) {
+  const { source } = props;
+  const trackingSource = props.source === "popup"
+    ? props.modalSource
+    : `${props.source}_inline` as const;
+  const hidden = props.source !== "popup" && props.hidden;
   const { answer, recordResponse } = useIosInterest();
 
   const [showConfirmation, setShowConfirmation] = useState(false);
 
-  // Wait for the saved response before showing a prompt on page load.
-  if (answer === undefined) return null;
+  const { card, countImpression } = useIosInterestImpression(
+    trackingSource,
+    { active: answer === null && !hidden, answered: !!answer },
+  );
+
+  function respond(choice: typeof source | "not-interested") {
+    // Only the first successful write is a new interaction.
+    if (!recordResponse(choice)) return;
+    countImpression();
+    const interested = choice !== "not-interested";
+    if (interested) setShowConfirmation(true);
+    trackEvent(interested ? "iosInterestClick" : "iosInterestDismiss", {
+      source: trackingSource,
+    });
+  }
+
+  if (hidden || answer === undefined) return null;
   const confirmed = answer === source && (showConfirmation || source === "popup");
   if (answer && !confirmed) return null;
 
   return (
     <section
+      ref={card}
       data-ios-interest={source}
       style={{
         display: "grid",
@@ -55,10 +82,7 @@ export function IosInterestCampaign({ source }: { source: IosInterestSource }) {
           </p>
           <button
             type="button"
-            onClick={() => {
-              setShowConfirmation(true);
-              recordResponse(source);
-            }}
+            onClick={() => respond(source)}
             style={{
               minHeight: 44,
               padding: "8px 12px",
@@ -77,7 +101,7 @@ export function IosInterestCampaign({ source }: { source: IosInterestSource }) {
           {source === "popup" && (
             <button
               type="button"
-              onClick={() => recordResponse("not-interested")}
+              onClick={() => respond("not-interested")}
               style={{
                 minHeight: 44,
                 border: 0,

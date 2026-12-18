@@ -3,6 +3,8 @@ import { useEffect } from "react";
 
 import {
     ANALYTICS_CONFIG,
+    ANALYTICS_MODE,
+    DEBUG_COOKIE_PREFIX,
     getAnalyticsScriptUrl,
     isAnalyticsEnabled,
 } from "../config/analytics";
@@ -51,8 +53,9 @@ function clearAnalyticsCookies(): void {
       cookie.trim().split("=")[0],
     )
     .filter(
-      (name) =>
-        name === "_ga" ||
+      (name) => ANALYTICS_MODE === "debug"
+        ? name.startsWith(DEBUG_COOKIE_PREFIX)
+        : name === "_ga" ||
         name.startsWith("_ga_") ||
         name === "_gid" ||
         name === "_gat" ||
@@ -64,8 +67,7 @@ function clearAnalyticsCookies(): void {
   const domains = new Set([
     hostname,
     `.${hostname}`,
-    "scanminifigsapp.com",
-    ".scanminifigsapp.com",
+    ...(ANALYTICS_MODE === "debug" ? [] : ["scanminifigsapp.com", ".scanminifigsapp.com"]),
   ]);
 
   for (const name of cookieNames) {
@@ -89,7 +91,6 @@ export default function AnalyticsScript() {
 
   useEffect(() => {
     if (
-      __DEV__ ||
       typeof window === "undefined" ||
       typeof document === "undefined"
     ) {
@@ -179,6 +180,11 @@ export default function AnalyticsScript() {
         "config",
         ANALYTICS_CONFIG.measurementId,
         {
+          ...(ANALYTICS_MODE === "debug" && {
+            debug_mode: true,
+            cookie_domain: window.location.hostname,
+            cookie_prefix: DEBUG_COOKIE_PREFIX,
+          }),
           send_page_view:
             ANALYTICS_CONFIG.automaticPageViews,
 

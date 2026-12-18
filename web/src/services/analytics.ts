@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 
 import {
     ANALYTICS_CONFIG,
+    ANALYTICS_MODE,
     getAnalyticsEvent,
     isAnalyticsEnabled,
     type AnalyticsEvent,
@@ -89,11 +90,15 @@ function getServerAnalyticsSnapshot(): boolean {
   return false;
 }
 
-// Reactive analytics readiness for React components.
+// Local previews can log immediately. DebugView and production wait for consent and the tag.
+function eventReady() {
+  return ANALYTICS_MODE === "console" || canTrackAnalytics();
+}
+
 export function useAnalyticsReady(): boolean {
   return useSyncExternalStore(
     subscribeToAnalytics,
-    canTrackAnalytics,
+    eventReady,
     getServerAnalyticsSnapshot,
   );
 }
@@ -108,14 +113,8 @@ export function trackEvent(
     Object.entries(parameters).filter(([, value]) => value !== undefined),
   );
 
-  // Development logging only.
-  // No analytics requests are sent.
-  if (__DEV__) {
-    if (ANALYTICS_CONFIG.debugEnabled) {
-      console.log(`[Analytics] ${eventName}`, sanitizedParameters);
-    }
-
-    return;
+  if (ANALYTICS_CONFIG.debugEnabled || ANALYTICS_MODE === "console") {
+    console.log(`[Analytics] ${eventName}`, sanitizedParameters);
   }
 
   // Never send events without consent
@@ -133,6 +132,7 @@ export function trackEvent(
   try {
     analyticsWindow.gtag("event", eventName, {
       ...sanitizedParameters,
+      ...(ANALYTICS_MODE === "debug" && { debug_mode: true }),
       send_to: ANALYTICS_CONFIG.measurementId,
     });
   } catch (error) {

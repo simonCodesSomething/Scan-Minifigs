@@ -7,6 +7,7 @@ import {
 
 import {
     ANALYTICS_CONFIG,
+    ANALYTICS_MODE,
 } from "../config/analytics";
 
 const styles: Record<string, CSSProperties> = {
@@ -222,10 +223,11 @@ if (
           </button>
         )}
 
-        {previewEnabled && (
+        {ANALYTICS_MODE !== "production" && (
           <p style={styles.previewLabel}>
-            Development preview only —
-            analytics collection disabled
+            {ANALYTICS_MODE === "debug"
+              ? "GA4 DebugView testing · Analytics consent required"
+              : "Development preview only — analytics collection disabled"}
           </p>
         )}
       </section>

@@ -101,6 +101,53 @@ To specify a port and clear the Metro cache:
 
     npx expo start --web --port 8081 --clear
 
+## iOS interest analytics
+
+The campaign calls the shared GA4 service with one parameter, `source`.
+The browser remembers an answer independently of analytics consent.
+An answer given before consent or tag readiness is never queued or replayed.
+
+| Event | When it fires |
+| --- | --- |
+| `ios_interest_impression` | The unanswered prompt is visible in the foreground. Count once per inline page visit or popup presentation. |
+| `ios_interest_click` | The visitor first selects “I'm interested in an iOS app”. |
+| `ios_interest_dismiss` | The visitor selects “Not interested” or the popup closes unanswered. Blocked attempts to close it and automatic navigation after a response do not count. |
+
+| Source | Placement |
+| --- | --- |
+| `homepage_inline` | Homepage card |
+| `scanner_inline` | Scanner card |
+| `homepage_modal` | Web Scanner button on the homepage |
+| `series_modal` | Web Scanner button on a series page |
+| `scanner_modal` | Reserved for a Web Scanner button on `/scan`. The current scanner page has only the inline card. |
+
+The popup source is captured before navigation. Opening the scanner
+does not change the attribution of the response.
+
+### Testing the campaign
+
+Local previews and the development host default to console logging.
+Development builds include **Reset iOS interest (dev)** in the footer
+after an answer. It preserves analytics preferences and the scanner collection.
+
+To test [DebugView](https://support.google.com/analytics/answer/7201382)
+with the shared GA4 property, first confirm the property's **Exclude Developer
+Traffic** filter is active and has taken effect. Google [allows 24–36 hours
+for filter changes](https://support.google.com/analytics/answer/13296662).
+Debug mode sends real events. The filter controls their exclusion from reports.
+
+1. Open `https://dev.scanminifigsapp.com/?ga_debug=1` in a fresh tab and accept
+   website analytics. The flag enables debugging for that tab only and never
+   grants consent. It has no effect on localhost or the production site.
+2. In the linked Firebase console open **Analytics → DebugView**, or use
+   **Admin → Data display → DebugView** in GA4. Select the test device.
+3. Scroll to the card or tap Web Scanner on an iOS or iPadOS device. Check
+   the event names and sources above. Reset before testing a second response.
+4. Withdraw consent in Analytics Preferences and confirm new events stop.
+   Console output alone does not confirm delivery.
+5. Open `https://dev.scanminifigsapp.com/?ga_debug=0` in the same tab
+   to return to console logging, or close the tab.
+
 ## Catalog Architecture
 
 The web catalog shares the existing Scan-Minifigs

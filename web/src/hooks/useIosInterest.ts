@@ -68,9 +68,10 @@ function subscribe(listener: () => void) {
 }
 
 function recordResponse(answer: IosInterestResponse) {
-  if (readResponse()) return;
+  if (readResponse()) return false;
   saveResponse(answer);
   listeners.forEach((listener) => listener());
+  return true;
 }
 
 export function resetIosInterestForTesting() {

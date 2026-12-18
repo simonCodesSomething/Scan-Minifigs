@@ -3,8 +3,6 @@ import { useEffect, useRef } from "react";
 
 import { usePathname } from "expo-router";
 
-import { ANALYTICS_CONFIG } from "../config/analytics";
-
 import {
     trackEvent,
     useAnalyticsReady,
@@ -21,9 +19,6 @@ export default function AnalyticsPageTracker() {
   const previousPageLocation =
     useRef<string | null>(null);
 
-  const debugEnabled =
-    __DEV__ && ANALYTICS_CONFIG.debugEnabled;
-
   useEffect(() => {
     if (typeof window === "undefined") {
       return;
@@ -31,7 +26,7 @@ export default function AnalyticsPageTracker() {
 
     // Wait until consent and tag initialization
     // are complete, except for development logging.
-    if (!analyticsReady && !debugEnabled) {
+    if (!analyticsReady) {
       lastTrackedPath.current = null;
       previousPageLocation.current = null;
       return;
@@ -87,7 +82,6 @@ export default function AnalyticsPageTracker() {
   }, [
     pathname,
     analyticsReady,
-    debugEnabled,
   ]);
 
   return null;

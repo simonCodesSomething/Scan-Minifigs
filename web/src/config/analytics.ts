@@ -1,7 +1,5 @@
 export const ANALYTICS_CONFIG = {
   // Global analytics switch.
-  // Keep disabled until implementation,
-  // Enable consent-based website analytics.
   enabled: true,
 
   // Enable console logging during development.
@@ -22,6 +20,10 @@ export const ANALYTICS_CONFIG = {
     viewMinifigure: "view_minifigure",
     downloadAppClick: "download_app_click",
     supportClick: "support_click",
+
+    iosInterestImpression: "ios_interest_impression",
+    iosInterestClick: "ios_interest_click",
+    iosInterestDismiss: "ios_interest_dismiss",
 
     // Web scanner analytics
     webScannerOpen: "web_scanner_open",
@@ -45,10 +47,37 @@ export const ANALYTICS_CONFIG = {
 
 export type AnalyticsEvent = keyof typeof ANALYTICS_CONFIG.events;
 
+// Resolve once per document so the tag config and all events use the same mode.
+function analyticsMode() {
+  if (typeof window === "undefined") return "console";
+
+  const { origin, search } = window.location;
+  if (origin === "https://dev.scanminifigsapp.com") {
+    const key = "scan-minifigs.ga-debug";
+    const flag = new URLSearchParams(search).get("ga_debug");
+    try {
+      if (flag === "1") window.sessionStorage.setItem(key, "1");
+      if (flag === "0") window.sessionStorage.removeItem(key);
+      return window.sessionStorage.getItem(key) === "1" ? "debug" : "console";
+    } catch {
+      return flag === "1" ? "debug" : "console";
+    }
+  }
+
+  if (!__DEV__ && (origin === "https://scanminifigsapp.com" ||
+                   origin === "https://www.scanminifigsapp.com")) {
+    return "production";
+  }
+  return "console";
+}
+
+export const ANALYTICS_MODE = analyticsMode();
+export const DEBUG_COOKIE_PREFIX = "smdebug";
+
 export function isAnalyticsEnabled(): boolean {
   return (
     ANALYTICS_CONFIG.enabled &&
-    !__DEV__ &&
+    ANALYTICS_MODE !== "console" &&
     /^G-[A-Z0-9]+$/.test(ANALYTICS_CONFIG.measurementId)
   );
 }

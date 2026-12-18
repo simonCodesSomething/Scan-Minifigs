@@ -10,6 +10,10 @@ import {
   resetIosInterestForTesting,
   useIosInterest,
 } from "../hooks/useIosInterest";
+import {
+  iosModalSource,
+  type IosModalSource,
+} from "../hooks/useIosInterestImpression";
 import { IosInterestPopup } from "./IosInterestPopup";
 import { trackEvent } from "../services/analytics";
 
@@ -301,7 +305,7 @@ export function GooglePlayButton() {
 export function WebScannerButton() {
   const router = useRouter();
   const { answer } = useIosInterest();
-  const [promptOpen, setPromptOpen] = useState(false);
+  const [promptSource, setPromptSource] = useState<IosModalSource | null>(null);
 
   return (
     <>
@@ -314,7 +318,7 @@ export function WebScannerButton() {
             return;
           }
           event.preventDefault();
-          setPromptOpen(true);
+          setPromptSource(iosModalSource(window.location.pathname));
         }}
       >
         <Pressable
@@ -332,10 +336,11 @@ export function WebScannerButton() {
           <span className="sm-scanner-label">Web Scanner</span>
         </Pressable>
       </Link>
-      {promptOpen && (
+      {promptSource && (
         <IosInterestPopup
+          source={promptSource}
           onContinue={() => {
-            setPromptOpen(false);
+            setPromptSource(null);
             router.navigate("/scan");
           }}
         />

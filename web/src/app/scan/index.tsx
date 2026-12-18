@@ -118,7 +118,7 @@ export default function ScanScreen() {
       return;
     }
 
-    if (!scannerOpenTrackedRef.current && (__DEV__ || analyticsReady)) {
+    if (!scannerOpenTrackedRef.current && analyticsReady) {
       scannerOpenTrackedRef.current = true;
       trackEvent("webScannerOpen");
     }
@@ -1138,7 +1138,7 @@ export default function ScanScreen() {
             />
           )}
         </main>
-        {!showHunt && <IosInterestCampaign source="scanner" />}
+        <IosInterestCampaign source="scanner" hidden={showHunt} />
       </div>
       <Footer />
     </div>

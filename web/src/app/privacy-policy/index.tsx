@@ -159,7 +159,7 @@ export default function PrivacyPolicyScreen() {
             </Paragraph>
 
             <Text style={l.updated}>
-              Last updated: December 16, 2026
+              Last updated: December 18, 2026
             </Text>
           </PolicyCard>
 
@@ -222,6 +222,13 @@ export default function PrivacyPolicyScreen() {
                 settings. The web scanner also uses browser session storage
                 for its temporary collection, as described in the Web Scanner
                 (Beta) section below.
+              </Paragraph>
+
+              <Paragraph>
+                We use browser storage to remember your response to the
+                iOS and iPadOS interest prompt and avoid asking again.
+                This works even if you decline analytics. Clearing site
+                data or using a different browser may show the prompt again.
               </Paragraph>
 
               <Paragraph>
@@ -425,6 +432,12 @@ export default function PrivacyPolicyScreen() {
               <Bullet>
                 Clicks on Google Play download buttons
                 and website support options.
+              </Bullet>
+
+              <Bullet>
+                When you see an iOS interest card or popup, where it
+                appeared, and whether you express interest or dismiss
+                the popup.
               </Bullet>
 
               <Bullet>

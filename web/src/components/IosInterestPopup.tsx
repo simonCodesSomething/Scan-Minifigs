@@ -1,10 +1,16 @@
 import { useEffect, useRef } from "react";
 import { useIosInterest } from "../hooks/useIosInterest";
+import type { IosModalSource } from "../hooks/useIosInterestImpression";
+import { trackEvent } from "../services/analytics";
 import { IosInterestCampaign } from "./IosInterestCampaign";
 
-export function IosInterestPopup({ onContinue }: { onContinue: () => void }) {
+export function IosInterestPopup({ source, onContinue }: {
+  source: IosModalSource;
+  onContinue: () => void;
+}) {
   const { answer } = useIosInterest();
   const dialog = useRef<HTMLDialogElement>(null);
+  const closed = useRef(false);
 
   useEffect(() => {
     dialog.current?.showModal();
@@ -26,12 +32,18 @@ export function IosInterestPopup({ onContinue }: { onContinue: () => void }) {
       ref={dialog}
       className="sm-ios-popup"
       aria-labelledby="ios-interest-title"
-      onClose={onContinue}
+      onClose={() => {
+        if (closed.current) return;
+        closed.current = true;
+        // Explicit responses are tracked at the button, before the dialog closes.
+        if (!answer) trackEvent("iosInterestDismiss", { source });
+        onContinue();
+      }}
       onCancel={(event) => {
         if (!answer) event.preventDefault();
       }}
     >
-      <IosInterestCampaign source="popup" />
+      <IosInterestCampaign source="popup" modalSource={source} />
     </dialog>
   );
 }
