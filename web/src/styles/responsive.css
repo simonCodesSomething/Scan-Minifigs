@@ -286,3 +286,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Homepage iOS interest dialog */
+
+.sm-ios-popup {
+  white-space: normal;
+  width: min(456px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #0e2842;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 40%);
+  overscroll-behavior: contain;
+}
+
+.sm-ios-popup::backdrop {
+  background: rgb(6 20 38 / 75%);
+}

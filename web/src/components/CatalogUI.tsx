@@ -1,10 +1,16 @@
 
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import {
   Children,
   useState,
   type ReactNode,
 } from "react";
+import {
+  isIosPopupDevice,
+  resetIosInterestForTesting,
+  useIosInterest,
+} from "../hooks/useIosInterest";
+import { IosInterestPopup } from "./IosInterestPopup";
 import { trackEvent } from "../services/analytics";
 
 import {
@@ -293,23 +299,48 @@ export function GooglePlayButton() {
 // Web scanner button
 
 export function WebScannerButton() {
+  const router = useRouter();
+  const { answer } = useIosInterest();
+  const [promptOpen, setPromptOpen] = useState(false);
+
   return (
-    <Link href="/scan" asChild>
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel="Launch Scan-Minifigs web scanner"
-        style={{
-          minHeight: 46,
-          backgroundColor: "#7CC6FA",
-          borderRadius: 8,
-          alignItems: "center",
-          justifyContent: "center",
-          flexShrink: 0,
+    <>
+      <Link
+        href="/scan"
+        asChild
+        onPress={(event) => {
+          if (answer !== null || !isIosPopupDevice() ||
+              typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) {
+            return;
+          }
+          event.preventDefault();
+          setPromptOpen(true);
         }}
       >
-        <span className="sm-scanner-label">Web Scanner</span>
-      </Pressable>
-    </Link>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel="Launch Scan-Minifigs web scanner"
+          style={{
+            minHeight: 46,
+            backgroundColor: "#7CC6FA",
+            borderRadius: 8,
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+          }}
+        >
+          <span className="sm-scanner-label">Web Scanner</span>
+        </Pressable>
+      </Link>
+      {promptOpen && (
+        <IosInterestPopup
+          onContinue={() => {
+            setPromptOpen(false);
+            router.navigate("/scan");
+          }}
+        />
+      )}
+    </>
   );
 }
 
@@ -463,6 +494,29 @@ export function Header() {
 }
 
 
+function IosInterestResetButton() {
+  const { answer } = useIosInterest();
+  if (!answer) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={resetIosInterestForTesting}
+      style={{
+        minHeight: 44,
+        padding: "8px 14px",
+        background: c.panel,
+        color: c.amber,
+        border: `1px solid ${c.border}`,
+        borderRadius: 8,
+        cursor: "pointer",
+      }}
+    >
+      Reset iOS interest (dev)
+    </button>
+  );
+}
+
 // Website footer
 
 export function Footer() {
@@ -538,6 +592,8 @@ export function Footer() {
           </Pressable>
         )}
       </View>
+
+      {__DEV__ && <IosInterestResetButton />}
 
       <Text style={s.muted}>
         © {SITE.copyrightYear} {SITE.name}.

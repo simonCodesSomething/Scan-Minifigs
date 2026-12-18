@@ -19,6 +19,7 @@ import {
   seriesAccent,
 } from "./CatalogUI";
 
+import { IosInterestCampaign } from "./IosInterestCampaign";
 import { SITE } from "../config/site";
 import { homeStyles as h } from "../styles/home";
 import type { CatalogSeries } from "../types/catalog";
@@ -115,6 +116,8 @@ export function HomeHero() {
         <Text style={h.platformNote}>
           Free Android app (contains ads) · Free web scanner (Beta), no download required
         </Text>
+
+        <IosInterestCampaign source="homepage" />
 
         <View style={h.features}>
           <Text

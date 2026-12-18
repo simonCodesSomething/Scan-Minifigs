@@ -4,6 +4,7 @@ import { createScannerMetadata } from "../../config/seo";
 
 import { useIsFocused } from "expo-router";
 import { Footer, Header } from "../../components/CatalogUI";
+import { IosInterestCampaign } from "../../components/IosInterestCampaign";
 import HuntPanel, {
   groupHuntSeries,
   huntButton,
@@ -1137,6 +1138,7 @@ export default function ScanScreen() {
             />
           )}
         </main>
+        {!showHunt && <IosInterestCampaign source="scanner" />}
       </div>
       <Footer />
     </div>
