@@ -9,7 +9,7 @@ import { colors as c } from "../styles/theme";
 
 type CampaignProps =
   | { source: "homepage" | "scanner"; hidden?: boolean }
-  | { source: "popup"; modalSource: IosModalSource };
+  | { source: "popup"; modalSource: IosModalSource; continuesToScanner?: boolean };
 
 export function IosInterestCampaign(props: CampaignProps) {
   const { source } = props;
@@ -70,7 +70,7 @@ export function IosInterestCampaign(props: CampaignProps) {
       {confirmed ? (
         <div role="status" style={{ color: c.green, fontWeight: 600 }}>
           Thanks for your interest in Scan-Minifigs for iOS and iPadOS!
-          {source === "popup" && (
+          {props.source === "popup" && props.continuesToScanner !== false && (
             <div style={{ color: c.muted, fontWeight: 400 }}>Opening Web Scanner…</div>
           )}
         </div>
