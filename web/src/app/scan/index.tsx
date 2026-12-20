@@ -5,6 +5,7 @@ import { createScannerMetadata } from "../../config/seo";
 import { useIsFocused } from "expo-router";
 import { Footer, Header } from "../../components/CatalogUI";
 import { IosInterestCampaign } from "../../components/IosInterestCampaign";
+import { AutomaticIosInterestPopup } from "../../components/AutomaticIosInterestPopup";
 import HuntPanel, {
   groupHuntSeries,
   huntButton,
@@ -1139,6 +1140,10 @@ export default function ScanScreen() {
           )}
         </main>
         <IosInterestCampaign source="scanner" hidden={showHunt} />
+        <AutomaticIosInterestPopup
+          source="scanner_modal"
+          enabled={!cameraRequested && !cameraActive && !cameraPending && !showHunt && catalogStatus === "ready" && hunt.ready}
+        />
       </div>
       <Footer />
     </div>
