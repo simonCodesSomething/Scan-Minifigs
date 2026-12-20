@@ -117,12 +117,14 @@ An answer given before consent or tag readiness is never queued or replayed.
 | --- | --- |
 | `homepage_inline` | Homepage card |
 | `scanner_inline` | Scanner card |
-| `homepage_modal` | Web Scanner button on the homepage |
+| `homepage_modal` | Automatic homepage popup or Web Scanner button on the homepage |
 | `series_modal` | Web Scanner button on a series page |
-| `scanner_modal` | Reserved for a Web Scanner button on `/scan`. The current scanner page has only the inline card. |
+| `scanner_modal` | Automatic popup on the scanner page before starting the camera |
 
 The popup source is captured before navigation. Opening the scanner
 does not change the attribution of the response.
+
+The automatic popup appears after five foreground seconds for unanswered iOS/iPadOS visitors, after the analytics preference banner has been resolved. The scanner popup is eligible only before camera activation, once the catalog and collection are ready, and while the collection panel is closed. The manual Web Scanner button remains available. Automatic popups close without navigation; the manual popup continues to the scanner.
 
 ### Testing the campaign
 
