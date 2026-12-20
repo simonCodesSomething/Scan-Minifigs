@@ -4,9 +4,10 @@ import type { IosModalSource } from "../hooks/useIosInterestImpression";
 import { trackEvent } from "../services/analytics";
 import { IosInterestCampaign } from "./IosInterestCampaign";
 
-export function IosInterestPopup({ source, onContinue }: {
+export function IosInterestPopup({ source, onContinue, continuesToScanner = true }: {
   source: IosModalSource;
   onContinue: () => void;
+  continuesToScanner?: boolean;
 }) {
   const { answer } = useIosInterest();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -43,7 +44,7 @@ export function IosInterestPopup({ source, onContinue }: {
         if (!answer) event.preventDefault();
       }}
     >
-      <IosInterestCampaign source="popup" modalSource={source} />
+      <IosInterestCampaign source="popup" modalSource={source} continuesToScanner={continuesToScanner} />
     </dialog>
   );
 }
