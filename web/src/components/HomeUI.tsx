@@ -20,6 +20,7 @@ import {
 } from "./CatalogUI";
 
 import { IosInterestCampaign } from "./IosInterestCampaign";
+import { AutomaticIosInterestPopup } from "./AutomaticIosInterestPopup";
 import { SITE } from "../config/site";
 import { homeStyles as h } from "../styles/home";
 import type { CatalogSeries } from "../types/catalog";
@@ -118,6 +119,7 @@ export function HomeHero() {
         </Text>
 
         <IosInterestCampaign source="homepage" />
+        <AutomaticIosInterestPopup source="homepage_modal" />
 
         <View style={h.features}>
           <Text
