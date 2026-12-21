@@ -436,7 +436,7 @@ export default function ScanScreen() {
       !showConsentBanner &&
       isIosPopupDevice() &&
       typeof HTMLDialogElement !== "undefined" &&
-      HTMLDialogElement.prototype.showModal
+      typeof HTMLDialogElement.prototype.showModal === "function"
     ) {
       setCameraInterestOpen(true);
       return;
