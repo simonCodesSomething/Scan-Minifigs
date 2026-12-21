@@ -150,9 +150,8 @@ export default function SeriesPage() {
   const itemSingular = isRaceCarSeries ? "car" : "figure";
   const total = series.total_figures ?? series.catalogedFigures;
   const seriesIndex = data.findIndex((item) => item.Set === series.Set);
-  const nearbySeries = [data[seriesIndex - 1], data[seriesIndex + 1]].filter(
-    (item): item is CatalogSeries => Boolean(item),
-  );
+  const newerSeries = seriesIndex > 0 ? data[seriesIndex - 1] : undefined;
+  const olderSeries = seriesIndex >= 0 ? data[seriesIndex + 1] : undefined;
 
   return (
     <Page>
@@ -377,24 +376,56 @@ export default function SeriesPage() {
         </Grid>
       </View>
 
-      {nearbySeries.length > 0 && (
-        <View style={s.section}>
-          <Heading level={2}>Explore other scannable series</Heading>
-          {nearbySeries.map((item) => (
+      {/* Series pagination: newest to oldest */}
+      <nav aria-label="Series navigation">
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
+            width: "100%",
+          }}
+        >
+          <View style={{ flex: 1, minWidth: 0 }}>
+            {newerSeries && (
+              <Link
+                href={{
+                  pathname: "/series/[setNumber]",
+                  params: { setNumber: newerSeries.Set },
+                }}
+                accessibilityLabel={`Newer series: ${newerSeries.name} (${newerSeries.Set})`}
+                style={[s.link, { textAlign: "left", paddingVertical: 12 }]}
+              >
+                ← {newerSeries.name} ({newerSeries.Set})
+              </Link>
+            )}
+          </View>
+
+          <View style={{ flex: 1, minWidth: 0 }}>
             <Link
-              key={item.Set}
-              href={{
-                pathname: "/series/[setNumber]",
-                params: { setNumber: item.Set },
-              }}
-              style={s.link}
+              href="/series"
+              style={[s.link, { textAlign: "center", paddingVertical: 12 }]}
             >
-              {item.name} ({item.Set}) →
+              View all series
             </Link>
-          ))}
-          <Link href="/series" style={s.link}>Browse all supported series →</Link>
+          </View>
+
+          <View style={{ flex: 1, minWidth: 0 }}>
+            {olderSeries && (
+              <Link
+                href={{
+                  pathname: "/series/[setNumber]",
+                  params: { setNumber: olderSeries.Set },
+                }}
+                accessibilityLabel={`Older series: ${olderSeries.name} (${olderSeries.Set})`}
+                style={[s.link, { textAlign: "right", paddingVertical: 12 }]}
+              >
+                {olderSeries.name} ({olderSeries.Set}) →
+              </Link>
+            )}
+          </View>
         </View>
-      )}
+      </nav>
 
       {/* Download CTA */}
 
