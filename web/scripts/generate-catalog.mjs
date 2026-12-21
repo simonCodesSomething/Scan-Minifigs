@@ -62,6 +62,8 @@ const SERIES_COLUMNS = [
   "accent_color",
   "can_scan",
   "status",
+  "web_overview",
+  "web_collecting_tip",
 ].join(",");
 
 const FIGURE_COLUMNS = ["id", "seriesId", "name", "image", "Set"].join(",");
