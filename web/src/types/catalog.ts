@@ -11,6 +11,8 @@ export interface Series {
   accent_color: string | null;
   can_scan: boolean;
   status: string;
+  web_overview?: string | null;
+  web_collecting_tip?: string | null;
 }
 
 export interface Minifigure {
