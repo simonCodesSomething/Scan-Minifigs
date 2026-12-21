@@ -44,6 +44,7 @@ import {
 } from "../../config/seo";
 
 import { colors as c } from "../../styles/theme";
+import { SERIES_GUIDES } from "../../config/seriesGuides";
 
 import type {
   CatalogMinifigure,
@@ -144,6 +145,15 @@ export default function SeriesPage() {
   const accent = seriesAccent(series);
 
   const figures = series.figures;
+  const guide = SERIES_GUIDES[series.Set];
+  const isRaceCarSeries = series.Set === "71049" || series.Set === "71055";
+  const itemLabel = isRaceCarSeries ? "cars" : "figures";
+  const itemSingular = isRaceCarSeries ? "car" : "figure";
+  const total = series.total_figures ?? series.catalogedFigures;
+  const seriesIndex = data.findIndex((item) => item.Set === series.Set);
+  const nearbySeries = [data[seriesIndex - 1], data[seriesIndex + 1]].filter(
+    (item): item is CatalogSeries => Boolean(item),
+  );
 
   return (
     <Page>
@@ -215,10 +225,9 @@ export default function SeriesPage() {
           </Text>
 
           <Text style={s.body}>
-            Discover what's inside compatible mystery
-            boxes before you buy. Scan Data Matrix
-            codes and track your collection with
-            Scan-Minifigs.
+            Identify supported {series.name} mystery boxes ({series.Set})
+            before you buy. Scan Data Matrix codes to check which {itemSingular}
+            is inside and track your collection with Scan-Minifigs.
           </Text>
 
           <DownloadActions />
@@ -235,6 +244,18 @@ export default function SeriesPage() {
       </View>
 
 
+      {/* Series-specific collecting guidance */}
+      {guide && (
+        <section className="sm-scan-guide-card">
+          <Heading level={2}>
+            About {series.name}
+          </Heading>
+          <Text style={s.body}>{guide.overview}</Text>
+          <Heading level={3}>Collecting tips</Heading>
+          <Text style={s.body}>{guide.collectingTip}</Text>
+        </section>
+      )}
+
       {/* Collection and scanning coverage */}
 
       <View style={s.section}>
@@ -248,10 +269,18 @@ export default function SeriesPage() {
         </Text>
 
         <Heading level={2}>
-          Meet all {series.catalogedFigures} figures
+          {series.catalogedFigures} {itemLabel} in the catalog
         </Heading>
 
         <ScanningCoverage series={series} />
+
+        <Text style={s.body}>
+          {series.scannableFigures} of {total} {itemLabel} have at least one
+          known code mapping. The known-code count can be higher than the
+          number of collectibles because one collectible may have multiple
+          supported codes. Coverage does not guarantee every regional or
+          packaging variant can be scanned.
+        </Text>
 
         {/* Upper series details advertisement */}
 
@@ -281,7 +310,7 @@ export default function SeriesPage() {
 
         {!figures.length && (
           <Text style={s.body}>
-            No figures available for this series.
+            No {itemLabel} available for this series.
           </Text>
         )}
       </View>
@@ -307,15 +336,15 @@ export default function SeriesPage() {
           {[
             [
               "Find the packaging code",
-              "Look for the square Data Matrix code on the box.",
+              `Check that the box is from ${series.name} (${series.Set}). Look for the square Data Matrix code on the packaging, not the retail barcode.`,
             ],
             [
               "Open Scan-Minifigs",
               "Open the Android app or launch the web scanner, allow camera access and align the code in good lighting.",
             ],
             [
-              "Identify your figure",
-              "Check the matched figure and your collection.",
+              `Identify your ${itemSingular}`,
+              `Confirm that the scan result belongs to ${series.name} and shows your target ${itemSingular}. Add it to your temporary web collection if you want to track it while shopping.`,
             ],
           ].map(([title, body], i) => (
             <View
@@ -351,21 +380,18 @@ export default function SeriesPage() {
         </Heading>
 
         <FAQ
-          question={`Can I scan every figure in ${series.name}?`}
-          answer={`${series.scannableFigures
-            } of ${series.total_figures ??
-            series.catalogedFigures
-            } figures have code mappings. Not every packaging variant is necessarily supported.`}
+          question={`Can I scan every ${itemSingular} in ${series.name}?`}
+          answer={`${series.scannableFigures} of ${total} ${itemLabel} have code mappings. A matching square Data Matrix code is required, and not every packaging variant is supported.`}
         />
 
         <FAQ
-          question="What is the set number?"
-          answer={`The set number is ${series.Set}.`}
+          question={`What if a ${series.name} box displays Unknown minifigure?`}
+          answer="The scanner read a code but did not find a unique catalog match. Try another box with a readable Data Matrix code. Packaging from different regions or production runs can use different codes. If the issue persists, you can contact support."
         />
 
         <FAQ
-          question="Does it work on iPhone?"
-          answer="Yes. Use the web scanner in a compatible iPhone browser and allow camera access. A native iOS app is not yet available."
+          question="Does it work on iPhone and iPad?"
+          answer="Yes. Use the free web scanner in a compatible browser and allow camera access. A native iOS or iPadOS app is not yet available."
         />
 
         <FAQ
@@ -378,6 +404,25 @@ export default function SeriesPage() {
           answer="Compatible packaging uses Data Matrix codes, which differ from QR codes."
         />
       </View>
+
+      {nearbySeries.length > 0 && (
+        <View style={s.section}>
+          <Heading level={2}>Explore other scannable series</Heading>
+          {nearbySeries.map((item) => (
+            <Link
+              key={item.Set}
+              href={{
+                pathname: "/series/[setNumber]",
+                params: { setNumber: item.Set },
+              }}
+              style={s.link}
+            >
+              {item.name} ({item.Set}) →
+            </Link>
+          ))}
+          <Link href="/series" style={s.link}>Browse all supported series →</Link>
+        </View>
+      )}
 
       {/* Download CTA */}
 
