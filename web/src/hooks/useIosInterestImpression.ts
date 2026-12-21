@@ -2,7 +2,11 @@ import { useIsFocused } from "expo-router";
 import { useCallback, useEffect, useRef } from "react";
 import { trackEvent, useAnalyticsReady } from "../services/analytics";
 
-export type IosModalSource = "homepage_modal" | "scanner_modal" | "series_modal";
+export type IosModalSource =
+  | "homepage_modal"
+  | "scanner_modal"
+  | "series_modal"
+  | "scanner_camera_modal";
 type Source = IosModalSource | "homepage_inline" | "scanner_inline";
 
 export function iosModalSource(pathname: string): IosModalSource {
