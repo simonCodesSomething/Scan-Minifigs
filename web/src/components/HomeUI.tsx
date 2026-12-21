@@ -325,17 +325,17 @@ const SCAN_STEPS = [
   {
     title: "Find the packaging code",
     description:
-      "Look for the small square Data Matrix code on the mystery box, commonly on the bottom.",
+      "Turn the box over and locate the small square Data Matrix code near the printed barcode. Aim at the square code, not the long barcode."
   },
   {
     title: "Open the scanner",
     description:
-      "Open the web scanner or Android app, allow camera access, and align the code within the camera view in good lighting.",
+      "Open the web scanner, tap Enable Camera and allow browser camera access. Hold the box steady in good light and let the camera focus before moving closer."
   },
   {
     title: "Identify your minifigure",
     description:
-      "View the matched figure and check your collection before buying.",
+      "Check the matched figure and series in the result card. Add the figure to your temporary collection if you choose, then move to the next box without restarting the scanner."
   },
 ];
 
@@ -375,6 +375,73 @@ export function HowToScan() {
           </View>
         ))}
       </Grid>
+
+      <View style={[s.card, h.stepCard]}>
+        <Heading level={3}>
+          Which code should I scan?
+        </Heading>
+
+        <img
+          src="/images/scan-guide.webp"
+          alt="Guide showing the square Data Matrix code to scan instead of the linear barcode on a LEGO minifigure box"
+          width={1200}
+          height={900}
+          loading="lazy"
+          style={{
+            display: "block",
+            width: "100%",
+            maxWidth: 420,
+            height: "auto",
+            borderRadius: 10,
+            alignSelf: "center",
+          }}
+        />
+
+        <Text style={s.body}>
+          The square Data Matrix code is the one Scan-Minifigs reads.
+          The standard retail barcode identifies the product type, not the
+          individual minifigure inside. A readable square code still needs
+          a matching catalog entry for the scanner to identify a figure.
+        </Text>
+      </View>
+
+      <Heading level={3}>
+        Troubleshooting in the store
+      </Heading>
+
+      <View style={[s.card, h.stepCard]}>
+        <Text style={s.name}>Camera will not start</Text>
+        <Text style={s.body}>
+          Confirm that the browser has camera permission. On iPhone or iPad,
+          check the website permission in Safari; on Android, check your
+          browser's site permissions. Return to the scanner and tap Enable
+          Camera or Resume after granting access.
+        </Text>
+
+        <Text style={s.name}>The camera is on but nothing is detected</Text>
+        <Text style={s.body}>
+          Keep the entire square inside the scan window. Reduce reflections
+          by tilting the box slightly, hold it steady, and move it nearer or
+          farther until the code is sharp. If the scanner offers a light
+          control, try it when the packaging is poorly lit.
+        </Text>
+
+        <Text style={s.name}>The scanner displays Unknown minifigure</Text>
+        <Text style={s.body}>
+          This means a code was read but there is no unique match in the
+          current catalog. Check whether your series is supported and try
+          another box. Regional or packaging differences may affect coverage.
+          A repeated unknown result is not proof that a box contains a
+          particular figure.
+        </Text>
+
+        <Link href="/series" style={s.link}>
+          Check supported series →
+        </Link>
+        <Link href="/support" style={s.link}>
+          Get scanner help →
+        </Link>
+      </View>
     </View>
   );
 }
@@ -412,8 +479,8 @@ export function HomeFAQ({
       )}
 
       <FAQ
-        question="Does Scan-Minifigs work on iPhone?"
-        answer="Yes. Open the web scanner (Beta) in a compatible browser on your iPhone and allow camera access. No App Store download is required. A native iOS app is not yet available."
+        question="Does Scan-Minifigs work on iPhone and iPad?"
+        answer="Yes. Open the web scanner (Beta) in a compatible browser on your iPhone or iPad and allow camera access. No App Store download is required. A native iOS or iPadOS app is not yet available."
       />
 
       <FAQ
