@@ -376,40 +376,35 @@ export function HowToScan() {
         ))}
       </Grid>
 
-      <View style={[s.card, h.stepCard]}>
+      <section className="sm-scan-guide-card">
         <Heading level={3}>
           Which code should I scan?
         </Heading>
 
-        <img
-          src="/images/scan-guide.webp"
-          alt="Guide showing the square Data Matrix code to scan instead of the linear barcode on a LEGO minifigure box"
-          width={1200}
-          height={900}
-          loading="lazy"
-          style={{
-            display: "block",
-            width: "100%",
-            maxWidth: 420,
-            height: "auto",
-            borderRadius: 10,
-            alignSelf: "center",
-          }}
-        />
+        <div className="sm-scan-guide-content">
+          <img
+            src="/images/scan-guide.webp"
+            alt="Guide showing the square Data Matrix code to scan instead of the linear barcode on a LEGO minifigure box"
+            width={1200}
+            height={900}
+            loading="lazy"
+            className="sm-scan-guide-image"
+          />
 
-        <Text style={s.body}>
-          The square Data Matrix code is the one Scan-Minifigs reads.
-          The standard retail barcode identifies the product type, not the
-          individual minifigure inside. A readable square code still needs
-          a matching catalog entry for the scanner to identify a figure.
-        </Text>
-      </View>
+          <Text style={s.body}>
+            The square Data Matrix code is the one Scan-Minifigs reads.
+            The standard retail barcode identifies the product type, not the
+            individual minifigure inside. A readable square code still needs
+            a matching catalog entry for the scanner to identify a figure.
+          </Text>
+        </div>
+      </section>
 
-      <Heading level={3}>
-        Troubleshooting in the store
-      </Heading>
+      <section className="sm-scan-guide-card">
+        <Heading level={3}>
+          Troubleshooting in the store
+        </Heading>
 
-      <View style={[s.card, h.stepCard]}>
         <Text style={s.name}>Camera will not start</Text>
         <Text style={s.body}>
           Confirm that the browser has camera permission. On iPhone or iPad,
@@ -441,7 +436,7 @@ export function HowToScan() {
         <Link href="/support" style={s.link}>
           Get scanner help →
         </Link>
-      </View>
+      </section>
     </View>
   );
 }
