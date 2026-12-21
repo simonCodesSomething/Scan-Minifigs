@@ -400,43 +400,6 @@ export function HowToScan() {
         </div>
       </section>
 
-      <section className="sm-scan-guide-card">
-        <Heading level={3}>
-          Troubleshooting in the store
-        </Heading>
-
-        <Text style={s.name}>Camera will not start</Text>
-        <Text style={s.body}>
-          Confirm that the browser has camera permission. On iPhone or iPad,
-          check the website permission in Safari; on Android, check your
-          browser's site permissions. Return to the scanner and tap Enable
-          Camera or Resume after granting access.
-        </Text>
-
-        <Text style={s.name}>The camera is on but nothing is detected</Text>
-        <Text style={s.body}>
-          Keep the entire square inside the scan window. Reduce reflections
-          by tilting the box slightly, hold it steady, and move it nearer or
-          farther until the code is sharp. If the scanner offers a light
-          control, try it when the packaging is poorly lit.
-        </Text>
-
-        <Text style={s.name}>The scanner displays Unknown minifigure</Text>
-        <Text style={s.body}>
-          This means a code was read but there is no unique match in the
-          current catalog. Check whether your series is supported and try
-          another box. Regional or packaging differences may affect coverage.
-          A repeated unknown result is not proof that a box contains a
-          particular figure.
-        </Text>
-
-        <Link href="/series" style={s.link}>
-          Check supported series →
-        </Link>
-        <Link href="/support" style={s.link}>
-          Get scanner help →
-        </Link>
-      </section>
     </View>
   );
 }
@@ -489,14 +452,31 @@ export function HomeFAQ({
       />
 
       <FAQ
-        question="Why can't I identify my minifigure box?"
-        answer="Some packaging codes are too small, damaged, unsupported or not yet cataloged. Try better lighting, check for catalog updates or contact support."
+        question="Why won't the scanner camera start?"
+        answer="Confirm that your browser has camera permission. On iPhone or iPad, check the website permission in Safari; on Android, check your browser's site permissions. After granting access, return to the scanner and tap Enable Camera or Resume."
+      />
+
+      <FAQ
+        question="Why is the camera on but no code is detected?"
+        answer="Keep the whole square Data Matrix code inside the scan window. Reduce reflections by tilting the box slightly, hold it steady and move it closer or farther until the code is sharp. If the scanner offers a light control, try it in poor lighting. Damaged or very small codes may be difficult to read."
+      />
+
+      <FAQ
+        question="Why does the scanner show Unknown minifigure?"
+        answer="The scanner read a code but found no unique match in the current catalog. Check whether your series is supported and try another box. Regional or packaging differences may affect coverage. An unknown result does not identify the figure inside."
       />
 
       <FAQ
         question="Can I track older minifigure series?"
         answer="Yes. Earlier cataloged series can be browsed and tracked manually in the Android app even when scanning is not supported."
       />
+
+      <Link href="/series" style={s.link}>
+        Check supported series →
+      </Link>
+      <Link href="/support" style={s.link}>
+        Get scanner help →
+      </Link>
     </View>
   );
 }
