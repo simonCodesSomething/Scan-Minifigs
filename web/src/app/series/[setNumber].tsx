@@ -44,7 +44,6 @@ import {
 } from "../../config/seo";
 
 import { colors as c } from "../../styles/theme";
-import { SERIES_GUIDES } from "../../config/seriesGuides";
 
 import type {
   CatalogMinifigure,
@@ -145,7 +144,8 @@ export default function SeriesPage() {
   const accent = seriesAccent(series);
 
   const figures = series.figures;
-  const guide = SERIES_GUIDES[series.Set];
+  const overview = series.web_overview?.trim();
+  const collectingTip = series.web_collecting_tip?.trim();
   const isRaceCarSeries = series.Set === "71049" || series.Set === "71055";
   const itemLabel = isRaceCarSeries ? "cars" : "figures";
   const itemSingular = isRaceCarSeries ? "car" : "figure";
@@ -245,14 +245,20 @@ export default function SeriesPage() {
 
 
       {/* Series-specific collecting guidance */}
-      {guide && (
+      {(overview || collectingTip) && (
         <section className="sm-scan-guide-card">
-          <Heading level={2}>
-            About {series.name}
-          </Heading>
-          <Text style={s.body}>{guide.overview}</Text>
-          <Heading level={3}>Collecting tips</Heading>
-          <Text style={s.body}>{guide.collectingTip}</Text>
+          {overview && (
+            <>
+              <Heading level={2}>About {series.name}</Heading>
+              <Text style={s.body}>{overview}</Text>
+            </>
+          )}
+          {collectingTip && (
+            <>
+              <Heading level={overview ? 3 : 2}>Collecting tips</Heading>
+              <Text style={s.body}>{collectingTip}</Text>
+            </>
+          )}
         </section>
       )}
 
