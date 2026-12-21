@@ -98,6 +98,46 @@
   gap: 12px;
 }
 
+/* Homepage scanning guide */
+
+.sm-scan-guide-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid #284864;
+  border-radius: 12px;
+  background: #0e2842;
+}
+
+.sm-scan-guide-content {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.sm-scan-guide-image {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 10px;
+  justify-self: center;
+}
+
+@media (max-width: 759px) {
+  .sm-scan-guide-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
 /* Responsive catalog grids */
 
 .sm-grid {
