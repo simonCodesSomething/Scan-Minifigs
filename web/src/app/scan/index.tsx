@@ -6,6 +6,9 @@ import { useIsFocused } from "expo-router";
 import { Footer, Header } from "../../components/CatalogUI";
 import { IosInterestCampaign } from "../../components/IosInterestCampaign";
 import { AutomaticIosInterestPopup } from "../../components/AutomaticIosInterestPopup";
+import { IosInterestPopup } from "../../components/IosInterestPopup";
+import { isIosPopupDevice, useIosInterest } from "../../hooks/useIosInterest";
+import { useAnalyticsConsent } from "../../components/AnalyticsConsent.web";
 import HuntPanel, {
   groupHuntSeries,
   huntButton,
@@ -110,6 +113,9 @@ export default function ScanScreen() {
   const [error, setError] = useState("");
 
   const [cameraRequested, setCameraRequested] = useState(false);
+  const { answer } = useIosInterest();
+  const { consentReady, showConsentBanner } = useAnalyticsConsent();
+  const [cameraInterestOpen, setCameraInterestOpen] = useState(false);
 
   // Track one open per focused visit. Wait for analytics readiness in
   // production, including when consent is granted after the page opens.
@@ -379,6 +385,7 @@ export default function ScanScreen() {
 
   useEffect(() => {
     if (!isFocused) {
+      setCameraInterestOpen(false);
       stopCamera();
     }
   }, [isFocused]);
@@ -389,6 +396,7 @@ export default function ScanScreen() {
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.hidden) {
+        setCameraInterestOpen(false);
         stopCamera();
       }
     };
@@ -410,10 +418,31 @@ export default function ScanScreen() {
     !cameraActive &&
     (catalogStatus !== "ready" || !hunt.ready || cameraPending);
 
-  function enableCamera() {
+  function continueToCamera() {
+    setCameraInterestOpen(false);
+    if (!isFocused || document.hidden) return;
+
     setCameraRequested(true);
     setShowHunt(false);
     void startCamera();
+  }
+
+  function enableCamera() {
+    if (cameraInterestOpen) return;
+
+    if (
+      answer === null &&
+      consentReady &&
+      !showConsentBanner &&
+      isIosPopupDevice() &&
+      typeof HTMLDialogElement !== "undefined" &&
+      HTMLDialogElement.prototype.showModal
+    ) {
+      setCameraInterestOpen(true);
+      return;
+    }
+
+    continueToCamera();
   }
 
   const showOverlay =
@@ -1142,8 +1171,23 @@ export default function ScanScreen() {
         <IosInterestCampaign source="scanner" hidden={showHunt} />
         <AutomaticIosInterestPopup
           source="scanner_modal"
-          enabled={!cameraRequested && !cameraActive && !cameraPending && !showHunt && catalogStatus === "ready" && hunt.ready}
+          enabled={
+            !cameraInterestOpen &&
+            !cameraRequested &&
+            !cameraActive &&
+            !cameraPending &&
+            !showHunt &&
+            catalogStatus === "ready" &&
+            hunt.ready
+          }
         />
+        {cameraInterestOpen && isFocused && (
+          <IosInterestPopup
+            source="scanner_camera_modal"
+            continuesToScanner={false}
+            onContinue={continueToCamera}
+          />
+        )}
       </div>
       <Footer />
     </div>
