@@ -104,6 +104,10 @@ export default function HomeScreen() {
         />
       )}
 
+      {/* Scanning instructions */}
+
+      <HowToScan />
+
       {/* Additional supported series */}
 
       {data.length > 1 && (
@@ -118,10 +122,6 @@ export default function HomeScreen() {
           <AdBanner placement="homeMid" />
         </>
       )}
-
-      {/* Scanning instructions */}
-
-      <HowToScan />
 
       {/* Frequently asked questions */}
 
