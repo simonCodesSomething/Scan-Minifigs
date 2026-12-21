@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T15:25:50.070Z",
-  "catalogUpdatedAt": "2026-12-14T15:57:46.594237+00:00",
+  "generatedAt": "2026-12-21T17:00:41.940Z",
+  "catalogUpdatedAt": "2026-12-21T16:51:04.122117+00:00",
   "statistics": {
     "eligibleSeries": 10,
     "retrievedFigures": 120,
@@ -24,6 +24,8 @@
       "accent_color": "#A78BFA",
       "can_scan": true,
       "status": "available",
+      "web_overview": "Series 30 mixes fantasy, futuristic characters, costumes and everyday hobbies. The Champion Knight, Spring Elf and Treehouse Defender can form a fantasy display, while the Cyber Samurai and Neo Drifter suit a futuristic collection. The Florist, Gondolier and Game Show Host offer a different direction for town displays.",
+      "web_collecting_tip": "If you are hunting specific characters, decide which group you want first and mark each match in the scanner collection. Scan an unfamiliar packaging code before buying rather than assuming that a box from another region uses the same value.",
       "figures": [
         {
           "id": "series-30-agility-trainer",
@@ -152,6 +154,8 @@
       "accent_color": "#84A947",
       "can_scan": true,
       "status": "available",
+      "web_overview": "This collection brings together characters from the world of Shrek, from Shrek, Fiona and Donkey to Dragon, Gingy and Puss in Boots. It also includes adversaries such as Lord Farquaad, the Fairy Godmother and Prince Charming, making it a useful collection for building a story-based display.",
+      "web_collecting_tip": "Start with the characters you want to display together, then use the full checklist for the remaining characters. Fiona & Donkey is one catalog entry; check the matched entry rather than counting the names as separate boxes.",
       "figures": [
         {
           "id": "shrek-2026-big-bad-wolf",
@@ -280,6 +284,8 @@
       "accent_color": "#F59E0B",
       "can_scan": true,
       "status": "available",
+      "web_overview": "Series 29 covers a wide range of themes, including the Mysterious Ronin, Monster Hunter, Marine Biologist and Chocolatier. The Bionicle Cosplayer, Robot T. rex and Trash Monster provide a different style of collectible from the hobby and profession characters.",
+      "web_collecting_tip": "If you are collecting a particular theme rather than all twelve, select your target characters from the catalog before shopping. Use the scan result to distinguish costume, fantasy and occupation figures instead of relying on the outside packaging.",
       "figures": [
         {
           "id": "series-29-bionicle-cosplayer",
@@ -408,6 +414,8 @@
       "accent_color": "#2DD4BF",
       "can_scan": true,
       "status": "available",
+      "web_overview": "Series 28 is organized around animal costumes, including the Lion, Crocodile, Koala, Dalmatian, Parrot and Dolphin costumes. The variety makes it suitable for an animal-themed display, with land, water and bird costumes all represented.",
+      "web_collecting_tip": "Several entries share a similar animal-costume theme, so check the exact costume name displayed by the scanner before marking one collected. Group the characters by land, water and birds, or work through the full checklist.",
       "figures": [
         {
           "id": "series-28-crocodile-costume",
@@ -536,6 +544,8 @@
       "accent_color": "#EC4899",
       "can_scan": true,
       "status": "available",
+      "web_overview": "The Across the Spider-Verse collection focuses on different Spider-characters, such as Miles Morales, Spider-Gwen, Spider-Punk, Spider-Man India and Spider-Man 2099. It also includes alternate characters such as Miles G. Morales as Prowler and Peter B. Parker with Mayday Parker.",
+      "web_collecting_tip": "Pay close attention to the full character name in the scan result: multiple Peter Parker and Miles Morales variants are separate collector entries. Use the catalog images to confirm which version you are looking for.",
       "figures": [
         {
           "id": "spiderverse-2025-charlotte-webber-sun-spider",
@@ -664,6 +674,8 @@
       "accent_color": "#E34C4C",
       "can_scan": true,
       "status": "available",
+      "web_overview": "F1 Series 1 is a collection of race cars rather than traditional collectible minifigures. The catalog includes team cars such as McLaren, Ferrari and Williams, plus the Formula 1 Race Car and F1 Academy Race Car.",
+      "web_collecting_tip": "Use the team or car name in the scan result to track individual cars, rather than just the color of the packaging. Keep the generic Formula 1 and F1 Academy entries on your checklist as separate collectibles.",
       "figures": [
         {
           "id": "series-f1-2025-aston-martin-aramco-f1-team",
@@ -792,6 +804,8 @@
       "accent_color": "#FB923C",
       "can_scan": true,
       "status": "available",
+      "web_overview": "Series 27 combines imaginative characters with hobby and costume figures. The Pirate Quartermaster, Wolfpack Beastmaster and Steampunk Inventor can work in adventure displays, while the Longboarder, Cat Lover and Astronomer Kid fit everyday or hobby scenes.",
+      "web_collecting_tip": "Choose whether to hunt the adventure characters first or complete the full collection. The Pterodactyl Costume Fan and Hamster Costume Fan are distinct entries, so use the exact scan match when tracking the costume figures.",
       "figures": [
         {
           "id": "series-27-astronomer-kid",
@@ -920,6 +934,8 @@
       "accent_color": "#E5AD47",
       "can_scan": true,
       "status": "available",
+      "web_overview": "The Dungeons & Dragons collection features fantasy adventurers such as the Dragonborn Paladin, Aarakocra Ranger, Elf Bard and Halfling Druid, alongside characters including Strahd von Zarovich, Tasha the Witch Queen and the Mind Flayer.",
+      "web_collecting_tip": "For a tabletop or fantasy display, start by choosing the characters that fit your party or scene. Track the full name of each character, since a class such as Ranger or Bard is only part of the catalog entry.",
       "figures": [
         {
           "id": "dnd-2024-aarakocra-ranger",
@@ -1048,6 +1064,8 @@
       "accent_color": "#38BDF8",
       "can_scan": true,
       "status": "available",
+      "web_overview": "Series 26: Space brings together astronauts, robots, aliens and space-themed characters. The Retro Space Heroine, Blacktron Mutant, Ice Planet Explorer and M-Tron Powerlifter offer different styles for a space display, while the Robot Butler and Nurse Android form another theme.",
+      "web_collecting_tip": "If you are building a space crew, use the catalog to select distinct astronaut, robot and alien characters. The Alien Tourist and Alien Beetlezoid are different figures; verify the exact result instead of treating all alien characters as interchangeable.",
       "figures": [
         {
           "id": "series-26-alien-beetlezoid",
@@ -1176,6 +1194,8 @@
       "accent_color": "#60A5FA",
       "can_scan": true,
       "status": "available",
+      "web_overview": "Series 25 features fantasy characters such as the Vampire Knight, Harpy and Mushroom Sprite alongside the Film Noir Detective, Goatherd, Sprinter and other everyday characters. It is the earliest series included in Scan-Minifigs' code-based scanner catalog.",
+      "web_collecting_tip": "Series 25 scanning depends on the packaging variant: look for a compatible square Data Matrix code and test it before purchasing. Earlier collectible minifigure series cannot be identified by this scanning method, but can be tracked manually in the Android app.",
       "figures": [
         {
           "id": "series-25-e-sports-gamer",
