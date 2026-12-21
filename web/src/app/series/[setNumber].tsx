@@ -25,7 +25,6 @@ import {
   DownloadActions,
   CatalogImage,
   DownloadCTA,
-  FAQ,
   Grid,
   Heading,
   MinifigureCard,
@@ -376,39 +375,6 @@ export default function SeriesPage() {
             </View>
           ))}
         </Grid>
-      </View>
-
-      {/* Frequently asked questions */}
-
-      <View style={s.section}>
-        <Heading level={2}>
-          Frequently asked questions
-        </Heading>
-
-        <FAQ
-          question={`Can I scan every ${itemSingular} in ${series.name}?`}
-          answer={`${series.scannableFigures} of ${total} ${itemLabel} have code mappings. A matching square Data Matrix code is required, and not every packaging variant is supported.`}
-        />
-
-        <FAQ
-          question={`What if a ${series.name} box displays Unknown minifigure?`}
-          answer="The scanner read a code but did not find a unique catalog match. Try another box with a readable Data Matrix code. Packaging from different regions or production runs can use different codes. If the issue persists, you can contact support."
-        />
-
-        <FAQ
-          question="Does it work on iPhone and iPad?"
-          answer="Yes. Use the free web scanner in a compatible browser and allow camera access. A native iOS or iPadOS app is not yet available."
-        />
-
-        <FAQ
-          question="Can I track my collection with the web scanner?"
-          answer="Yes. The web scanner keeps a temporary collection in your browser session, which expires after 24 hours of inactivity. Use the Android app for permanent collection tracking."
-        />
-
-        <FAQ
-          question="Are these QR codes?"
-          answer="Compatible packaging uses Data Matrix codes, which differ from QR codes."
-        />
       </View>
 
       {nearbySeries.length > 0 && (
