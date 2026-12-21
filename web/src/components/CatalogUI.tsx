@@ -794,15 +794,17 @@ export function ScanningCoverage({
     series.total_figures ??
     series.catalogedFigures;
 
+  const itemLabel = series.Set === "71049" || series.Set === "71055" ? "Cars" : "Figures";
+
   const metrics = [
     {
       value: total,
-      label: "Figures",
+      label: itemLabel,
     },
     {
       value:
         `${series.scannableFigures}/${total}`,
-      label: "Figures with codes",
+      label: `${itemLabel} with codes`,
     },
     {
       value: series.uniqueCodes,
