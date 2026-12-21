@@ -311,9 +311,8 @@ export function SupportedSeries({
       </Link>
 
       <Text style={s.muted}>
-        Earlier series are available for catalog
-        browsing in the Android app, but do not
-        support code-based identification.
+        Series released before Series 25 (71045) are not scannable.
+        Browse and track their collections manually in the Android app.
       </Text>
     </View>
   );
@@ -424,7 +423,7 @@ export function HomeFAQ({
 
       <FAQ
         question="Which LEGO minifigures can I scan?"
-        answer="Scan-Minifigs supports compatible Data Matrix packaging codes beginning with Series 25. Visit the supported series directory for current coverage."
+        answer="Compatible boxed collectible minifigure series can be scanned from Series 25 (71045) onward when their packaging has a supported Data Matrix code. Series released before Series 25 cannot be identified using this scanning method. Visit the supported series directory for current coverage."
       />
 
       {latestSeries && (
@@ -468,7 +467,7 @@ export function HomeFAQ({
 
       <FAQ
         question="Can I track older minifigure series?"
-        answer="Yes. Earlier cataloged series can be browsed and tracked manually in the Android app even when scanning is not supported."
+        answer="Yes. Collectible minifigure series released before Series 25 (71045) are not scannable with Scan-Minifigs. You can still browse their catalogs and manually track your collection in the Android app. From Series 25 onward, compatible boxes with supported Data Matrix codes can be scanned."
       />
 
       <Link href="/series" style={s.link}>
