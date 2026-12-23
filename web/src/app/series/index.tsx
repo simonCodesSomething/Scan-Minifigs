@@ -45,12 +45,11 @@ export default function SeriesDirectory() {
       </Text>
 
       <Heading level={1}>
-        Scannable LEGO® series
+        LEGO® collectible series
       </Heading>
 
       <Text style={s.body}>
-        Explore compatible series and discover
-        their figures.
+        Explore minifigures and Mighty Machines, including series with scanning support pending.
       </Text>
 
       {loading ? (
@@ -62,7 +61,7 @@ export default function SeriesDirectory() {
       ) : (
         <>
           <Text style={s.muted}>
-            {data.length} supported series
+            {data.length} series · {data.filter((series) => series.can_scan && series.uniqueCodes > 0).length} with scanning support
           </Text>
 
           {/* Upper directory advertisement */}
