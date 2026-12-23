@@ -283,13 +283,12 @@ export function SupportedSeries({
           </Heading>
 
           <Text style={s.body}>
-            Discover collections with supported
-            Data Matrix codes.
+            Discover minifigures and Mighty Machines, including collections with scanning support pending.
           </Text>
         </View>
 
         <Text style={s.muted}>
-          {total} scannable series
+          {total} cataloged series
         </Text>
       </View>
 
@@ -305,13 +304,13 @@ export function SupportedSeries({
       <Link href="/series" asChild>
         <Pressable style={h.browseButton}>
           <Text style={h.browseButtonText}>
-            Browse all {total} scannable series →
+            Browse all {total} cataloged series →
           </Text>
         </Pressable>
       </Link>
 
       <Text style={s.muted}>
-        Series released before Series 25 (71045) are not scannable.
+        Collectible minifigure series released before Series 25 (71045) are not scannable.
         Browse and track their collections manually in the Android app.
       </Text>
     </View>
@@ -423,7 +422,7 @@ export function HomeFAQ({
 
       <FAQ
         question="Which LEGO minifigures can I scan?"
-        answer="Compatible boxed collectible minifigure series can be scanned from Series 25 (71045) onward when their packaging has a supported Data Matrix code. Series released before Series 25 cannot be identified using this scanning method. Visit the supported series directory for current coverage."
+        answer="Compatible boxed collectible minifigure series can be scanned from Series 25 (71045) onward when their packaging has a supported Data Matrix code. Series released before Series 25 cannot be identified using this scanning method. Mighty Machines scanning support is listed separately in the series directory. Visit the directory for current coverage."
       />
 
       {latestSeries && (
@@ -461,7 +460,7 @@ export function HomeFAQ({
       />
 
       <FAQ
-        question="Why does the scanner show Unknown minifigure?"
+        question="Why does the scanner show Unknown collectible?"
         answer="The scanner read a code but found no unique match in the current catalog. Check whether your series is supported and try another box. Regional or packaging differences may affect coverage. An unknown result does not identify the figure inside."
       />
 
