@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { fetchScannableCatalog } from "../services/catalog";
+import { fetchPublishedCatalog } from "../services/catalog";
 
 import type { CatalogSeries } from "../types/catalog";
 
@@ -38,7 +38,7 @@ async function refreshCatalog(): Promise<CatalogSeries[]> {
     return pendingRequest;
   }
 
-  pendingRequest = fetchScannableCatalog()
+  pendingRequest = fetchPublishedCatalog()
     .then((catalog) => {
       if (!catalog.length) {
         throw new Error("Live catalog returned no series.");
