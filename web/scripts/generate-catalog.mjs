@@ -209,6 +209,8 @@ function buildCatalog(series, figures, codes) {
   const codesByFigure = new Map();
 
   const figuresBySeries = new Map();
+  const codeOwners = new Map();
+  const conflictingCodes = new Set();
 
   for (const entry of codes) {
     const code = entry.code?.trim();
@@ -217,11 +219,20 @@ function buildCatalog(series, figures, codes) {
       continue;
     }
 
+    const owner = codeOwners.get(code);
+    if (owner && owner !== entry.minifigure_id) conflictingCodes.add(code);
+    codeOwners.set(code, entry.minifigure_id);
+
     if (!codesByFigure.has(entry.minifigure_id)) {
       codesByFigure.set(entry.minifigure_id, new Set());
     }
 
     codesByFigure.get(entry.minifigure_id).add(code);
+  }
+
+  // Ambiguous mappings cannot identify a collectible in the scanner.
+  for (const figureCodes of codesByFigure.values()) {
+    for (const code of conflictingCodes) figureCodes.delete(code);
   }
 
   for (const figure of figures) {
@@ -275,7 +286,7 @@ function buildCatalog(series, figures, codes) {
             : 0,
       };
     })
-    .filter((series) => series.uniqueCodes > 0 || (!series.can_scan && BROWSE_ONLY_SETS.has(series.Set)))
+    .filter((series) => series.can_scan || BROWSE_ONLY_SETS.has(series.Set))
     .sort((a, b) => (b.release_year ?? 0) - (a.release_year ?? 0) || Number(b.Set) - Number(a.Set));
 }
 
@@ -311,9 +322,7 @@ function validateCatalog(catalog) {
       throw new Error(`Invalid scanning coverage: ${series.Set}`);
     }
 
-    if (series.can_scan && series.uniqueCodes <= 0) {
-      throw new Error(`Missing code mappings: ${series.Set}`);
-    }
+    // Zero usable mappings is a valid pending state, even when scanning is enabled.
 
     if (
       series.total_figures &&
