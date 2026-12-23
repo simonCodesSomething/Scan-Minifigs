@@ -15,7 +15,7 @@ export const NOTIFICATION_CHANNEL_ID = "catalog-updates";
 const CACHE_KEY = "scan_minifigs_push_registration_v1";
 const RETRY_KEY = "scan_minifigs_push_registration_retry_v1";
 
-const WEEK = 7 * 24 * 60 * 60 * 1000;
+const REGISTRATION_SYNC_INTERVAL = 24 * 60 * 60 * 1000;
 const RECOVERY_RETRY_MIN = 15 * 60 * 1000;
 const RECOVERY_WAIT_MS = 60_000;
 const REQUEST_TIMEOUT_MS = 25_000;
@@ -354,7 +354,7 @@ async function syncPushToken(token: string): Promise<boolean> {
     same(cache, target) &&
     Number.isFinite(cache.lastSyncedAt) &&
     now >= cache.lastSyncedAt &&
-    now - cache.lastSyncedAt < WEEK
+    now - cache.lastSyncedAt < REGISTRATION_SYNC_INTERVAL
   ) {
     console.log(
       "[Notifications] Registration is current. Skipping Supabase sync.",
@@ -459,7 +459,7 @@ async function syncPushToken(token: string): Promise<boolean> {
   }
 }
 
-async function performRegistration(): Promise<string | null> {
+async function performRegistration(allowPermissionPrompt: boolean): Promise<string | null> {
   try {
     if (!supported()) {
       return null;
@@ -496,7 +496,7 @@ async function performRegistration(): Promise<string | null> {
 
     // Do not repeatedly prompt registered devices
     // when native notifications have been disabled.
-    if (!granted && !knownToken) {
+    if (!granted && !knownToken && allowPermissionPrompt) {
       const current = await Notifications.getPermissionsAsync();
 
       if (current.canAskAgain) {
@@ -547,9 +547,11 @@ async function performRegistration(): Promise<string | null> {
 // Prevent concurrent registration attempts.
 let registrationPromise: Promise<string | null> | null = null;
 
-export function registerForPushNotifications(): Promise<string | null> {
+export function registerForPushNotifications(
+  { allowPermissionPrompt = true }: { allowPermissionPrompt?: boolean } = {},
+): Promise<string | null> {
   if (!registrationPromise) {
-    registrationPromise = performRegistration().finally(() => {
+    registrationPromise = performRegistration(allowPermissionPrompt).finally(() => {
       registrationPromise = null;
     });
   }
