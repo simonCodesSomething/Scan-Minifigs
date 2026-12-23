@@ -14,6 +14,7 @@ import {
   Grid,
   Heading,
   SeriesCard,
+  ScanningSupportLabel,
   SeriesImage,
   s,
   seriesAccent,
@@ -217,12 +218,7 @@ export function LatestSeriesSpotlight({
           Scan-Minifigs.
         </Text>
 
-        <Text style={s.green}>
-          ✓ {series.scannableFigures}/
-          {series.total_figures ??
-            series.catalogedFigures}{" "}
-          figures with codes
-        </Text>
+        <ScanningSupportLabel series={series} />
 
         <Text style={s.muted}>
           Packaging compatibility may vary.
