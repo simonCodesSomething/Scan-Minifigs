@@ -90,9 +90,9 @@ export function createHomeMetadata(): Metadata {
 
 export function createScannerMetadata(): Metadata {
   return createPageMetadata({
-    title: "Free Online LEGO Minifigure Scanner | Scan-Minifigs",
+    title: "Free Online LEGO Minifigure & Mighty Machines Scanner | Scan-Minifigs",
     description:
-      "Scan LEGO minifigure Data Matrix codes directly in your browser on iPhone or Android. Identify mystery boxes for free. No app download required.",
+      "Scan supported LEGO minifigure and Mighty Machines Data Matrix codes directly in your browser on iPhone or Android. Identify mystery boxes for free. No app download required.",
     path: SITE.paths.scan,
     imageAlt: "Scan-Minifigs online LEGO minifigure scanner",
   });
@@ -102,9 +102,9 @@ export function createScannerMetadata(): Metadata {
 
 export function createSeriesDirectoryMetadata(): Metadata {
   return createPageMetadata({
-    title: "Scannable LEGO Minifigure Series & Catalog | Scan-Minifigs",
+    title: "LEGO Minifigure & Mighty Machines Catalog | Scan-Minifigs",
     description:
-      "Explore LEGO Minifigure series supported by Scan-Minifigs. Browse figures, Data Matrix scanning coverage, set numbers and collection guides.",
+      "Explore LEGO Minifigure and Mighty Machines series. Browse collectibles, Data Matrix scanning coverage, set numbers and collection guides.",
     path: SITE.paths.series,
   });
 }
@@ -114,12 +114,15 @@ export function createSeriesDirectoryMetadata(): Metadata {
 export function createSeriesMetadata(series: CatalogSeries): Metadata {
   const total = series.total_figures ?? series.catalogedFigures;
 
-  const title = `LEGO ${series.name} (${series.Set}) Scanner | Scan-Minifigs`;
+  const scannable = series.can_scan && series.uniqueCodes > 0;
+  const itemLabel = series.Set === "42233" || series.Set === "42243" ? "vehicles" : series.Set === "71049" || series.Set === "71055" ? "cars" : "figures";
+  const title = `LEGO ${series.name} (${series.Set}) ${scannable ? "Scanner" : "Collection"} | Scan-Minifigs`;
 
   const description =
     `Explore LEGO ${series.name} (${series.Set}). ` +
-    `${series.scannableFigures} of ${total} figures have Data Matrix code mappings. ` +
-    "Scan mystery boxes on iPhone or Android.";
+    (scannable
+      ? `${series.scannableFigures} of ${total} ${itemLabel} have Data Matrix code mappings. Scan mystery boxes on iPhone or Android.`
+      : `Browse ${total} ${itemLabel} in the collection. Scanning support is pending.`);
 
   const image =
     resolveImage(series.group_image_url) ?? resolveImage(series.imageURL);
