@@ -31,11 +31,13 @@ import {
   Page,
   s,
   ScanningCoverage,
+  ScanningSupportLabel,
   seriesAccent,
   SeriesImage,
 } from "../../components/CatalogUI";
 
 import { useCatalog } from "../../components/useCatalog";
+import { getScanningSupport } from "../../utils/scanningCoverage";
 
 import {
   createPageMetadata,
@@ -149,8 +151,9 @@ export default function SeriesPage() {
   const isMightyMachines = series.Set === "42233" || series.Set === "42243";
   const itemLabel = isMightyMachines ? "vehicles" : isRaceCarSeries ? "cars" : "figures";
   const itemSingular = isMightyMachines ? "vehicle" : isRaceCarSeries ? "car" : "figure";
-  const scannable = series.can_scan && series.uniqueCodes > 0;
-  const total = series.total_figures ?? series.catalogedFigures;
+  const support = getScanningSupport(series);
+  const scannable = support.status !== "pending";
+  const total = support.total;
   const seriesIndex = data.findIndex((item) => item.Set === series.Set);
   const newerSeries = seriesIndex > 0 ? data[seriesIndex - 1] : undefined;
   const olderSeries = seriesIndex >= 0 ? data[seriesIndex + 1] : undefined;
@@ -220,9 +223,7 @@ export default function SeriesPage() {
             LEGO® {series.name}{scannable ? " Scanner" : " Collection"}
           </Heading>
 
-          <Text style={scannable ? s.green : s.muted}>
-            {scannable ? "Compatible codes supported" : "Scanning support pending"}
-          </Text>
+          <ScanningSupportLabel series={series} />
 
           <Text style={s.body}>
             {scannable ? `Identify supported ${series.name} mystery boxes (${series.Set}) before you buy. Scan Data Matrix codes to check which ${itemSingular} is inside and track your collection with Scan-Minifigs.` : `Browse all ${total} ${itemLabel} in ${series.name} (${series.Set}). Scanning is not supported yet; browse the collection while code mappings are being verified.`}
@@ -277,17 +278,21 @@ export default function SeriesPage() {
           {series.catalogedFigures} {itemLabel} in the catalog
         </Heading>
 
-        {scannable && <>
         <ScanningCoverage series={series} />
-
-        <Text style={s.body}>
-          {series.scannableFigures} of {total} {itemLabel} have at least one
-          known code mapping. The known-code count can be higher than the
-          number of collectibles because one collectible may have multiple
-          supported codes. Coverage does not guarantee every regional or
-          packaging variant can be scanned.
+        <Text style={support.status === "full" ? s.green : support.status === "partial" ? s.warning : s.muted}>
+          {support.percentage}% collectible coverage
         </Text>
-        </>}
+        <View style={{ height: 8, borderRadius: 4, backgroundColor: c.border, overflow: "hidden" }}>
+          <View style={{ width: `${support.percentage}%` as `${number}%`, height: 8, backgroundColor: support.status === "full" ? c.green : "#FBBF24" }} />
+        </View>
+        <Text style={s.body}>
+          {support.status === "pending"
+            ? "Scanning is not available yet. You can still browse every collectible in this series."
+            : support.status === "partial"
+              ? `Scanning is supported for ${support.supported} of ${total} ${itemLabel}. The remaining collectibles will be supported as additional code mappings are verified.`
+              : `All ${total} ${itemLabel} have at least one supported code mapping.`}
+          {scannable ? " Coverage does not guarantee every regional or packaging variant can be scanned." : ""}
+        </Text>
 
         {/* Upper series details advertisement */}
 
