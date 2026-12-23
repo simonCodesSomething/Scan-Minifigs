@@ -17,6 +17,7 @@ import HuntPanel, {
   primaryButton,
 } from "../../components/HuntPanel";
 import { useHuntSession } from "../../hooks/useHuntSession";
+import { useScanSound } from "../../hooks/useScanSound";
 import { trackEvent, useAnalyticsReady } from "../../services/analytics";
 
 import { BrowserDatamatrixCodeReader } from "@zxing/browser";
@@ -78,6 +79,7 @@ export default function ScanScreen() {
   const analyticsReady = useAnalyticsReady();
   const scannerOpenTrackedRef = useRef(false);
   const hunt = useHuntSession();
+  const scanSound = useScanSound();
   const [showHunt, setShowHunt] = useState(false);
   const [selectedSeries, setSelectedSeries] = useState<string | null>(null);
   const [torchAvailable, setTorchAvailable] = useState(false);
@@ -194,6 +196,7 @@ export default function ScanScreen() {
   }
 
   function stopCamera() {
+    scanSound.stop();
     sessionRef.current += 1;
 
     releaseCamera();
@@ -237,6 +240,7 @@ export default function ScanScreen() {
     // The existing last-result guard prevents repeated continuous reads.
     trackEvent(match ? "webScanSuccess" : "webScanUnknown");
     if (match) {
+      scanSound.playSuccess();
       hunt.touch();
       setSelectedSeries(match.series.id);
     }
@@ -269,6 +273,7 @@ export default function ScanScreen() {
       return;
     }
 
+    scanSound.prepare();
     setError("");
 
     lastResultRef.current = "";
@@ -439,6 +444,7 @@ export default function ScanScreen() {
 
   function enableCamera() {
     if (cameraInterestOpen) return;
+    scanSound.prepare();
 
     if (
       answer === null &&
@@ -617,6 +623,14 @@ export default function ScanScreen() {
           }}
         >
           Enable Camera
+        </button>
+        <button
+          type="button"
+          style={huntButton}
+          aria-pressed={scanSound.enabled}
+          onClick={scanSound.toggle}
+        >
+          Scan sound: {scanSound.enabled ? "On" : "Off"}
         </button>
 
         {Object.keys(hunt.collected).length > 0 && (
@@ -921,6 +935,14 @@ export default function ScanScreen() {
                       : "Resume"}
                 </button>
               </div>
+              <button
+                type="button"
+                style={{ ...huntButton, alignSelf: "flex-start" }}
+                aria-pressed={scanSound.enabled}
+                onClick={scanSound.toggle}
+              >
+                Scan sound: {scanSound.enabled ? "On" : "Off"}
+              </button>
               {torchError && (
                 <div role="alert" style={{ color: "#FCA5A5", fontSize: 12 }}>
                   {torchError}
