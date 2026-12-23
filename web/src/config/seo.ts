@@ -3,6 +3,7 @@ import type { Metadata } from "expo-router/server";
 import { seriesUrl, SITE, siteUrl } from "./site";
 
 import type { CatalogSeries } from "../types/catalog";
+import { getScanningSupport } from "../utils/scanningCoverage";
 
 type PageMetadataOptions = {
   title: string;
@@ -112,16 +113,15 @@ export function createSeriesDirectoryMetadata(): Metadata {
 // Individual series metadata.
 
 export function createSeriesMetadata(series: CatalogSeries): Metadata {
-  const total = series.total_figures ?? series.catalogedFigures;
-
-  const scannable = series.can_scan && series.uniqueCodes > 0;
-  const itemLabel = series.Set === "42233" || series.Set === "42243" ? "vehicles" : series.Set === "71049" || series.Set === "71055" ? "cars" : "figures";
+  const support = getScanningSupport(series);
+  const { total, itemLabel } = support;
+  const scannable = support.status !== "pending";
   const title = `LEGO ${series.name} (${series.Set}) ${scannable ? "Scanner" : "Collection"} | Scan-Minifigs`;
 
   const description =
     `Explore LEGO ${series.name} (${series.Set}). ` +
     (scannable
-      ? `${series.scannableFigures} of ${total} ${itemLabel} have Data Matrix code mappings. Scan mystery boxes on iPhone or Android.`
+      ? `${support.label}: ${support.supported} of ${total} ${itemLabel} have Data Matrix code mappings. Scan compatible mystery boxes on iPhone or Android.`
       : `Browse ${total} ${itemLabel} in the collection. Scanning support is pending.`);
 
   const image =
