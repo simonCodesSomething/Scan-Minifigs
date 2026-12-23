@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "scan-minifigs.web.scanSound";
 
-// Original, soft rising confirmation chime. Generate a small PCM WAV locally so
+// Original, subtle toy-brick snap confirmation. Generate a small PCM WAV locally so
 // playback uses an HTML media element rather than the Web Audio API.
 export function makeScanTone(silent = false): string {
   const sampleRate = 16000;
-  const duration = silent ? 0.05 : 0.15;
+  const duration = silent ? 0.05 : 0.165;
   const frames = Math.round(sampleRate * duration);
   const bytes = new Uint8Array(44 + frames * 2);
   const view = new DataView(bytes.buffer);
@@ -27,11 +27,34 @@ export function makeScanTone(silent = false): string {
   ascii(36, "data");
   view.setUint32(40, frames * 2, true);
   if (!silent) {
+    // Two damped plastic-like impacts: the pieces meet, then lock in place.
+    // Deterministic noise gives the clicks texture without an audio asset.
+    let seed = 123456789;
+    let previousNoise = 0;
+    const impact = (t: number, frequency: number, strength: number, noise: number) => {
+      if (t < 0) return 0;
+      const attack = Math.min(1, t / 0.0015);
+      const shell = 0.12 * Math.exp(-t / 0.018) * Math.sin(2 * Math.PI * frequency * t);
+      const snap = 0.055 * Math.exp(-t / 0.006) * Math.sin(2 * Math.PI * 2280 * t);
+      const texture = 0.075 * Math.exp(-t / 0.0035) * noise;
+      return strength * attack * (shell + snap + texture);
+    };
+
     for (let i = 0; i < frames; i++) {
       const t = i / sampleRate;
-      const envelope = Math.min(1, t / 0.012) * Math.max(0, 1 - t / duration) ** 2;
-      const phase = 2 * Math.PI * (650 * t + 1100 * t * t);
-      const sample = 0.16 * envelope * (Math.sin(phase) + 0.12 * Math.sin(2 * phase));
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const noise = seed / 4294967296 * 2 - 1;
+      const texture = (noise - previousNoise) * 0.5;
+      previousNoise = noise;
+      const first = impact(t, 920, 0.72, texture);
+      const second = impact(t - 0.044, 1320, 1, texture);
+
+      // A tiny warm resonant tail suggests a completed connection.
+      const tailTime = Math.max(0, t - 0.044);
+      const tail = 0.045 * Math.min(1, tailTime / 0.008)
+        * Math.exp(-tailTime / 0.026) * Math.sin(2 * Math.PI * 660 * tailTime);
+      const fade = Math.min(1, (duration - t) / 0.009);
+      const sample = (first + second + tail) * fade;
       view.setInt16(44 + i * 2, Math.round(sample * 32767), true);
     }
   }
