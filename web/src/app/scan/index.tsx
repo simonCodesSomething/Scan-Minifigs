@@ -220,6 +220,16 @@ export default function ScanScreen() {
 
     lastResultRef.current = code;
 
+    // Optional haptic confirmation only for newly accepted codes.
+    // Unsupported browsers (including iOS Safari) continue normally.
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(80);
+      }
+    } catch {
+      // Haptics must never interrupt scanning.
+    }
+
     const match = lookupRef.current?.get(code) ?? null;
 
     setResult(code);
@@ -738,7 +748,7 @@ export default function ScanScreen() {
           }}
         >
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>
-            LEGO Minifigure Web Scanner
+            LEGO Minifigure & Mighty Machines Scanner
           </h1>
           <div style={{ color: "#AFC4DB", fontSize: 12 }}>
             Temporary collection · Beta
@@ -1044,7 +1054,7 @@ export default function ScanScreen() {
                   role="status"
                   style={{ ...huntCard, borderColor: "#FBBF24" }}
                 >
-                  <strong style={{ color: "#FBBF24" }}>Unknown minifigure</strong>
+                  <strong style={{ color: "#FBBF24" }}>Unknown collectible</strong>
                   <p style={{ margin: "8px 0", fontSize: 14 }}>
                     No unique match in the current catalog. Try another box.
                   </p>
