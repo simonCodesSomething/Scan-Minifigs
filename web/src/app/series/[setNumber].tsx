@@ -146,8 +146,10 @@ export default function SeriesPage() {
   const overview = series.web_overview?.trim();
   const collectingTip = series.web_collecting_tip?.trim();
   const isRaceCarSeries = series.Set === "71049" || series.Set === "71055";
-  const itemLabel = isRaceCarSeries ? "cars" : "figures";
-  const itemSingular = isRaceCarSeries ? "car" : "figure";
+  const isMightyMachines = series.Set === "42233" || series.Set === "42243";
+  const itemLabel = isMightyMachines ? "vehicles" : isRaceCarSeries ? "cars" : "figures";
+  const itemSingular = isMightyMachines ? "vehicle" : isRaceCarSeries ? "car" : "figure";
+  const scannable = series.can_scan && series.uniqueCodes > 0;
   const total = series.total_figures ?? series.catalogedFigures;
   const seriesIndex = data.findIndex((item) => item.Set === series.Set);
   const newerSeries = seriesIndex > 0 ? data[seriesIndex - 1] : undefined;
@@ -215,24 +217,23 @@ export default function SeriesPage() {
           </Text>
 
           <Heading level={1}>
-            LEGO® {series.name} Scanner
+            LEGO® {series.name}{scannable ? " Scanner" : " Collection"}
           </Heading>
 
-          <Text style={s.green}>
-            Compatible codes supported
+          <Text style={scannable ? s.green : s.muted}>
+            {scannable ? "Compatible codes supported" : "Scanning support pending"}
           </Text>
 
           <Text style={s.body}>
-            Identify supported {series.name} mystery boxes ({series.Set})
-            before you buy. Scan Data Matrix codes to check which {itemSingular}
-            is inside and track your collection with Scan-Minifigs.
+            {scannable ? `Identify supported ${series.name} mystery boxes (${series.Set}) before you buy. Scan Data Matrix codes to check which ${itemSingular} is inside and track your collection with Scan-Minifigs.` : `Browse all ${total} ${itemLabel} in ${series.name} (${series.Set}). Scanning is not supported yet; browse the collection while code mappings are being verified.`}
           </Text>
 
-          <DownloadActions />
-
-          <Text style={s.muted}>
-            Free Android app (contains ads) · Free web scanner (Beta), no download required
-          </Text>
+          {scannable && <>
+            <DownloadActions />
+            <Text style={s.muted}>
+              Free Android app (contains ads) · Free web scanner (Beta), no download required
+            </Text>
+          </>}
         </View>
 
         <SeriesImage
@@ -276,6 +277,7 @@ export default function SeriesPage() {
           {series.catalogedFigures} {itemLabel} in the catalog
         </Heading>
 
+        {scannable && <>
         <ScanningCoverage series={series} />
 
         <Text style={s.body}>
@@ -285,6 +287,7 @@ export default function SeriesPage() {
           supported codes. Coverage does not guarantee every regional or
           packaging variant can be scanned.
         </Text>
+        </>}
 
         {/* Upper series details advertisement */}
 
@@ -320,6 +323,7 @@ export default function SeriesPage() {
       </View>
 
 
+      {scannable && <>
       {/* Scanning compatibility disclaimer */}
 
       <View style={s.disclaimer}>
@@ -376,6 +380,8 @@ export default function SeriesPage() {
         </Grid>
       </View>
 
+      </>}
+
       {/* Series pagination: newest to oldest */}
       <nav aria-label="Series navigation">
         <View
@@ -429,7 +435,7 @@ export default function SeriesPage() {
 
       {/* Download CTA */}
 
-      <DownloadCTA accent={accent} />
+      {scannable && <DownloadCTA accent={accent} />}
 
       {/* Minifigure detail modal */}
 
