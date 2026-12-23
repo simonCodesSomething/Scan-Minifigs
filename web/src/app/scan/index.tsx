@@ -39,6 +39,71 @@ type ScannerStatus = "idle" | "starting" | "scanning" | "error";
 
 type CatalogStatus = "loading" | "ready" | "error";
 
+function ScannerToggle({
+  kind,
+  enabled,
+  onClick,
+}: {
+  kind: "sound" | "flashlight";
+  enabled: boolean;
+  onClick: () => void;
+}) {
+  const label = kind === "sound" ? "Scan sound" : "Flashlight";
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={enabled}
+      title={`${label}: ${enabled ? "On" : "Off"}`}
+      onClick={onClick}
+      style={{
+        ...huntButton,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+        width: 44,
+        height: 44,
+        padding: 0,
+        color: enabled ? "#7CC6FA" : "#AFC4DB",
+        backgroundColor: enabled ? "#183A53" : "#0F2538",
+        borderColor: enabled ? "#7CC6FA" : "#365069",
+      }}
+    >
+      <svg
+        width="23"
+        height="23"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {kind === "sound" ? (
+          <>
+            <path d="M11 5 6 9H3v6h3l5 4z" />
+            {enabled ? (
+              <>
+                <path d="M15 9a4.5 4.5 0 0 1 0 6" />
+                <path d="M18 6a9 9 0 0 1 0 12" />
+              </>
+            ) : (
+              <path d="m16 9 5 6m0-6-5 6" />
+            )}
+          </>
+        ) : (
+          <>
+            <path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z" fill={enabled ? "currentColor" : "none"} />
+            {!enabled && <path d="m3 3 18 18" strokeWidth="2.4" />}
+          </>
+        )}
+      </svg>
+    </button>
+  );
+}
+
 function ScannerOverlay({
   children,
 }: {
@@ -624,15 +689,6 @@ export default function ScanScreen() {
         >
           Enable Camera
         </button>
-        <button
-          type="button"
-          style={huntButton}
-          aria-pressed={scanSound.enabled}
-          onClick={scanSound.toggle}
-        >
-          Scan sound: {scanSound.enabled ? "On" : "Off"}
-        </button>
-
         {Object.keys(hunt.collected).length > 0 && (
           <button type="button" style={huntButton} onClick={openHunt}>
             View Collection
@@ -901,10 +957,10 @@ export default function ScanScreen() {
                   </div>
                 )}
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span
                   role="status"
-                  style={{ flex: 1, fontSize: 12, color: "#AFC4DB" }}
+                  style={{ flex: 1, minWidth: 90, fontSize: 12, color: "#AFC4DB" }}
                 >
                   {status === "scanning"
                     ? "Continuous scanning"
@@ -912,15 +968,11 @@ export default function ScanScreen() {
                       ? "Waiting for camera…"
                       : "Ready to scan"}
                 </span>
+                {status === "scanning" && (
+                  <ScannerToggle kind="sound" enabled={scanSound.enabled} onClick={scanSound.toggle} />
+                )}
                 {torchAvailable && status === "scanning" && (
-                  <button
-                    type="button"
-                    style={huntButton}
-                    aria-pressed={torchOn}
-                    onClick={() => void toggleTorch()}
-                  >
-                    {torchOn ? "Light off" : "Light on"}
-                  </button>
+                  <ScannerToggle kind="flashlight" enabled={torchOn} onClick={() => void toggleTorch()} />
                 )}
                 <button
                   type="button"
@@ -935,14 +987,6 @@ export default function ScanScreen() {
                       : "Resume"}
                 </button>
               </div>
-              <button
-                type="button"
-                style={{ ...huntButton, alignSelf: "flex-start" }}
-                aria-pressed={scanSound.enabled}
-                onClick={scanSound.toggle}
-              >
-                Scan sound: {scanSound.enabled ? "On" : "Off"}
-              </button>
               {torchError && (
                 <div role="alert" style={{ color: "#FCA5A5", fontSize: 12 }}>
                   {torchError}
