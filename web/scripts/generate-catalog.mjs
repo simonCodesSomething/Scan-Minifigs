@@ -49,6 +49,9 @@ const PAGE_SIZE = 500;
 
 const FILTER_BATCH_SIZE = 50;
 
+// Explicitly publish preview series without enabling their scanner codes.
+const BROWSE_ONLY_SETS = new Set(["42243"]);
+
 const SERIES_COLUMNS = [
   "series_id",
   "id",
@@ -114,14 +117,13 @@ function createBatches(values, size) {
   return batches;
 }
 
-// Retrieve available scannable series.
+// Retrieve available scannable series and selected browse-only previews.
 
 async function fetchSeries() {
   const rows = await fetchAllPages((from, to) =>
     supabase
       .from("series")
       .select(SERIES_COLUMNS)
-      .eq("can_scan", true)
       .eq("status", "available")
       .order("series_id", {
         ascending: true,
@@ -129,7 +131,7 @@ async function fetchSeries() {
       .range(from, to),
   );
 
-  return rows.filter((series) => series.id && /^\d+$/.test(series.Set ?? ""));
+  return rows.filter((series) => series.id && /^\d+$/.test(series.Set ?? "") && (series.can_scan || BROWSE_ONLY_SETS.has(series.Set)));
 }
 
 // Retrieve eligible minifigures.
@@ -237,7 +239,7 @@ function buildCatalog(series, figures, codes) {
       const rawFigures = figuresBySeries.get(item.id) ?? [];
 
       const seriesFigures = rawFigures.map((figure) => {
-        const figureCodes = codesByFigure.get(figure.id) ?? new Set();
+        const figureCodes = item.can_scan ? (codesByFigure.get(figure.id) ?? new Set()) : new Set();
 
         figureCodes.forEach((code) => seriesCodes.add(code));
 
@@ -273,8 +275,8 @@ function buildCatalog(series, figures, codes) {
             : 0,
       };
     })
-    .filter((series) => series.uniqueCodes > 0)
-    .sort((a, b) => Number(b.Set) - Number(a.Set));
+    .filter((series) => series.uniqueCodes > 0 || (!series.can_scan && BROWSE_ONLY_SETS.has(series.Set)))
+    .sort((a, b) => (b.release_year ?? 0) - (a.release_year ?? 0) || Number(b.Set) - Number(a.Set));
 }
 
 // Validate the generated catalog.
@@ -309,7 +311,7 @@ function validateCatalog(catalog) {
       throw new Error(`Invalid scanning coverage: ${series.Set}`);
     }
 
-    if (series.uniqueCodes <= 0) {
+    if (series.can_scan && series.uniqueCodes <= 0) {
       throw new Error(`Missing code mappings: ${series.Set}`);
     }
 
@@ -333,7 +335,8 @@ async function main() {
 
   const figures = await fetchFigures(series.map((item) => item.id));
 
-  const codes = await fetchCodes(figures.map((figure) => figure.id));
+  const scanningIds = new Set(series.filter((item) => item.can_scan).map((item) => item.id));
+  const codes = await fetchCodes(figures.filter((figure) => scanningIds.has(figure.seriesId)).map((figure) => figure.id));
 
   const metadataAfter = await fetchCatalogMetadata();
 
@@ -357,7 +360,9 @@ async function main() {
 
     retrievedCodeRows: codes.length,
 
-    scannableSeries: catalog.length,
+    catalogSeries: catalog.length,
+    catalogedFigures: catalog.reduce((total, item) => total + item.catalogedFigures, 0),
+    scannableSeries: catalog.filter((item) => item.can_scan && item.uniqueCodes > 0).length,
 
     scannableFigures: catalog.reduce(
       (total, item) => total + item.scannableFigures,
