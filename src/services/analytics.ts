@@ -14,7 +14,7 @@ type AnalyticsEvents = {
   };
 
   scan_unknown: {
-    code: string;
+    unknown_scan_code: string;
   };
 
   series_viewed: {

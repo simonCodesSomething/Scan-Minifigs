@@ -1,4 +1,3 @@
-
 import ForceUpdateScreen from "@/app/components/updates/ForceUpdateScreen";
 import {
   initializeAdsWithConsent,
@@ -10,10 +9,11 @@ import {
   checkAppVersion,
 } from "@/services/appVersionService";
 import { useMinifigureStore } from "@/store/minifigureStore";
+import { useNotificationInboxStore } from "@/store/notificationInboxStore";
 
 import { registerForPushNotifications } from "@/services/notificationService";
 import * as Notifications from "expo-notifications";
-import { Stack, useSegments } from "expo-router";
+import { router, Stack, useRootNavigationState, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import {
   useCallback,
@@ -70,6 +70,9 @@ export default function RootLayout() {
   const segments = useSegments();
   const screenName = getAnalyticsScreenName(segments);
   const previousScreen = useRef<string | null>(null);
+  const navigationState = useRootNavigationState();
+  const pendingInboxOpen = useNotificationInboxStore((state) => state.pendingOpen);
+  const handledInboxResponses = useRef(new Set<string>());
 
   // Catalog refresh tracking.
   const catalogRefreshInProgress = useRef(false);
@@ -85,6 +88,24 @@ export default function RootLayout() {
     AppState.currentState,
   );
   const notificationRegistrationReady = useRef(false);
+
+  // A notification tap can arrive before the tab navigator or Home catalog
+  // is ready. Keep the request pending until Home's bell consumes it.
+  useEffect(() => {
+    if (
+      !isReady || versionResult?.updateRequired ||
+      !navigationState?.key || !pendingInboxOpen || screenName === "home"
+    ) {
+      return;
+    }
+    router.navigate("/(tabs)");
+  }, [
+    isReady,
+    versionResult?.updateRequired,
+    navigationState?.key,
+    pendingInboxOpen,
+    screenName,
+  ]);
 
   // Track navigation only after the route is initialized.
   useEffect(() => {
@@ -328,7 +349,7 @@ export default function RootLayout() {
     refreshCatalog,
   ]);
 
-  // Handle catalog notifications received or opened.
+  // Handle catalog and standalone notifications received or opened.
   useEffect(() => {
     if (
       !isReady ||
@@ -408,11 +429,41 @@ export default function RootLayout() {
       void refreshCatalog(reason, true);
     };
 
+    const handleIncomingNotification = (
+      notification: Notifications.Notification,
+      reason: "notification_received" | "notification_opened",
+    ) => {
+      if (!isActive) return;
+
+      if (notification.request.content.data?.type === "app_notification") {
+        const inbox = useNotificationInboxStore.getState();
+        if (reason === "notification_received") {
+          // Update the unread badge without interrupting the user.
+          inbox.requestRefresh();
+        } else {
+          // Only deduplicate taps, not the earlier receipt of the same push.
+          const requestId = notification.request.identifier;
+          const handled = handledInboxResponses.current;
+          if (handled.has(requestId)) return;
+          if (handled.size >= 100) {
+            const oldest = handled.values().next().value;
+            if (oldest !== undefined) handled.delete(oldest);
+          }
+          handled.add(requestId);
+          inbox.requestOpen(requestId);
+        }
+
+        console.log(`[Notifications] Standalone notification: ${reason}`);
+        return;
+      }
+      handleCatalogNotification(notification, reason);
+    };
+
     // Notification received while the app is running.
     const receivedSubscription =
       Notifications.addNotificationReceivedListener(
         (notification) => {
-          handleCatalogNotification(
+          handleIncomingNotification(
             notification,
             "notification_received",
           );
@@ -422,7 +473,7 @@ export default function RootLayout() {
     const handleNotificationResponse = (
       response: Notifications.NotificationResponse,
     ) => {
-      handleCatalogNotification(
+      handleIncomingNotification(
         response.notification,
         "notification_opened",
       );

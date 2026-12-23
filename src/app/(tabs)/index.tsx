@@ -1,7 +1,8 @@
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import AdBanner from "@/app/components/ads/adBanner";
+import NotificationBell from "@/components/NotificationBell";
 import { useCollectionStore } from "@/store/collectionStore";
 import { useMinifigureStore } from "@/store/minifigureStore";
 import { styles } from "@/styles/screens/home.styles";
@@ -31,6 +32,14 @@ import type { ApplicationUpdate } from "@/models/applicationUpdate";
 import { trackEvent } from "@/services/analytics";
 import { fetchApplicationUpdates } from "@/services/applicationUpdate";
 import { maybeRequestAppReview } from "@/services/appReview";
+import { getSeriesById } from "@/services/series";
+
+type RecentSeriesMetadata = {
+  id: string;
+  name: string;
+  Set?: string | null;
+  total_figures?: number | null;
+};
 
 function getCategoryLabel(category: ApplicationUpdate["category"]) {
   switch (category) {
@@ -45,6 +54,32 @@ function getCategoryLabel(category: ApplicationUpdate["category"]) {
     default:
       return "APPLICATION UPDATE";
   }
+}
+
+function UpdateCard({ update }: { update: ApplicationUpdate }) {
+  const publishedDate = new Date(update.published_at);
+  const dateLabel = Number.isNaN(publishedDate.getTime())
+    ? ""
+    : publishedDate.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+
+  return (
+    <View style={styles.updateCard}>
+      <View style={styles.updateHeader}>
+        <View style={styles.updateCategoryBadge}>
+          <Text style={styles.updateCategoryText}>
+            {getCategoryLabel(update.category)}
+          </Text>
+        </View>
+        {dateLabel ? <Text style={styles.updateDate}>{dateLabel}</Text> : null}
+      </View>
+      <Text style={styles.updateTitle}>{update.title}</Text>
+      <Text style={styles.updateDescription}>{update.description}</Text>
+    </View>
+  );
 }
 
 export default function Index() {
@@ -87,6 +122,7 @@ export default function Index() {
 
   const [activeUpdate, setActiveUpdate] = useState(0);
   const [carouselWidth, setCarouselWidth] = useState(0);
+  const [updateHeights, setUpdateHeights] = useState<Record<string, number>>({});
   const updateScrollRef = useRef<ScrollView>(null);
   const updateIdsRef = useRef("");
 
@@ -95,6 +131,11 @@ export default function Index() {
 
   const [updateLoading, setUpdateLoading] = useState(true);
   const [updateError, setUpdateError] = useState(false);
+
+  const activeAnnouncement = applicationUpdates[activeUpdate];
+  const activeCardHeight = activeAnnouncement
+    ? updateHeights[activeAnnouncement.id]
+    : undefined;
 
   // Check review eligibility only while Home is focused and
   // after the minifigure catalog has finished loading.
@@ -133,6 +174,11 @@ export default function Index() {
 
             if (updateIdsRef.current !== updateIds) {
               updateIdsRef.current = updateIds;
+              // Retain measurements for existing cards; new cards are measured on layout.
+              setUpdateHeights((previous) => Object.fromEntries(
+                updates.filter((update) => previous[update.id] !== undefined)
+                  .map((update) => [update.id, previous[update.id]]),
+              ));
 
               activeUpdateRef.current = 0;
               setActiveUpdate(0);
@@ -249,6 +295,54 @@ export default function Index() {
       )
       : undefined;
 
+  const latestSeriesId = latestMinifig?.seriesId;
+  const [recentSeriesMetadata, setRecentSeriesMetadata] =
+    useState<RecentSeriesMetadata | null>(null);
+
+  // Fetch only the series of the most recently scanned figure; the complete
+  // set membership and ownership counts come from the existing local stores.
+  useEffect(() => {
+    if (!latestSeriesId) return;
+    let active = true;
+    void getSeriesById(latestSeriesId).then((series) => {
+      if (active && series?.id === latestSeriesId) {
+        setRecentSeriesMetadata(series);
+      }
+    }).catch((error) => {
+      console.warn("[Home] Recent series metadata unavailable:", error);
+    });
+    return () => { active = false; };
+  }, [latestSeriesId]);
+
+  const recentSeries = recentSeriesMetadata?.id === latestSeriesId
+    ? recentSeriesMetadata
+    : null;
+  const recentSetNumber = latestMinifig?.set ?? recentSeries?.Set;
+  const recentSeriesLabel = recentSeries?.name
+    ? `${recentSeries.name}${recentSetNumber ? ` · ${recentSetNumber}` : ""}`
+    : recentSetNumber ? `Set ${recentSetNumber}` : "";
+
+  const recentSetFigureIds = new Set(
+    latestSeriesId
+      ? minifigures.filter((figure) => figure.seriesId === latestSeriesId)
+        .map((figure) => figure.id)
+      : [],
+  );
+  const recentOwnedIds = new Set(
+    collection.filter((item) => item.quantity > 0 && recentSetFigureIds.has(item.id))
+      .map((item) => item.id),
+  );
+  const recentOwned = recentOwnedIds.size;
+  const recentExpectedTotal = Number(recentSeries?.total_figures ?? 0);
+  const recentTotal = Math.max(
+    recentSetFigureIds.size,
+    Number.isFinite(recentExpectedTotal) && recentExpectedTotal > 0
+      ? recentExpectedTotal
+      : 0,
+  );
+  const recentRemaining = Math.max(0, recentTotal - recentOwned);
+  const recentPercent = recentTotal > 0 ? (recentOwned / recentTotal) * 100 : 0;
+
   const handleScan = () => {
     router.push("/(tabs)/scanScreen");
   };
@@ -334,14 +428,19 @@ export default function Index() {
       edges={["top", "left", "right"]}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>
-          Scan Minifigs
-        </Text>
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.title}>
+              Scan Minifigs
+            </Text>
 
-        <Text style={styles.subtitle}>
-          Discover what's inside
-          before you open it.
-        </Text>
+            <Text style={styles.subtitle}>
+              Discover what's inside
+              before you open it.
+            </Text>
+          </View>
+          <NotificationBell />
+        </View>
       </View>
 
       <ScrollView
@@ -462,21 +561,56 @@ export default function Index() {
             </View>
           ) : (
             <View style={styles.recentCard}>
-              <Image
-                source={{
-                  uri: latestMinifig.image,
-                }}
-                style={styles.recentImage}
-              />
+              <View style={styles.recentImageBox}>
+                {typeof latestMinifig.image === "string" && latestMinifig.image ? (
+                  <Image
+                    source={{ uri: latestMinifig.image }}
+                    style={styles.recentImage}
+                    resizeMode="contain"
+                  />
+                ) : (
+                  <Ionicons name="image-outline" size={32} color="#64748B" />
+                )}
+              </View>
 
               <View style={styles.recentInfo}>
                 <Text style={styles.recentName}>
                   {latestMinifig.name}
                 </Text>
 
-                <Text style={styles.recentSeries}>
-                  Set {latestMinifig.set}
-                </Text>
+                {recentSeriesLabel ? (
+                  <Text style={styles.recentSeries}>
+                    {recentSeriesLabel}
+                  </Text>
+                ) : null}
+
+                {recentTotal > 0 ? (
+                  <View style={styles.recentSetProgress}>
+                    <View style={styles.recentSetProgressHeader}>
+                      <Text style={styles.recentSetProgressLabel}>Set progress</Text>
+                      <Text style={styles.recentSetProgressCount}>
+                        {recentOwned}/{recentTotal}
+                      </Text>
+                    </View>
+                    <View
+                      style={styles.recentSetProgressTrack}
+                      accessibilityRole="progressbar"
+                      accessibilityLabel={`${recentSeriesLabel || "Set"} collection progress`}
+                      accessibilityValue={{ min: 0, max: recentTotal, now: recentOwned }}
+                    >
+                      <View
+                        style={[
+                          styles.recentSetProgressFill,
+                          { width: `${recentPercent}%` },
+                          recentRemaining === 0 && styles.recentSetProgressComplete,
+                        ]}
+                      />
+                    </View>
+                    <Text style={styles.recentSetProgressCaption}>
+                      {recentRemaining === 0 ? "Set complete!" : `${recentRemaining} remaining`}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
             </View>
           )}
@@ -525,100 +659,8 @@ export default function Index() {
             </View>
           ) : (
             <>
-              <View
-                onLayout={({ nativeEvent }) => {
-                  const width = nativeEvent.layout.width;
-
-                  if (width !== carouselWidth) {
-                    setCarouselWidth(width);
-
-                    activeUpdateRef.current = 0;
-                    setActiveUpdate(0);
-
-                    updateScrollRef.current?.scrollTo({
-                      x: 0,
-                      animated: false,
-                    });
-                  }
-                }}
-              >
-                {carouselWidth > 0 ? (
-                  <ScrollView
-                    ref={updateScrollRef}
-                    horizontal
-                    pagingEnabled
-                    nestedScrollEnabled
-                    directionalLockEnabled
-                    showsHorizontalScrollIndicator={false}
-                    onMomentumScrollEnd={handleUpdateScroll}
-                    onScrollEndDrag={handleUpdateScroll}
-                    scrollEnabled={applicationUpdates.length > 1}
-                    contentContainerStyle={
-                      styles.updateCarouselContent
-                    }
-                  >
-                    {applicationUpdates.map((update) => {
-                      const publishedDate = new Date(
-                        update.published_at,
-                      );
-
-                      const dateLabel = Number.isNaN(
-                        publishedDate.getTime(),
-                      )
-                        ? ""
-                        : publishedDate.toLocaleDateString(
-                          "en-US",
-                          {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          },
-                        );
-
-                      return (
-                        <View
-                          key={update.id}
-                          style={[
-                            styles.updatePage,
-                            { width: carouselWidth },
-                          ]}
-                        >
-                          <View style={styles.updateCard}>
-                            <View style={styles.updateHeader}>
-                              <View
-                                style={styles.updateCategoryBadge}
-                              >
-                                <Text
-                                  style={styles.updateCategoryText}
-                                >
-                                  {getCategoryLabel(update.category)}
-                                </Text>
-                              </View>
-
-                              {dateLabel ? (
-                                <Text style={styles.updateDate}>
-                                  {dateLabel}
-                                </Text>
-                              ) : null}
-                            </View>
-
-                            <Text style={styles.updateTitle}>
-                              {update.title}
-                            </Text>
-
-                            <Text style={styles.updateDescription}>
-                              {update.description}
-                            </Text>
-                          </View>
-                        </View>
-                      );
-                    })}
-                  </ScrollView>
-                ) : null}
-              </View>
-
               {applicationUpdates.length > 1 ? (
-                <View style={styles.updatePagination}>
+                <View style={[styles.updatePagination, { marginTop: 0, marginBottom: 4 }]}>
                   {applicationUpdates.map((update, index) => (
                     <TouchableOpacity
                       key={update.id}
@@ -641,6 +683,78 @@ export default function Index() {
                   ))}
                 </View>
               ) : null}
+
+              <View
+                onLayout={({ nativeEvent }) => {
+                  const width = nativeEvent.layout.width;
+
+                  if (width !== carouselWidth) {
+                    setCarouselWidth(width);
+                    setUpdateHeights({});
+
+                    activeUpdateRef.current = 0;
+                    setActiveUpdate(0);
+
+                    updateScrollRef.current?.scrollTo({
+                      x: 0,
+                      animated: false,
+                    });
+                  }
+                }}
+              >
+                {carouselWidth > 0 ? (
+                  <>
+                    {/* Measure each card independently of the visible carousel height. */}
+                    <View
+                      pointerEvents="none"
+                      accessibilityElementsHidden
+                      importantForAccessibility="no-hide-descendants"
+                      style={[styles.updateMeasureContainer, { width: carouselWidth }]}
+                    >
+                      {applicationUpdates.map((update) => (
+                        <View
+                          key={`${update.id}:${carouselWidth}`}
+                          onLayout={({ nativeEvent }) => {
+                            const height = nativeEvent.layout.height;
+                            if (height <= 0) return;
+                            setUpdateHeights((previous) =>
+                              previous[update.id] === height
+                                ? previous
+                                : { ...previous, [update.id]: height },
+                            );
+                          }}
+                        >
+                          <UpdateCard update={update} />
+                        </View>
+                      ))}
+                    </View>
+                    <ScrollView
+                      style={[styles.updateCarousel, activeCardHeight !== undefined ? { height: activeCardHeight } : undefined]}
+                      ref={updateScrollRef}
+                      horizontal
+                      pagingEnabled
+                      nestedScrollEnabled
+                      directionalLockEnabled
+                      showsHorizontalScrollIndicator={false}
+                      onMomentumScrollEnd={handleUpdateScroll}
+                      onScrollEndDrag={handleUpdateScroll}
+                      scrollEnabled={applicationUpdates.length > 1}
+                      contentContainerStyle={
+                        styles.updateCarouselContent
+                      }
+                    >
+                      {applicationUpdates.map((update) => (
+                        <View
+                          key={update.id}
+                          style={[styles.updatePage, { width: carouselWidth }]}
+                        >
+                          <UpdateCard update={update} />
+                        </View>
+                      ))}
+                    </ScrollView>
+                  </>
+                ) : null}
+              </View>
 
               {updateError ? (
                 <Text style={styles.updateRefreshNotice}>
