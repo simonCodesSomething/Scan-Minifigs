@@ -84,6 +84,7 @@ export default function RootLayout() {
   const previousAppState = useRef(
     AppState.currentState,
   );
+  const notificationRegistrationReady = useRef(false);
 
   // Track navigation only after the route is initialized.
   useEffect(() => {
@@ -294,6 +295,16 @@ export default function RootLayout() {
           if (!versionResult?.updateRequired) {
             void refreshCatalog("app_resume");
 
+            // Once startup consent is complete, recheck registration on
+            // foreground without requesting notification permission again.
+            if (notificationRegistrationReady.current) {
+              void registerForPushNotifications({ allowPermissionPrompt: false }).catch(
+                (error) => {
+                  console.warn("Failed to refresh device registration:", error);
+                },
+              );
+            }
+
             void retryAdsInitializationIfNeeded().catch(
               (error) => {
                 console.warn(
@@ -494,6 +505,7 @@ export default function RootLayout() {
 
       if (!isActive) return;
 
+      notificationRegistrationReady.current = true;
       try {
         await registerForPushNotifications();
       } catch (error) {
@@ -508,6 +520,7 @@ export default function RootLayout() {
 
     return () => {
       isActive = false;
+      notificationRegistrationReady.current = false;
     };
   }, [isReady, versionResult?.updateRequired]);
 
