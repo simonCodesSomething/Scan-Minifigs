@@ -91,14 +91,15 @@ function createBatches<T>(values: T[], size: number): T[][] {
   return batches;
 }
 
-// Retrieve only available, scannable series
+// Scanner requests only scannable series; catalog requests include selected previews.
 
-async function fetchEligibleSeries(): Promise<Series[]> {
+const BROWSE_ONLY_SETS = new Set(["42243"]);
+
+async function fetchEligibleSeries(includeBrowseOnly = false): Promise<Series[]> {
   const rows = await fetchAllPages<Series>((from, to) =>
     supabase
       .from("series")
       .select(SERIES_COLUMNS)
-      .eq("can_scan", true)
       .eq("status", "available")
       .order("series_id", {
         ascending: true,
@@ -106,7 +107,7 @@ async function fetchEligibleSeries(): Promise<Series[]> {
       .range(from, to),
   );
 
-  return rows.filter((item) => item.id && /^\d+$/.test(item.Set ?? ""));
+  return rows.filter((item) => item.id && /^\d+$/.test(item.Set ?? "") && (item.can_scan || (includeBrowseOnly && BROWSE_ONLY_SETS.has(item.Set))));
 }
 
 // Retrieve only figures belonging to
@@ -232,7 +233,7 @@ function buildCatalog(
       const rawFigures = figuresBySeries.get(item.id) ?? [];
 
       const seriesFigures: CatalogMinifigure[] = rawFigures.map((figure) => {
-        const figureCodes = codesByFigure.get(figure.id) ?? new Set<string>();
+        const figureCodes = item.can_scan ? (codesByFigure.get(figure.id) ?? new Set<string>()) : new Set<string>();
 
         figureCodes.forEach((code) => seriesCodes.add(code));
 
@@ -263,14 +264,14 @@ function buildCatalog(
         coveragePercentage,
       };
     })
-    .filter((item) => item.uniqueCodes > 0)
-    .sort((a, b) => Number(b.Set) - Number(a.Set));
+    .filter((item) => item.uniqueCodes > 0 || (!item.can_scan && BROWSE_ONLY_SETS.has(item.Set)))
+    .sort((a, b) => (b.release_year ?? 0) - (a.release_year ?? 0) || Number(b.Set) - Number(a.Set));
 }
 
 // Main catalog service
 
-export async function fetchScannableCatalog(): Promise<CatalogSeries[]> {
-  const series = await fetchEligibleSeries();
+export async function fetchPublishedCatalog(): Promise<CatalogSeries[]> {
+  const series = await fetchEligibleSeries(true);
 
   if (!series.length) {
     return [];
@@ -278,7 +279,8 @@ export async function fetchScannableCatalog(): Promise<CatalogSeries[]> {
 
   const figures = await fetchEligibleFigures(series.map((item) => item.id));
 
-  const codes = await fetchEligibleCodes(figures.map((figure) => figure.id));
+  const scanningIds = new Set(series.filter((item) => item.can_scan).map((item) => item.id));
+  const codes = await fetchEligibleCodes(figures.filter((figure) => scanningIds.has(figure.seriesId)).map((figure) => figure.id));
 
   const catalog = buildCatalog(series, figures, codes);
 
@@ -289,7 +291,9 @@ export async function fetchScannableCatalog(): Promise<CatalogSeries[]> {
       eligibleSeries: series.length,
       retrievedFigures: figures.length,
       retrievedCodeRows: codes.length,
-      scannableSeries: catalog.length,
+      catalogSeries: catalog.length,
+      catalogedFigures: catalog.reduce((total, item) => total + item.catalogedFigures, 0),
+      scannableSeries: catalog.filter((item) => item.can_scan && item.uniqueCodes > 0).length,
       scannableFigures: catalog.reduce(
         (total, item) => total + item.scannableFigures,
         0,
@@ -317,7 +321,7 @@ export async function fetchScannableCatalog(): Promise<CatalogSeries[]> {
 export async function fetchSeriesBySetNumber(
   setNumber: string,
 ): Promise<CatalogSeries | null> {
-  const catalog = await fetchScannableCatalog();
+  const catalog = await fetchPublishedCatalog();
 
   return catalog.find((series) => series.Set === setNumber) ?? null;
 }
