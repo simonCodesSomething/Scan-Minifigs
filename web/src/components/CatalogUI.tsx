@@ -26,6 +26,7 @@ import {
 } from "react-native";
 
 import { SITE } from "../config/site";
+import { getScanningSupport } from "../utils/scanningCoverage";
 import { colors as c } from "../styles/theme";
 
 import type {
@@ -708,11 +709,7 @@ export function SeriesCard({
             {series.name}
           </Heading>
 
-          <Text style={series.can_scan && series.uniqueCodes > 0 ? s.green : s.muted}>
-            {series.can_scan && series.uniqueCodes > 0
-              ? `${series.scannableFigures}/${series.total_figures ?? series.catalogedFigures} ${series.Set === "42233" || series.Set === "42243" ? "vehicles" : series.Set === "71049" || series.Set === "71055" ? "cars" : "figures"} with codes`
-              : "Scanning support pending"}
-          </Text>
+          <ScanningSupportLabel series={series} />
 
           <Text
             style={[
@@ -782,6 +779,19 @@ export function MinifigureCard({
 }
 
 
+// Shared scanning status for series cards, spotlight and details.
+
+export function ScanningSupportLabel({ series }: { series: CatalogSeries }) {
+  const support = getScanningSupport(series);
+  const style = support.status === "full" ? s.green : support.status === "partial" ? s.warning : s.muted;
+  return (
+    <View style={{ gap: 4 }}>
+      <Text style={style}>{support.label}</Text>
+      <Text style={s.muted}>{support.supported}/{support.total} {support.itemLabel} with codes</Text>
+    </View>
+  );
+}
+
 // Scanning coverage statistics
 
 export function ScanningCoverage({
@@ -789,11 +799,9 @@ export function ScanningCoverage({
 }: {
   series: CatalogSeries;
 }) {
-  const total =
-    series.total_figures ??
-    series.catalogedFigures;
-
-  const itemLabel = series.Set === "42233" || series.Set === "42243" ? "Vehicles" : series.Set === "71049" || series.Set === "71055" ? "Cars" : "Figures";
+  const support = getScanningSupport(series);
+  const total = support.total;
+  const itemLabel = support.itemLabel.charAt(0).toUpperCase() + support.itemLabel.slice(1);
 
   const metrics = [
     {
@@ -802,11 +810,11 @@ export function ScanningCoverage({
     },
     {
       value:
-        `${series.scannableFigures}/${total}`,
+        `${support.supported}/${total}`,
       label: `${itemLabel} with codes`,
     },
     {
-      value: series.uniqueCodes,
+      value: support.status === "pending" ? 0 : series.uniqueCodes,
       label: "Known codes",
     },
   ];
@@ -1033,6 +1041,12 @@ export const s = StyleSheet.create({
   green: {
     fontSize: 12,
     color: c.green,
+    fontWeight: "600",
+  },
+
+  warning: {
+    fontSize: 12,
+    color: "#FBBF24",
     fontWeight: "600",
   },
 
