@@ -178,6 +178,8 @@ async function fetchEligibleCodes(
 
 function groupCodesByFigure(codes: MinifigureCode[]): Map<string, Set<string>> {
   const result = new Map<string, Set<string>>();
+  const codeOwners = new Map<string, string>();
+  const conflictingCodes = new Set<string>();
 
   for (const entry of codes) {
     const code = entry.code?.trim();
@@ -186,11 +188,20 @@ function groupCodesByFigure(codes: MinifigureCode[]): Map<string, Set<string>> {
       continue;
     }
 
+    const owner = codeOwners.get(code);
+    if (owner && owner !== entry.minifigure_id) conflictingCodes.add(code);
+    codeOwners.set(code, entry.minifigure_id);
+
     if (!result.has(entry.minifigure_id)) {
       result.set(entry.minifigure_id, new Set<string>());
     }
 
     result.get(entry.minifigure_id)!.add(code);
+  }
+
+  // Match scanner behavior: ambiguous codes do not count as coverage.
+  for (const figureCodes of result.values()) {
+    for (const code of conflictingCodes) figureCodes.delete(code);
   }
 
   return result;
@@ -264,7 +275,7 @@ function buildCatalog(
         coveragePercentage,
       };
     })
-    .filter((item) => item.uniqueCodes > 0 || (!item.can_scan && BROWSE_ONLY_SETS.has(item.Set)))
+    .filter((item) => item.can_scan || BROWSE_ONLY_SETS.has(item.Set))
     .sort((a, b) => (b.release_year ?? 0) - (a.release_year ?? 0) || Number(b.Set) - Number(a.Set));
 }
 
