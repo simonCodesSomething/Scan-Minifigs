@@ -708,11 +708,10 @@ export function SeriesCard({
             {series.name}
           </Heading>
 
-          <Text style={s.green}>
-            {series.scannableFigures}/
-            {series.total_figures ??
-              series.catalogedFigures}{" "}
-            figures with codes
+          <Text style={series.can_scan && series.uniqueCodes > 0 ? s.green : s.muted}>
+            {series.can_scan && series.uniqueCodes > 0
+              ? `${series.scannableFigures}/${series.total_figures ?? series.catalogedFigures} ${series.Set === "42233" || series.Set === "42243" ? "vehicles" : series.Set === "71049" || series.Set === "71055" ? "cars" : "figures"} with codes`
+              : "Scanning support pending"}
           </Text>
 
           <Text
@@ -794,7 +793,7 @@ export function ScanningCoverage({
     series.total_figures ??
     series.catalogedFigures;
 
-  const itemLabel = series.Set === "71049" || series.Set === "71055" ? "Cars" : "Figures";
+  const itemLabel = series.Set === "42233" || series.Set === "42243" ? "Vehicles" : series.Set === "71049" || series.Set === "71055" ? "Cars" : "Figures";
 
   const metrics = [
     {
