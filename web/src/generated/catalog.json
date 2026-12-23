@@ -1,14 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:00:41.940Z",
-  "catalogUpdatedAt": "2026-12-21T16:51:04.122117+00:00",
+  "generatedAt": "2026-12-23T17:08:09.248Z",
+  "catalogUpdatedAt": "2026-12-23T16:32:16.16899+00:00",
   "statistics": {
-    "eligibleSeries": 10,
-    "retrievedFigures": 120,
-    "retrievedCodeRows": 348,
-    "scannableSeries": 10,
-    "scannableFigures": 120,
-    "uniqueCodes": 348
+    "eligibleSeries": 12,
+    "retrievedFigures": 136,
+    "retrievedCodeRows": 364,
+    "catalogSeries": 12,
+    "catalogedFigures": 136,
+    "scannableSeries": 11,
+    "scannableFigures": 128,
+    "uniqueCodes": 364
   },
   "series": [
     {
@@ -140,6 +142,100 @@
       "scannableFigures": 12,
       "uniqueCodes": 24,
       "coveragePercentage": 100
+    },
+    {
+      "series_id": 57,
+      "id": "mighty-machines-series-2",
+      "name": "Mighty Machines Series 2",
+      "Set": "42243",
+      "release_year": 2027,
+      "release_order": 2,
+      "total_figures": 8,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/mighty-machines-series-2.webp",
+      "accent_color": "#84CC16",
+      "can_scan": false,
+      "status": "available",
+      "web_overview": "LEGO Technic Mighty Machines Series 2 (42243) features eight collectible miniature farming and forestry vehicles, including a Grapple Skidder, Forest Harvester, Forest Forwarder, Bulldozer, Forage Harvester, Tractor with Round Baler, Combine Harvester and Round Bale Lifter. The series expands the Mighty Machines collection with agricultural equipment and vehicles featuring moving mechanical parts.",
+      "web_collecting_tip": "Build your own miniature farming and forestry fleet by collecting all eight vehicles. Use Scan-Minifigs to browse the series and track your collection. Once scanning support becomes available, scan the square Data Matrix code on supported mystery boxes to identify vehicles before purchasing and avoid unwanted duplicates.",
+      "figures": [
+        {
+          "id": "mighty-machines-series-2-bulldozer",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Bulldozer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-bulldozer.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        },
+        {
+          "id": "mighty-machines-series-2-combine-harvester",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Combine Harvester",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-combine-harvester.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        },
+        {
+          "id": "mighty-machines-series-2-forage-harvester",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Forage Harvester",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-forage-harvester.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        },
+        {
+          "id": "mighty-machines-series-2-forest-forwarder",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Forest Forwarder",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-forest-forwarder.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        },
+        {
+          "id": "mighty-machines-series-2-forest-harvester",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Forest Harvester",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-forest-harvester.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        },
+        {
+          "id": "mighty-machines-series-2-grapple-skidder",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Grapple Skidder",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-grapple-skidder.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        },
+        {
+          "id": "mighty-machines-series-2-round-bale-lifter",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Round Bale Lifter",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-round-bale-lifter.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        },
+        {
+          "id": "mighty-machines-series-2-tractor-with-round-baler",
+          "seriesId": "mighty-machines-series-2",
+          "name": "Tractor with Round Baler",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-tractor-with-round-baler.webp",
+          "Set": "42243",
+          "canScan": false,
+          "codeCount": 0
+        }
+      ],
+      "catalogedFigures": 8,
+      "scannableFigures": 0,
+      "uniqueCodes": 0,
+      "coveragePercentage": 0
     },
     {
       "series_id": 47,
@@ -529,6 +625,100 @@
       "catalogedFigures": 12,
       "scannableFigures": 12,
       "uniqueCodes": 36,
+      "coveragePercentage": 100
+    },
+    {
+      "series_id": 56,
+      "id": "mighty-machines-series-1",
+      "name": "Mighty Machines Series 1",
+      "Set": "42233",
+      "release_year": 2026,
+      "release_order": 1,
+      "total_figures": 8,
+      "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1.webp",
+      "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/mighty-machines-series-1.webp",
+      "accent_color": "#F59E0B",
+      "can_scan": true,
+      "status": "available",
+      "web_overview": "LEGO Technic Mighty Machines Series 1 (42233) features eight collectible miniature construction vehicles, including a Road Roller, Wheel Loader, Dump Truck, Cement Truck, Wrecking Ball Crane, Excavator, Mobile Crane and Bulldozer. Scan-Minifigs helps identify the vehicles inside mystery boxes by scanning supported Data Matrix codes on the packaging.",
+      "web_collecting_tip": "Use Scan-Minifigs to scan the square Data Matrix code before purchasing a mystery box. Identify the vehicle inside, track your collection and avoid unwanted duplicates as you work toward completing all eight Mighty Machines vehicles. Scanning requires a readable code supported by our catalog.",
+      "figures": [
+        {
+          "id": "mighty-machines-series-1-bulldozer",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Bulldozer",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-bulldozer.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "mighty-machines-series-1-cement-truck",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Cement Truck",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-cement-truck.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "mighty-machines-series-1-dump-truck",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Dump Truck",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-dump-truck.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "mighty-machines-series-1-excavator",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Excavator",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-excavator.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "mighty-machines-series-1-mobile-crane",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Mobile Crane",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-mobile-crane.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "mighty-machines-series-1-road-roller",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Road Roller",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-road-roller.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "mighty-machines-series-1-wheel-loader",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Wheel Loader",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-wheel-loader.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        },
+        {
+          "id": "mighty-machines-series-1-wrecking-ball-crane",
+          "seriesId": "mighty-machines-series-1",
+          "name": "Wrecking Ball Crane",
+          "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-1/mighty-machines-series-1-wrecking-ball-crane.webp",
+          "Set": "42233",
+          "canScan": true,
+          "codeCount": 2
+        }
+      ],
+      "catalogedFigures": 8,
+      "scannableFigures": 8,
+      "uniqueCodes": 16,
       "coveragePercentage": 100
     },
     {
