@@ -303,7 +303,16 @@ export default function ScanScreen() {
     setResult(code);
     setScanResult(match);
     // The existing last-result guard prevents repeated continuous reads.
-    trackEvent(match ? "webScanSuccess" : "webScanUnknown");
+    // Only collect a normalized seven-digit candidate product code, never
+    // the full Data Matrix payload or arbitrary scanned text. Prefix it
+    // so Analytics preserves it as text (including any leading zeroes).
+    if (match) {
+      trackEvent("webScanSuccess");
+    } else {
+      trackEvent("webScanUnknown", {
+        unknown_scan_code: /^\d{7}$/.test(code) ? `dm_${code}` : undefined,
+      });
+    }
     if (match) {
       scanSound.playSuccess();
       hunt.touch();
