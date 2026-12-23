@@ -44,9 +44,9 @@ export function generateMetadata(): Metadata {
 export default function HomeScreen() {
   const { data, loading, error } = useCatalog();
 
-  const latestSeries = data[0];
+  const latestSeries = data.find((series) => series.can_scan && series.uniqueCodes > 0);
 
-  const featuredSeries = data.slice(1, 4);
+  const featuredSeries = data.filter((series) => series.id !== latestSeries?.id).slice(0, 3);
 
   return (
     <Page>
