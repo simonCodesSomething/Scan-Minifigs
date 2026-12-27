@@ -18,7 +18,6 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { Minifigure } from "@/models/minifigure";
 import { trackEvent } from "@/services/analytics";
-import { recordSuccessfulScanForReview } from "@/services/appReview";
 import { getSeries } from "@/services/series";
 import { useCollectionStore } from "@/store/collectionStore";
 import { useMinifigureStore } from "@/store/minifigureStore";
@@ -307,8 +306,6 @@ export default function ScanScreen() {
         ).catch(() => { });
       }
     }
-
-    void recordSuccessfulScanForReview();
   };
 
   // A failed catalog download is not an unknown barcode. Keep scanning

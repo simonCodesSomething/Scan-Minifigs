@@ -137,17 +137,55 @@ export default function Index() {
     ? updateHeights[activeAnnouncement.id]
     : undefined;
 
-  // Check review eligibility only while Home is focused and
-  // after the minifigure catalog has finished loading.
+  // Request a review only while Home remains focused.
   useFocusEffect(
     useCallback(() => {
       if (!minifiguresLoaded) return;
 
-      const timeout = setTimeout(() => {
-        void maybeRequestAppReview();
-      }, 1000);
+      let focused = true;
+      let timeout: ReturnType<typeof setTimeout> | null = null;
 
-      return () => clearTimeout(timeout);
+      const scheduleReviewCheck = () => {
+        if (timeout !== null) {
+          clearTimeout(timeout);
+        }
+
+        timeout = setTimeout(() => {
+          timeout = null;
+
+          void maybeRequestAppReview(
+            () =>
+              focused &&
+              AppState.currentState === "active",
+          );
+        }, 3000);
+      };
+
+      if (AppState.currentState === "active") {
+        scheduleReviewCheck();
+      }
+
+      const subscription = AppState.addEventListener(
+        "change",
+        (state) => {
+          if (state === "active") {
+            scheduleReviewCheck();
+          } else if (timeout !== null) {
+            clearTimeout(timeout);
+            timeout = null;
+          }
+        },
+      );
+
+      return () => {
+        focused = false;
+
+        if (timeout !== null) {
+          clearTimeout(timeout);
+        }
+
+        subscription.remove();
+      };
     }, [minifiguresLoaded]),
   );
 

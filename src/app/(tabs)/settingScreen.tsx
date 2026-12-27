@@ -1,14 +1,25 @@
+import { trackEvent } from "@/services/analytics";
 import { styles } from "@/styles/screens/settings.styles";
 import { Ionicons } from "@expo/vector-icons";
 import { useIAP } from "expo-iap";
 import { router } from "expo-router";
-import { Linking, Pressable, ScrollView, Text, View } from "react-native";
+import {
+  Alert,
+  Linking,
+  Pressable,
+  ScrollView,
+  Share,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+const SUPPORT_PRODUCT_ID = "support_scan_minifigs_199";
+
+const SHARE_URL =
+  "https://scanminifigsapp.com/?utm_source=scan_minifigs_app&utm_medium=share&utm_campaign=app_share";
+
 export default function SettingsScreen() {
-
-  const SUPPORT_PRODUCT_ID = "support_scan_minifigs_199";
-
   const {
     connected,
     requestPurchase,
@@ -46,6 +57,30 @@ export default function SettingsScreen() {
       });
     } catch (error) {
       console.error("Support purchase failed:", error);
+    }
+  };
+
+  const handleShare = async () => {
+    void trackEvent("app_share_tap", {
+      source: "more",
+    });
+
+    try {
+      await Share.share({
+        title: "Scan-Minifigs",
+        message:
+          "Collect LEGO minifigures? Try Scan-Minifigs!\n\n" +
+          "Discover what's inside mystery boxes before opening them, " +
+          "avoid unwanted duplicates, and track your collection.\n\n" +
+          SHARE_URL,
+      });
+    } catch (error) {
+      console.error("Failed to share Scan-Minifigs:", error);
+
+      Alert.alert(
+        "Unable to share",
+        "Please try sharing Scan-Minifigs again."
+      );
     }
   };
 
@@ -111,6 +146,7 @@ export default function SettingsScreen() {
             />
           </Pressable>
 
+          {/* Rate Scan-Minifigs */}
           <Pressable
             onPress={() =>
               Linking.openURL(
@@ -138,6 +174,43 @@ export default function SettingsScreen() {
 
               <Text style={styles.supportSubtitle}>
                 Share your feedback on Google Play.
+              </Text>
+            </View>
+
+            <Ionicons
+              name="chevron-forward"
+              size={22}
+              color="#64748B"
+            />
+          </Pressable>
+
+          {/* Share Scan-Minifigs */}
+          <Pressable
+            onPress={handleShare}
+            accessibilityRole="button"
+            accessibilityLabel="Share Scan-Minifigs"
+            accessibilityHint="Opens your device sharing menu"
+            style={({ pressed }) => [
+              styles.supportCard,
+              styles.ratingCard,
+              pressed && styles.pressed,
+            ]}
+          >
+            <View style={styles.supportIcon}>
+              <Ionicons
+                name="share-social-outline"
+                size={25}
+                color="#FBBF24"
+              />
+            </View>
+
+            <View style={styles.supportInfo}>
+              <Text style={styles.supportTitle}>
+                Share Scan-Minifigs
+              </Text>
+
+              <Text style={styles.supportSubtitle}>
+                Invite other collectors to discover Scan-Minifigs.
               </Text>
             </View>
 
@@ -237,4 +310,3 @@ export default function SettingsScreen() {
     </SafeAreaView>
   );
 }
-

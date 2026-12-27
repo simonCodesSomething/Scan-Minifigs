@@ -4,6 +4,7 @@ import {
   retryAdsInitializationIfNeeded,
 } from "@/services/adsService";
 import { trackScreen } from "@/services/analytics";
+import { startAppReviewUsageTracking } from "@/services/appReview";
 import {
   AppVersionCheckResult,
   checkAppVersion,
@@ -573,6 +574,15 @@ export default function RootLayout() {
       isActive = false;
       notificationRegistrationReady.current = false;
     };
+  }, [isReady, versionResult?.updateRequired]);
+
+  // Track foreground usage for native review eligibility.
+  useEffect(() => {
+    if (!isReady || versionResult?.updateRequired) {
+      return;
+    }
+
+    return startAppReviewUsageTracking();
   }, [isReady, versionResult?.updateRequired]);
 
   // Wait only for the bounded initial version-check window.
