@@ -1,8 +1,8 @@
 
 import {
-    ActivityIndicator,
-    Text,
-    View,
+  ActivityIndicator,
+  Text,
+  View,
 } from "react-native";
 
 import { Link } from "expo-router";
@@ -10,19 +10,20 @@ import { Link } from "expo-router";
 import type { Metadata } from "expo-router/server";
 
 import AdBanner from "../components/AdBanner.web";
+import { ApplicationUpdatesCarousel } from "../components/ApplicationUpdatesCarousel";
 
 import {
-    DownloadCTA,
-    Page,
-    s,
+  DownloadCTA,
+  Page,
+  s,
 } from "../components/CatalogUI";
 
 import {
-    HomeFAQ,
-    HomeHero,
-    HowToScan,
-    LatestSeriesSpotlight,
-    SupportedSeries,
+  HomeFAQ,
+  HomeHero,
+  HowToScan,
+  LatestSeriesSpotlight,
+  SupportedSeries,
 } from "../components/HomeUI";
 
 import { useCatalog } from "../components/useCatalog";
@@ -107,6 +108,10 @@ export default function HomeScreen() {
       {/* Scanning instructions */}
 
       <HowToScan />
+
+      {/* Published application updates, below the latest scannable series */}
+
+      <ApplicationUpdatesCarousel />
 
       {/* Additional supported series */}
 

@@ -25,6 +25,8 @@ export const ANALYTICS_CONFIG = {
     iosInterestClick: "ios_interest_click",
     iosInterestDismiss: "ios_interest_dismiss",
 
+    webShareAction: "web_share_action",
+
     // Web scanner analytics
     webScannerClick: "web_scanner_click",
     webScannerOpen: "web_scanner_open",

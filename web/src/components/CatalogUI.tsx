@@ -1,5 +1,6 @@
 
-import { Link, useRouter } from "expo-router";
+import { Link, usePathname, useRouter } from "expo-router";
+import { WebsiteShareButton } from "./WebsiteShareButton";
 import {
   Children,
   useState,
@@ -455,9 +456,18 @@ function BrandLogo({
 
 // Website header
 
-export function Header() {
+export function Header({ showShare = true }: { showShare?: boolean } = {}) {
+  const pathname = usePathname();
+  const route = pathname.replace(/\/+$/, "") || "/";
+  const seriesMatch = /^\/series\/(\d+)$/.exec(route);
+  const share = !showShare ? null
+    : route === "/" ? <WebsiteShareButton key="home" surface="home" />
+    : route === "/scan" ? <WebsiteShareButton key="scanner" surface="scanner" />
+    : seriesMatch ? <WebsiteShareButton key={route} surface="series" setNumber={seriesMatch[1]} />
+    : null;
   return (
-    <View style={s.header}>
+    <header className="sm-site-header" data-share={share ? "true" : "false"}>
+      <div className="sm-site-header-brand">
       <Link href="/" asChild>
         <Pressable style={s.brand}>
           <BrandLogo size={34} />
@@ -467,7 +477,9 @@ export function Header() {
           </Text>
         </Pressable>
       </Link>
+      </div>
 
+      <div className="sm-site-header-nav">
       <View style={s.nav}>
         <Link
           href="/"
@@ -504,7 +516,9 @@ export function Header() {
           Support
         </Link>
       </View>
-    </View>
+      </div>
+      {share && <div className="sm-site-header-share">{share}</div>}
+    </header>
   );
 }
 

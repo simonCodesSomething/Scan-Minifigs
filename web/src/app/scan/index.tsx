@@ -808,7 +808,7 @@ export default function ScanScreen() {
         boxSizing: "border-box",
       }}
     >
-      <Header />
+      <Header showShare={!cameraActive && !cameraPending && !cameraInterestOpen && !showHunt} />
       <div
         style={{
           flex: "1 0 auto",
