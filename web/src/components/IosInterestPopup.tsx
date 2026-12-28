@@ -37,7 +37,7 @@ export function IosInterestPopup({ source, onContinue, continuesToScanner = true
         if (closed.current) return;
         closed.current = true;
         // Explicit responses are tracked at the button, before the dialog closes.
-        if (!answer) trackEvent("iosInterestDismiss", { source });
+        if (!answer) trackEvent("iosInterestDismiss", { interest_placement: source });
         onContinue();
       }}
       onCancel={(event) => {

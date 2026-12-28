@@ -33,7 +33,7 @@ export function IosInterestCampaign(props: CampaignProps) {
     const interested = choice !== "not-interested";
     if (interested) setShowConfirmation(true);
     trackEvent(interested ? "iosInterestClick" : "iosInterestDismiss", {
-      source: trackingSource,
+      interest_placement: trackingSource,
     });
   }
 

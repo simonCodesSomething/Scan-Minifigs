@@ -27,9 +27,10 @@ export function useIosInterestImpression(
 
   // A tap can precede the first IntersectionObserver callback.
   const countImpression = useCallback(() => {
-    if (!focused || !ready || !active || counted.current || document.hidden) return;
+    if (!focused || !ready || !active || counted.current || document.hidden)
+      return;
     counted.current = true;
-    trackEvent("iosInterestImpression", { source });
+    trackEvent("iosInterestImpression", { interest_placement: source });
   }, [active, focused, ready, source]);
 
   useEffect(() => {
@@ -49,11 +50,14 @@ export function useIosInterestImpression(
       if (visible) countImpression();
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (card.current !== element) return;
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.01;
-      checkVisibility();
-    }, { threshold: 0.01 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (card.current !== element) return;
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.01;
+        checkVisibility();
+      },
+      { threshold: 0.01 },
+    );
 
     observer.observe(element);
     document.addEventListener("visibilitychange", checkVisibility);
