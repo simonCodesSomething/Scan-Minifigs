@@ -148,28 +148,33 @@ export const styles = StyleSheet.create({
     borderColor: colors.success,
   },
 
-  image: {
-    width: 56,
-    height: 56,
-    borderRadius: theme.radius.sm,
+  imageBox: {
+    width: "19%",
+    maxWidth: 74,
+    aspectRatio: 0.9,
+    borderRadius: 8,
+    padding: 4,
+    flexShrink: 0,
     backgroundColor: colors.white,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  image: {
+    width: "100%",
+    height: "100%",
     resizeMode: "contain",
   },
 
   info: {
     flex: 1,
+    minWidth: 0,
     marginLeft: spacing.sm + 2,
   },
 
   name: {
     color: colors.textOnDark,
     ...typography.bodyBold,
-  },
-
-  status: {
-    color: colors.textSecondaryOnDark,
-    marginTop: 2,
-    fontSize: 12,
   },
 
   // ---------- Quantity Controls ----------

@@ -433,23 +433,27 @@ export default function SeriesDetailScreen() {
                   : styles.missing,
             ]}
           >
-            <Image
-              source={{ uri: item.image }}
-              style={styles.image}
-            />
+            <View style={styles.imageBox}>
+              {item.image ? (
+                <Image
+                  source={{ uri: item.image }}
+                  style={styles.image}
+                  resizeMode="contain"
+                />
+              ) : (
+                <Ionicons
+                  name="image-outline"
+                  size={32}
+                  color="#64748B"
+                />
+              )}
+            </View>
 
             <View style={styles.info}>
               <Text style={styles.name}>
                 {item.name}
               </Text>
 
-              <Text style={styles.status}>
-                {item.owned === 0
-                  ? "Missing"
-                  : item.owned === 1
-                    ? "Owned"
-                    : `${item.owned} Owned`}
-              </Text>
             </View>
 
             <Pressable
@@ -480,6 +484,8 @@ export default function SeriesDetailScreen() {
               <Pressable
                 onPress={() => decrement(item.id)}
                 style={styles.button}
+                accessibilityRole="button"
+                accessibilityLabel={`Remove one ${item.name}`}
               >
                 <Ionicons
                   name="remove"
@@ -495,6 +501,8 @@ export default function SeriesDetailScreen() {
               <Pressable
                 onPress={() => increment(item.id)}
                 style={styles.button}
+                accessibilityRole="button"
+                accessibilityLabel={`Add one ${item.name}`}
               >
                 <Ionicons
                   name="add"

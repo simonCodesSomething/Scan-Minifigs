@@ -228,9 +228,10 @@ export default function SeriesScreen() {
                   resizeMode="cover"
                 />
                 <View style={styles.content}>
-                  <Text style={styles.seriesName}>{item.name}</Text>
                   <View style={styles.figureInfoRow}>
-                    <Text style={styles.figures}>{item.total_figures}{" "}Minifigures</Text>
+                    <Text style={[styles.seriesName, { flex: 1, marginRight: 8 }]}>
+                      {item.name}
+                    </Text>
                     <View style={styles.scanBadge}>
                       <MaterialCommunityIcons name="barcode-scan" size={16} color={item.can_scan ? "#4CAF50" : "#999"} />
                     </View>
