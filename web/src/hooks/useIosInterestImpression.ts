@@ -1,6 +1,6 @@
 import { useIsFocused } from "expo-router";
 import { useCallback, useEffect, useRef } from "react";
-import { trackEvent, useAnalyticsReady } from "../services/analytics";
+import { trackEvent, useAnalyticsReady, type SeriesConversionContext } from "../services/analytics";
 
 export type IosModalSource =
   | "homepage_modal"
@@ -18,7 +18,7 @@ export function iosModalSource(pathname: string): IosModalSource {
 
 export function useIosInterestImpression(
   source: Source,
-  { active, answered }: { active: boolean; answered: boolean },
+  { active, answered, seriesContext }: { active: boolean; answered: boolean; seriesContext?: SeriesConversionContext },
 ) {
   const card = useRef<HTMLElement>(null);
   const counted = useRef(false);
@@ -27,10 +27,11 @@ export function useIosInterestImpression(
 
   // A tap can precede the first IntersectionObserver callback.
   const countImpression = useCallback(() => {
-    if (!focused || !ready || !active || counted.current || document.hidden) return;
+    if (!focused || !ready || !active || counted.current || document.hidden)
+      return;
     counted.current = true;
-    trackEvent("iosInterestImpression", { source });
-  }, [active, focused, ready, source]);
+    trackEvent("iosInterestImpression", { interest_placement: source, ...seriesContext });
+  }, [active, focused, ready, source, seriesContext]);
 
   useEffect(() => {
     if (!focused) {
@@ -49,11 +50,14 @@ export function useIosInterestImpression(
       if (visible) countImpression();
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (card.current !== element) return;
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.01;
-      checkVisibility();
-    }, { threshold: 0.01 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (card.current !== element) return;
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.01;
+        checkVisibility();
+      },
+      { threshold: 0.01 },
+    );
 
     observer.observe(element);
     document.addEventListener("visibilitychange", checkVisibility);

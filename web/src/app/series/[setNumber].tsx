@@ -230,7 +230,7 @@ export default function SeriesPage() {
           </Text>
 
           {scannable && <>
-            <DownloadActions />
+            <DownloadActions seriesContext={{ set_number: series.Set, cta_placement: "series_hero" }} />
             <Text style={s.muted}>
               Free Android app (contains ads) · Free web scanner (Beta), no download required
             </Text>
@@ -440,7 +440,7 @@ export default function SeriesPage() {
 
       {/* Download CTA */}
 
-      {scannable && <DownloadCTA accent={accent} />}
+      {scannable && <DownloadCTA accent={accent} seriesContext={{ set_number: series.Set, cta_placement: "series_footer" }} />}
 
       {/* Minifigure detail modal */}
 

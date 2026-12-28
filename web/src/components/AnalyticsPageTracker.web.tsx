@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "expo-router";
 
 import {
-    trackEvent,
-    useAnalyticsReady,
+  trackEvent,
+  useAnalyticsReady,
 } from "../services/analytics";
 
 export default function AnalyticsPageTracker() {
@@ -44,8 +44,20 @@ export default function AnalyticsPageTracker() {
       return;
     }
 
-    const pageLocation =
+    const canonicalLocation =
       `${window.location.origin}${normalizedPath === "/" ? "/" : normalizedPath + "/"}`;
+
+    // Preserve explicit campaign tags on the actual current page.
+    // Keep unrelated query parameters and fragments out of analytics.
+    const analyticsLocation = new URL(canonicalLocation);
+    const currentLocation = new URL(window.location.href);
+    if ((currentLocation.pathname.replace(/\/+$/, "") || "/") === normalizedPath) {
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_term", "utm_content", "utm_source_platform"]) {
+        const value = currentLocation.searchParams.get(key);
+        if (value) analyticsLocation.searchParams.set(key, value);
+      }
+    }
+    const pageLocation = analyticsLocation.toString();
 
     const pageReferrer =
       previousPageLocation.current ??
@@ -78,7 +90,7 @@ export default function AnalyticsPageTracker() {
       normalizedPath;
 
     previousPageLocation.current =
-      pageLocation;
+      canonicalLocation;
   }, [
     pathname,
     analyticsReady,

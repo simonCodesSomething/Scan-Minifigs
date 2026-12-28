@@ -4,12 +4,12 @@ import {
   useIosInterestImpression,
   type IosModalSource,
 } from "../hooks/useIosInterestImpression";
-import { trackEvent } from "../services/analytics";
+import { trackEvent, type SeriesConversionContext } from "../services/analytics";
 import { colors as c } from "../styles/theme";
 
 type CampaignProps =
   | { source: "homepage" | "scanner"; hidden?: boolean }
-  | { source: "popup"; modalSource: IosModalSource; continuesToScanner?: boolean };
+  | { source: "popup"; modalSource: IosModalSource; continuesToScanner?: boolean; seriesContext?: SeriesConversionContext };
 
 export function IosInterestCampaign(props: CampaignProps) {
   const { source } = props;
@@ -17,13 +17,14 @@ export function IosInterestCampaign(props: CampaignProps) {
     ? props.modalSource
     : `${props.source}_inline` as const;
   const hidden = props.source !== "popup" && props.hidden;
+  const seriesContext = props.source === "popup" ? props.seriesContext : undefined;
   const { answer, recordResponse } = useIosInterest();
 
   const [showConfirmation, setShowConfirmation] = useState(false);
 
   const { card, countImpression } = useIosInterestImpression(
     trackingSource,
-    { active: answer === null && !hidden, answered: !!answer },
+    { active: answer === null && !hidden, answered: !!answer, seriesContext },
   );
 
   function respond(choice: typeof source | "not-interested") {
@@ -33,7 +34,8 @@ export function IosInterestCampaign(props: CampaignProps) {
     const interested = choice !== "not-interested";
     if (interested) setShowConfirmation(true);
     trackEvent(interested ? "iosInterestClick" : "iosInterestDismiss", {
-      source: trackingSource,
+      interest_placement: trackingSource,
+      ...seriesContext,
     });
   }
 

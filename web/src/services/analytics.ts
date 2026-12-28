@@ -13,6 +13,12 @@ export type AnalyticsParameters = Record<
   string | number | boolean | undefined
 >;
 
+// Explicit context for actions originating on a series detail page.
+export type SeriesConversionContext = {
+  set_number: string;
+  cta_placement: "series_hero" | "series_footer";
+};
+
 export type GoogleAnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
