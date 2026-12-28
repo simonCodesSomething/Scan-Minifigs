@@ -21,14 +21,17 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
-    fetchNotificationInbox,
     INBOX_LIMIT,
     type InboxNotification,
 } from "@/services/notificationinbox";
+
+import {
+    fetchInboxForInstallation,
+    NOTIFICATION_READ_KEY as READ_KEY,
+} from "@/services/notificationInboxScope";
+
 import { useNotificationInboxStore } from "@/store/notificationInboxStore";
 import { colors } from "@/styles/colors";
-
-const READ_KEY = "@scan-minifigs/notification-inbox/read-v1";
 
 function categoryLabel(category: string): string {
     switch (category) {
@@ -92,7 +95,7 @@ export default function NotificationBell() {
                 setReadIds(restored);
             }
 
-            const notifications = await fetchNotificationInbox();
+            const notifications = await fetchInboxForInstallation();
             if (!focusedRef.current || request !== requestRef.current) return;
             setItems(notifications);
             setError(false);
