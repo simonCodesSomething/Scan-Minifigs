@@ -1,13 +1,14 @@
 import { useEffect, useRef } from "react";
 import { useIosInterest } from "../hooks/useIosInterest";
 import type { IosModalSource } from "../hooks/useIosInterestImpression";
-import { trackEvent } from "../services/analytics";
+import { trackEvent, type SeriesConversionContext } from "../services/analytics";
 import { IosInterestCampaign } from "./IosInterestCampaign";
 
-export function IosInterestPopup({ source, onContinue, continuesToScanner = true }: {
+export function IosInterestPopup({ source, onContinue, continuesToScanner = true, seriesContext }: {
   source: IosModalSource;
   onContinue: () => void;
   continuesToScanner?: boolean;
+  seriesContext?: SeriesConversionContext;
 }) {
   const { answer } = useIosInterest();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -37,14 +38,14 @@ export function IosInterestPopup({ source, onContinue, continuesToScanner = true
         if (closed.current) return;
         closed.current = true;
         // Explicit responses are tracked at the button, before the dialog closes.
-        if (!answer) trackEvent("iosInterestDismiss", { interest_placement: source });
+        if (!answer) trackEvent("iosInterestDismiss", { interest_placement: source, ...seriesContext });
         onContinue();
       }}
       onCancel={(event) => {
         if (!answer) event.preventDefault();
       }}
     >
-      <IosInterestCampaign source="popup" modalSource={source} continuesToScanner={continuesToScanner} />
+      <IosInterestCampaign source="popup" modalSource={source} continuesToScanner={continuesToScanner} seriesContext={seriesContext} />
     </dialog>
   );
 }

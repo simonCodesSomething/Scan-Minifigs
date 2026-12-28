@@ -15,7 +15,7 @@ import {
   type IosModalSource,
 } from "../hooks/useIosInterestImpression";
 import { IosInterestPopup } from "./IosInterestPopup";
-import { trackEvent } from "../services/analytics";
+import { trackEvent, type SeriesConversionContext } from "../services/analytics";
 
 import {
   Pressable,
@@ -257,7 +257,7 @@ export function SeriesImage({
 // Google Play download button
 
 
-export function GooglePlayButton() {
+export function GooglePlayButton({ seriesContext }: { seriesContext?: SeriesConversionContext } = {}) {
   return (
     <a
       href={SITE.googlePlayUrl}
@@ -267,6 +267,7 @@ export function GooglePlayButton() {
           platform: "android",
           store: "google_play",
           page_path: window.location.pathname,
+          ...seriesContext,
         });
       }}
       style={{
@@ -303,7 +304,7 @@ export function GooglePlayButton() {
 
 // Web scanner button
 
-export function WebScannerButton() {
+export function WebScannerButton({ seriesContext }: { seriesContext?: SeriesConversionContext } = {}) {
   const router = useRouter();
   const { answer } = useIosInterest();
   const [promptSource, setPromptSource] = useState<IosModalSource | null>(null);
@@ -314,6 +315,11 @@ export function WebScannerButton() {
         href="/scan"
         asChild
         onPress={(event) => {
+          // This is a CTA click, not a completed scanner visit or scan.
+          trackEvent("webScannerClick", {
+            page_path: window.location.pathname,
+            ...seriesContext,
+          });
           if (answer !== null || !isIosPopupDevice() ||
               typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) {
             return;
@@ -340,6 +346,7 @@ export function WebScannerButton() {
       {promptSource && (
         <IosInterestPopup
           source={promptSource}
+          seriesContext={seriesContext}
           onContinue={() => {
             setPromptSource(null);
             router.navigate("/scan");
@@ -364,12 +371,12 @@ export function AppStorePlaceholder() {
   );
 }
 
-export function DownloadActions() {
+export function DownloadActions({ seriesContext }: { seriesContext?: SeriesConversionContext } = {}) {
   return (
     <div className="sm-download-actions">
-      <GooglePlayButton />
+      <GooglePlayButton seriesContext={seriesContext} />
       <AppStorePlaceholder />
-      <WebScannerButton />
+      <WebScannerButton seriesContext={seriesContext} />
     </div>
   );
 }
@@ -380,10 +387,12 @@ export function DownloadCTA({
   accent = "#38BDF8",
   title = "Complete your collection",
   description = "Identify figures and avoid duplicates.",
+  seriesContext,
 }: {
   accent?: string;
   title?: string;
   description?: string;
+  seriesContext?: SeriesConversionContext;
 }) {
   const safeAccent =
     /^#[0-9a-fA-F]{6}$/.test(accent)
@@ -414,7 +423,7 @@ export function DownloadCTA({
         </Text>
       </div>
 
-      <DownloadActions />
+      <DownloadActions seriesContext={seriesContext} />
     </div>
   );
 }

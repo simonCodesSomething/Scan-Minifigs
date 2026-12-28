@@ -26,6 +26,7 @@ export const ANALYTICS_CONFIG = {
     iosInterestDismiss: "ios_interest_dismiss",
 
     // Web scanner analytics
+    webScannerClick: "web_scanner_click",
     webScannerOpen: "web_scanner_open",
     webScannerStart: "web_scanner_start",
     webScannerError: "web_scanner_error",

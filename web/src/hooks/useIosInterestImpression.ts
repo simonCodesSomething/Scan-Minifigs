@@ -1,6 +1,6 @@
 import { useIsFocused } from "expo-router";
 import { useCallback, useEffect, useRef } from "react";
-import { trackEvent, useAnalyticsReady } from "../services/analytics";
+import { trackEvent, useAnalyticsReady, type SeriesConversionContext } from "../services/analytics";
 
 export type IosModalSource =
   | "homepage_modal"
@@ -18,7 +18,7 @@ export function iosModalSource(pathname: string): IosModalSource {
 
 export function useIosInterestImpression(
   source: Source,
-  { active, answered }: { active: boolean; answered: boolean },
+  { active, answered, seriesContext }: { active: boolean; answered: boolean; seriesContext?: SeriesConversionContext },
 ) {
   const card = useRef<HTMLElement>(null);
   const counted = useRef(false);
@@ -30,8 +30,8 @@ export function useIosInterestImpression(
     if (!focused || !ready || !active || counted.current || document.hidden)
       return;
     counted.current = true;
-    trackEvent("iosInterestImpression", { interest_placement: source });
-  }, [active, focused, ready, source]);
+    trackEvent("iosInterestImpression", { interest_placement: source, ...seriesContext });
+  }, [active, focused, ready, source, seriesContext]);
 
   useEffect(() => {
     if (!focused) {
