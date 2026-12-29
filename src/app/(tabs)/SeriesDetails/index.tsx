@@ -18,6 +18,69 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getSeries } from "../../../services/series";
 
+// Release order is the fallback for catalog rows without an exact date.
+type SeriesSortRow = {
+  id: string;
+  name: string;
+  release_year?: number | string | null;
+  release_date?: string | null;
+  release_order?: number | string | null;
+  Set?: number | string | null;
+};
+
+function sortNumber(value: unknown): number {
+  if (typeof value !== "number" && typeof value !== "string") {
+    return 0;
+  }
+  const number = Number(value);
+  return Number.isFinite(number) ? number : 0;
+}
+
+function sortDate(value: unknown): number | null {
+  if (typeof value !== "string" || !value.trim()) {
+    return null;
+  }
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+function sortSetNumber(value: unknown): number {
+  const number = parseInt(String(value ?? ""), 10);
+  return Number.isFinite(number) ? number : 0;
+}
+
+function compareSeriesNewestFirst(a: SeriesSortRow, b: SeriesSortRow): number {
+  const yearDifference =
+    sortNumber(b.release_year) - sortNumber(a.release_year);
+
+  if (yearDifference !== 0) return yearDifference;
+
+  const aDate = sortDate(a.release_date);
+  const bDate = sortDate(b.release_date);
+
+  // Within each year, dated rows sort newest first.
+  // Undated rows follow, ordered by the catalog's release_order.
+  if (aDate !== null && bDate !== null) {
+    if (aDate !== bDate) return bDate - aDate;
+  } else if (aDate !== null) {
+    return -1;
+  } else if (bDate !== null) {
+    return 1;
+  } else {
+    const orderDifference =
+      sortNumber(b.release_order) - sortNumber(a.release_order);
+
+    if (orderDifference !== 0) return orderDifference;
+  }
+
+  const setDifference =
+    sortSetNumber(b.Set) - sortSetNumber(a.Set);
+
+  if (setDifference !== 0) return setDifference;
+
+  return a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+}
+
 export default function SeriesScreen() {
   const collection = useCollectionStore((state) => state.collection);
   const minifigures = useMinifigureStore((state) => state.minifigures);
@@ -43,14 +106,7 @@ export default function SeriesScreen() {
         if (!Array.isArray(data) || data.length === 0) {
           throw new Error("No series data available.");
         }
-        const sorted = [...data].sort((a, b) => {
-          const yearDifference = b.release_year - a.release_year;
-          if (yearDifference !== 0) return yearDifference;
-          const aSet = parseInt(a.Set ?? "", 10) || 0;
-          const bSet = parseInt(b.Set ?? "", 10) || 0;
-          if (aSet !== bSet) return bSet - aSet;
-          return a.name.localeCompare(b.name);
-        });
+        const sorted = [...data].sort(compareSeriesNewestFirst);
         if (active) setSeries(sorted);
       } catch (error) {
         console.error("Failed to load series:", error);
@@ -172,9 +228,10 @@ export default function SeriesScreen() {
                   resizeMode="cover"
                 />
                 <View style={styles.content}>
-                  <Text style={styles.seriesName}>{item.name}</Text>
                   <View style={styles.figureInfoRow}>
-                    <Text style={styles.figures}>{item.total_figures}{" "}Minifigures</Text>
+                    <Text style={[styles.seriesName, { flex: 1, marginRight: 8 }]}>
+                      {item.name}
+                    </Text>
                     <View style={styles.scanBadge}>
                       <MaterialCommunityIcons name="barcode-scan" size={16} color={item.can_scan ? "#4CAF50" : "#999"} />
                     </View>

@@ -42,6 +42,16 @@ type AnalyticsEvents = {
   application_update_opened: {
     update_id: string;
   };
+
+  app_share_tap: {
+    source: "more";
+  };
+
+  app_review_requested: {
+    source: "home";
+    session_count: number;
+    usage_seconds: number;
+  };
 };
 
 export type AnalyticsEventName = keyof AnalyticsEvents;
@@ -85,7 +95,7 @@ export async function trackScreen(screenName: string): Promise<void> {
     }
   } catch (error) {
     if (__DEV__) {
-      console.warn("[Analytics] Screen tracking failed:", error);
+      console.warn("[Analytics] Screen tracking failed:", screenName, error);
     }
   }
 }
