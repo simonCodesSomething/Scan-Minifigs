@@ -15,6 +15,7 @@ import {
 } from "react-native";
 
 import AdBanner from "../../components/AdBanner.web";
+import SeriesAffiliateSection from "../../components/SeriesAffiliateSection";
 
 import {
   DownloadActions,
@@ -251,6 +252,8 @@ export default function SeriesPage() {
           )}
         </section>
       )}
+
+      <SeriesAffiliateSection key={series.Set} series={series} />
 
       {/* Collection and scanning coverage */}
 
