@@ -26,6 +26,7 @@ export const ANALYTICS_CONFIG = {
     iosInterestDismiss: "ios_interest_dismiss",
 
     webShareAction: "web_share_action",
+    affiliateClick: "affiliate_click",
 
     // Web scanner analytics
     webScannerClick: "web_scanner_click",
@@ -67,8 +68,11 @@ function analyticsMode() {
     }
   }
 
-  if (!__DEV__ && (origin === "https://scanminifigsapp.com" ||
-                   origin === "https://www.scanminifigsapp.com")) {
+  if (
+    !__DEV__ &&
+    (origin === "https://scanminifigsapp.com" ||
+      origin === "https://www.scanminifigsapp.com")
+  ) {
     return "production";
   }
   return "console";

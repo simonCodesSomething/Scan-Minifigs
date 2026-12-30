@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
+import { trackEvent } from "../services/analytics";
 import { supabase } from "../services/supabase";
 import { colors as c } from "../styles/theme";
 import type { CatalogSeries } from "../types/catalog";
@@ -56,7 +57,7 @@ export function buildSeriesAffiliateUrl(
 export default function SeriesAffiliateSection({
     series,
 }: {
-    series: Pick<CatalogSeries, "Set" | "name">;
+    series: Pick<CatalogSeries, "Set" | "name" | "id">;
 }) {
     const [settings, setSettings] = useState<AffiliateSettings | null>(null);
 
@@ -106,6 +107,15 @@ export default function SeriesAffiliateSection({
     const href = settings ? buildSeriesAffiliateUrl(settings, series) : null;
     if (!href) return null;
 
+    const trackAffiliateClick = () => {
+        trackEvent("affiliateClick", {
+            provider: "ebay",
+            series_id: series.id,
+            set_number: series.Set,
+            placement: "series_details",
+        });
+    };
+
     return (
         <View
             style={{
@@ -123,6 +133,10 @@ export default function SeriesAffiliateSection({
                 href={href}
                 target="_blank"
                 rel="sponsored noopener"
+                onClick={trackAffiliateClick}
+                onAuxClick={(event) => {
+                    if (event.button === 1) trackAffiliateClick();
+                }}
                 aria-label="Browse on eBay (affiliate link, opens in a new tab)"
                 style={{
                     alignSelf: "flex-start",
