@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T17:08:09.248Z",
-  "catalogUpdatedAt": "2026-12-23T16:32:16.16899+00:00",
+  "generatedAt": "2026-12-30T21:40:31.292Z",
+  "catalogUpdatedAt": "2026-12-30T18:35:59.679218+00:00",
   "statistics": {
     "eligibleSeries": 12,
     "retrievedFigures": 136,
-    "retrievedCodeRows": 364,
+    "retrievedCodeRows": 390,
     "catalogSeries": 12,
     "catalogedFigures": 136,
-    "scannableSeries": 11,
-    "scannableFigures": 128,
-    "uniqueCodes": 364
+    "scannableSeries": 12,
+    "scannableFigures": 136,
+    "uniqueCodes": 390
   },
   "series": [
     {
@@ -36,7 +36,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-agility-trainer.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-bear-costume-fan",
@@ -45,7 +45,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-bear-costume-fan.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-champion-knight",
@@ -54,7 +54,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-champion-knight.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-cyber-samurai",
@@ -63,7 +63,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-cyber-samurai.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-florist",
@@ -72,7 +72,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-florist.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-game-show-host",
@@ -81,7 +81,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-game-show-host.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-gondolier",
@@ -90,7 +90,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-gondolier.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-kaiju",
@@ -99,7 +99,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-kaiju.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-neo-drifter",
@@ -108,7 +108,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-neo-drifter.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-spa-customer",
@@ -117,7 +117,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-spa-customer.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-spring-elf",
@@ -126,7 +126,7 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-spring-elf.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         },
         {
           "id": "series-30-treehouse-defender",
@@ -135,12 +135,12 @@
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/series-30/series-30-treehouse-defender.webp",
           "Set": "71054",
           "canScan": true,
-          "codeCount": 2
+          "codeCount": 3
         }
       ],
       "catalogedFigures": 12,
       "scannableFigures": 12,
-      "uniqueCodes": 24,
+      "uniqueCodes": 36,
       "coveragePercentage": 100
     },
     {
@@ -154,10 +154,10 @@
       "imageURL": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2.webp",
       "group_image_url": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/group_images/mighty-machines-series-2.webp",
       "accent_color": "#84CC16",
-      "can_scan": false,
+      "can_scan": true,
       "status": "available",
       "web_overview": "LEGO Technic Mighty Machines Series 2 (42243) features eight collectible miniature farming and forestry vehicles, including a Grapple Skidder, Forest Harvester, Forest Forwarder, Bulldozer, Forage Harvester, Tractor with Round Baler, Combine Harvester and Round Bale Lifter. The series expands the Mighty Machines collection with agricultural equipment and vehicles featuring moving mechanical parts.",
-      "web_collecting_tip": "Build your own miniature farming and forestry fleet by collecting all eight vehicles. Use Scan-Minifigs to browse the series and track your collection. Once scanning support becomes available, scan the square Data Matrix code on supported mystery boxes to identify vehicles before purchasing and avoid unwanted duplicates.",
+      "web_collecting_tip": "Build your own miniature farming and forestry fleet by collecting all eight vehicles. Use Scan-Minifigs to scan the square Data Matrix code on supported mystery boxes, identify vehicles before purchasing, track your collection and avoid unwanted duplicates. Scanning codes may vary by production batch and region, and some mappings may be inaccurate.",
       "figures": [
         {
           "id": "mighty-machines-series-2-bulldozer",
@@ -165,8 +165,8 @@
           "name": "Bulldozer",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-bulldozer.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 2
         },
         {
           "id": "mighty-machines-series-2-combine-harvester",
@@ -174,8 +174,8 @@
           "name": "Combine Harvester",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-combine-harvester.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 2
         },
         {
           "id": "mighty-machines-series-2-forage-harvester",
@@ -183,8 +183,8 @@
           "name": "Forage Harvester",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-forage-harvester.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 2
         },
         {
           "id": "mighty-machines-series-2-forest-forwarder",
@@ -192,8 +192,8 @@
           "name": "Forest Forwarder",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-forest-forwarder.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 2
         },
         {
           "id": "mighty-machines-series-2-forest-harvester",
@@ -201,8 +201,8 @@
           "name": "Forest Harvester",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-forest-harvester.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 1
         },
         {
           "id": "mighty-machines-series-2-grapple-skidder",
@@ -210,8 +210,8 @@
           "name": "Grapple Skidder",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-grapple-skidder.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 1
         },
         {
           "id": "mighty-machines-series-2-round-bale-lifter",
@@ -219,8 +219,8 @@
           "name": "Round Bale Lifter",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-round-bale-lifter.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 2
         },
         {
           "id": "mighty-machines-series-2-tractor-with-round-baler",
@@ -228,14 +228,14 @@
           "name": "Tractor with Round Baler",
           "image": "https://miyaurjujuibvcoyrncs.supabase.co/storage/v1/object/public/minifigs/mighty-machines-series-2/mighty-machines-series-2-tractor-with-round-baler.webp",
           "Set": "42243",
-          "canScan": false,
-          "codeCount": 0
+          "canScan": true,
+          "codeCount": 2
         }
       ],
       "catalogedFigures": 8,
-      "scannableFigures": 0,
-      "uniqueCodes": 0,
-      "coveragePercentage": 0
+      "scannableFigures": 8,
+      "uniqueCodes": 14,
+      "coveragePercentage": 100
     },
     {
       "series_id": 47,
