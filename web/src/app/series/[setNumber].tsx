@@ -8,13 +8,8 @@ import type {
   GenerateMetadataFunction,
 } from "expo-router/server";
 
-import { useState } from "react";
-
 import {
   ActivityIndicator,
-  Modal,
-  Pressable,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -23,7 +18,6 @@ import AdBanner from "../../components/AdBanner.web";
 
 import {
   DownloadActions,
-  CatalogImage,
   DownloadCTA,
   Grid,
   Heading,
@@ -47,7 +41,6 @@ import {
 import { colors as c } from "../../styles/theme";
 
 import type {
-  CatalogMinifigure,
   CatalogSeries,
 } from "../../types/catalog";
 
@@ -114,9 +107,6 @@ export default function SeriesPage() {
     }>();
 
   const { data, loading, error } = useCatalog();
-
-  const [selected, setSelected] =
-    useState<CatalogMinifigure | null>(null);
 
   const series = data.find(
     (item) => item.Set === setNumber,
@@ -307,9 +297,6 @@ export default function SeriesPage() {
             <MinifigureCard
               key={figure.id}
               figure={figure}
-              onPress={() =>
-                setSelected(figure)
-              }
             />
           ))}
         </Grid>
@@ -329,61 +316,61 @@ export default function SeriesPage() {
 
 
       {scannable && <>
-      {/* Scanning compatibility disclaimer */}
+        {/* Scanning compatibility disclaimer */}
 
-      <View style={s.disclaimer}>
-        <Text style={s.disclaimerText}>
-          Code mappings do not guarantee compatibility
-          with every packaging variant or region.
-        </Text>
-      </View>
+        <View style={s.disclaimer}>
+          <Text style={s.disclaimerText}>
+            Code mappings do not guarantee compatibility
+            with every packaging variant or region.
+          </Text>
+        </View>
 
-      {/* Scanning instructions */}
+        {/* Scanning instructions */}
 
-      <View style={s.section}>
-        <Heading level={2}>
-          How to scan {series.name}
-        </Heading>
+        <View style={s.section}>
+          <Heading level={2}>
+            How to scan {series.name}
+          </Heading>
 
-        <Grid columns={3}>
-          {[
-            [
-              "Find the packaging code",
-              `Check that the box is from ${series.name} (${series.Set}). Look for the square Data Matrix code on the packaging, not the retail barcode.`,
-            ],
-            [
-              "Open Scan-Minifigs",
-              "Open the Android app or launch the web scanner, allow camera access and align the code in good lighting.",
-            ],
-            [
-              `Identify your ${itemSingular}`,
-              `Confirm that the scan result belongs to ${series.name} and shows your target ${itemSingular}. Add it to your temporary web collection if you want to track it while shopping.`,
-            ],
-          ].map(([title, body], i) => (
-            <View
-              key={title}
-              style={s.card}
-            >
-              <Text
-                style={[
-                  s.eyebrow,
-                  { color: accent },
-                ]}
+          <Grid columns={3}>
+            {[
+              [
+                "Find the packaging code",
+                `Check that the box is from ${series.name} (${series.Set}). Look for the square Data Matrix code on the packaging, not the retail barcode.`,
+              ],
+              [
+                "Open Scan-Minifigs",
+                "Open the Android app or launch the web scanner, allow camera access and align the code in good lighting.",
+              ],
+              [
+                `Identify your ${itemSingular}`,
+                `Confirm that the scan result belongs to ${series.name} and shows your target ${itemSingular}. Add it to your temporary web collection if you want to track it while shopping.`,
+              ],
+            ].map(([title, body], i) => (
+              <View
+                key={title}
+                style={s.card}
               >
-                {i + 1}
-              </Text>
+                <Text
+                  style={[
+                    s.eyebrow,
+                    { color: accent },
+                  ]}
+                >
+                  {i + 1}
+                </Text>
 
-              <Heading level={3}>
-                {title}
-              </Heading>
+                <Heading level={3}>
+                  {title}
+                </Heading>
 
-              <Text style={s.body}>
-                {body}
-              </Text>
-            </View>
-          ))}
-        </Grid>
-      </View>
+                <Text style={s.body}>
+                  {body}
+                </Text>
+              </View>
+            ))}
+          </Grid>
+        </View>
 
       </>}
 
@@ -442,108 +429,6 @@ export default function SeriesPage() {
 
       {scannable && <DownloadCTA accent={accent} seriesContext={{ set_number: series.Set, cta_placement: "series_footer" }} />}
 
-      {/* Minifigure detail modal */}
-
-      <Modal
-        visible={selected !== null}
-        transparent
-        animationType="fade"
-        onRequestClose={() =>
-          setSelected(null)
-        }
-      >
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: "#020B16DD",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: 20,
-          }}
-        >
-          <View
-            style={{
-              width: "100%",
-              maxWidth: 400,
-              maxHeight: "90%",
-              backgroundColor: c.panel,
-              borderWidth: 1,
-              borderColor: accent,
-              borderRadius: 16,
-              padding: 16,
-              flexShrink: 1,
-              overflow: "hidden",
-            }}
-          >
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Close minifigure details"
-              onPress={() =>
-                setSelected(null)
-              }
-              style={{
-                alignSelf: "flex-end",
-                padding: 8,
-                marginBottom: 8,
-              }}
-            >
-              <Text style={s.link}>
-                Close ×
-              </Text>
-            </Pressable>
-
-            {selected && (
-              <ScrollView
-                style={{
-                  flexGrow: 0,
-                  flexShrink: 1,
-                }}
-                contentContainerStyle={{
-                  gap: 12,
-                  paddingBottom: 4,
-                }}
-                showsVerticalScrollIndicator={false}
-              >
-                <CatalogImage
-                  key={selected.id}
-                  path={selected.image}
-                  name={
-                    selected.name ??
-                    selected.id
-                  }
-                  height={220}
-                />
-
-                <Text
-                  style={[
-                    s.eyebrow,
-                    { color: accent },
-                  ]}
-                >
-                  {series.name} · {series.Set}
-                </Text>
-
-                <Text style={s.heading}>
-                  {selected.name ??
-                    selected.id}
-                </Text>
-
-                <Text
-                  style={
-                    selected.canScan
-                      ? s.green
-                      : s.muted
-                  }
-                >
-                  {selected.canScan
-                    ? "✓ Code mapping available"
-                    : "Scanning pending"}
-                </Text>
-              </ScrollView>
-            )}
-          </View>
-        </View>
-      </Modal>
     </Page>
   );
 }

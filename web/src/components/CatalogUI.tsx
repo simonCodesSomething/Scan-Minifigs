@@ -1,6 +1,5 @@
 
 import { Link, usePathname, useRouter } from "expo-router";
-import { WebsiteShareButton } from "./WebsiteShareButton";
 import {
   Children,
   useState,
@@ -15,8 +14,9 @@ import {
   iosModalSource,
   type IosModalSource,
 } from "../hooks/useIosInterestImpression";
-import { IosInterestPopup } from "./IosInterestPopup";
 import { trackEvent, type SeriesConversionContext } from "../services/analytics";
+import { IosInterestPopup } from "./IosInterestPopup";
+import { WebsiteShareButton } from "./WebsiteShareButton";
 
 import {
   Pressable,
@@ -27,8 +27,8 @@ import {
 } from "react-native";
 
 import { SITE } from "../config/site";
-import { getScanningSupport } from "../utils/scanningCoverage";
 import { colors as c } from "../styles/theme";
+import { getScanningSupport } from "../utils/scanningCoverage";
 
 import type {
   CatalogMinifigure,
@@ -322,7 +322,7 @@ export function WebScannerButton({ seriesContext }: { seriesContext?: SeriesConv
             ...seriesContext,
           });
           if (answer !== null || !isIosPopupDevice() ||
-              typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) {
+            typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) {
             return;
           }
           event.preventDefault();
@@ -462,60 +462,60 @@ export function Header({ showShare = true }: { showShare?: boolean } = {}) {
   const seriesMatch = /^\/series\/(\d+)$/.exec(route);
   const share = !showShare ? null
     : route === "/" ? <WebsiteShareButton key="home" surface="home" />
-    : route === "/scan" ? <WebsiteShareButton key="scanner" surface="scanner" />
-    : seriesMatch ? <WebsiteShareButton key={route} surface="series" setNumber={seriesMatch[1]} />
-    : null;
+      : route === "/scan" ? <WebsiteShareButton key="scanner" surface="scanner" />
+        : seriesMatch ? <WebsiteShareButton key={route} surface="series" setNumber={seriesMatch[1]} />
+          : null;
   return (
     <header className="sm-site-header" data-share={share ? "true" : "false"}>
       <div className="sm-site-header-brand">
-      <Link href="/" asChild>
-        <Pressable style={s.brand}>
-          <BrandLogo size={34} />
+        <Link href="/" asChild>
+          <Pressable style={s.brand}>
+            <BrandLogo size={34} />
 
-          <Text style={s.name}>
-            {SITE.name}
-          </Text>
-        </Pressable>
-      </Link>
+            <Text style={s.name}>
+              {SITE.name}
+            </Text>
+          </Pressable>
+        </Link>
       </div>
 
       <div className="sm-site-header-nav">
-      <View style={s.nav}>
-        <Link
-          href="/"
-          style={s.link}
-        >
-          Home
-        </Link>
+        <View style={s.nav}>
+          <Link
+            href="/"
+            style={s.link}
+          >
+            Home
+          </Link>
 
-        <Link
-          href="/series"
-          style={s.link}
-        >
-          Series
-        </Link>
+          <Link
+            href="/series"
+            style={s.link}
+          >
+            Series
+          </Link>
 
-        <Link
-          href="/scan"
-          style={s.link}
-        >
-          Scan Minifigures
-        </Link>
+          <Link
+            href="/scan"
+            style={s.link}
+          >
+            Scan Minifigures
+          </Link>
 
-        <Link
-          href="/privacy-policy"
-          style={s.link}
-        >
-          Privacy Policy
-        </Link>
+          <Link
+            href="/privacy-policy"
+            style={s.link}
+          >
+            Privacy Policy
+          </Link>
 
-        <Link
-          href="/support"
-          style={s.link}
-        >
-          Support
-        </Link>
-      </View>
+          <Link
+            href="/support"
+            style={s.link}
+          >
+            Support
+          </Link>
+        </View>
       </div>
       {share && <div className="sm-site-header-share">{share}</div>}
     </header>
@@ -756,26 +756,11 @@ export function SeriesCard({
 
 export function MinifigureCard({
   figure,
-  onPress,
 }: {
   figure: CatalogMinifigure;
-  onPress: () => void;
 }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={() => {
-        trackEvent("viewMinifigure", {
-          minifigure_id: figure.id,
-          minifigure_name: figure.name ?? figure.id,
-          set_number: figure.Set,
-          can_scan: figure.canScan,
-        });
-
-        onPress();
-      }}
-      style={s.card}
-    >
+    <View style={s.card}>
       <CatalogImage
         key={figure.image}
         path={figure.image}
@@ -797,7 +782,7 @@ export function MinifigureCard({
           ? "✓ Code mapping available"
           : "Scanning pending"}
       </Text>
-    </Pressable>
+    </View>
   );
 }
 
