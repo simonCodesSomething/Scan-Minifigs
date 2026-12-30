@@ -804,8 +804,10 @@ export function ScanningSupportLabel({ series }: { series: CatalogSeries }) {
 
 export function ScanningCoverage({
   series,
+  footer,
 }: {
   series: CatalogSeries;
+  footer?: ReactNode;
 }) {
   const support = getScanningSupport(series);
   const total = support.total;
@@ -827,27 +829,36 @@ export function ScanningCoverage({
     },
   ];
 
-  return (
-    <View style={s.metrics}>
-      {metrics.map(({ value, label }) => (
-        <View
-          key={label}
-          style={s.metric}
-        >
-          <Text style={s.number}>
-            {value}
-          </Text>
+  const metricCells = metrics.map(({ value, label }) => (
+    <View
+      key={label}
+      style={s.metric}
+    >
+      <Text style={s.number}>
+        {value}
+      </Text>
 
-          <Text
-            style={[
-              s.muted,
-              { textAlign: "center" },
-            ]}
-          >
-            {label}
-          </Text>
-        </View>
-      ))}
+      <Text
+        style={[
+          s.muted,
+          { textAlign: "center" },
+        ]}
+      >
+        {label}
+      </Text>
+    </View>
+  ));
+
+  if (footer == null) {
+    return <View style={s.metrics}>{metricCells}</View>;
+  }
+
+  return (
+    <View style={[s.metrics, { flexDirection: "column" }]}>
+      <View style={{ flexDirection: "row" }}>
+        {metricCells}
+      </View>
+      {footer}
     </View>
   );
 }

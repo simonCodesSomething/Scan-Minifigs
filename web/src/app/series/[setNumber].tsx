@@ -253,8 +253,6 @@ export default function SeriesPage() {
         </section>
       )}
 
-      <SeriesAffiliateSection key={series.Set} series={series} />
-
       {/* Collection and scanning coverage */}
 
       <View style={s.section}>
@@ -271,21 +269,10 @@ export default function SeriesPage() {
           {series.catalogedFigures} {itemLabel} in the catalog
         </Heading>
 
-        <ScanningCoverage series={series} />
-        <Text style={support.status === "full" ? s.green : support.status === "partial" ? s.warning : s.muted}>
-          {support.percentage}% collectible coverage
-        </Text>
-        <View style={{ height: 8, borderRadius: 4, backgroundColor: c.border, overflow: "hidden" }}>
-          <View style={{ width: `${support.percentage}%` as `${number}%`, height: 8, backgroundColor: support.status === "full" ? c.green : "#FBBF24" }} />
-        </View>
-        <Text style={s.body}>
-          {support.status === "pending"
-            ? "Scanning is not available yet. You can still browse every collectible in this series."
-            : support.status === "partial"
-              ? `Scanning is supported for ${support.supported} of ${total} ${itemLabel}. The remaining collectibles will be supported as additional code mappings are verified.`
-              : `All ${total} ${itemLabel} have at least one supported code mapping.`}
-          {scannable ? " Coverage does not guarantee every regional or packaging variant can be scanned." : ""}
-        </Text>
+        <ScanningCoverage
+          series={series}
+          footer={<SeriesAffiliateSection key={series.Set} series={series} />}
+        />
 
         {/* Upper series details advertisement */}
 
@@ -318,16 +305,27 @@ export default function SeriesPage() {
       </View>
 
 
-      {scannable && <>
-        {/* Scanning compatibility disclaimer */}
-
+      {/* Scanning coverage and compatibility disclaimer */}
+      <View style={[s.section, { gap: 8 }]}>
+        <Text style={support.status === "full" ? s.green : support.status === "partial" ? s.warning : s.muted}>
+          {support.percentage}% collectible coverage
+        </Text>
+        <View style={{ height: 8, borderRadius: 4, backgroundColor: c.border, overflow: "hidden" }}>
+          <View style={{ width: `${support.percentage}%` as `${number}%`, height: 8, backgroundColor: support.status === "full" ? c.green : "#FBBF24" }} />
+        </View>
         <View style={s.disclaimer}>
           <Text style={s.disclaimerText}>
-            Code mappings do not guarantee compatibility
-            with every packaging variant or region.
+            {support.status === "pending"
+              ? "Scanning is not available yet. You can still browse every collectible in this series."
+              : support.status === "partial"
+                ? `Scanning is supported for ${support.supported} of ${total} ${itemLabel}. The remaining collectibles will be supported as additional code mappings are verified.`
+                : `All ${total} ${itemLabel} have at least one supported code mapping.`}
+            {scannable ? " Code mappings do not guarantee compatibility with every packaging variant or region." : ""}
           </Text>
         </View>
+      </View>
 
+      {scannable && <>
         {/* Scanning instructions */}
 
         <View style={s.section}>

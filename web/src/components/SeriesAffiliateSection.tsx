@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { supabase } from "../services/supabase";
 import { colors as c } from "../styles/theme";
 import type { CatalogSeries } from "../types/catalog";
-import { Heading, s } from "./CatalogUI";
+import { s } from "./CatalogUI";
 
 type AffiliateSettings = {
     enabled: boolean;
@@ -109,20 +109,15 @@ export default function SeriesAffiliateSection({
     return (
         <View
             style={{
-                gap: 10,
-                backgroundColor: c.panel,
+                borderTopWidth: 1,
                 borderColor: c.border,
-                borderWidth: 1,
-                borderRadius: 12,
-                padding: 16,
+                padding: 12,
+                gap: 6,
             }}
         >
-            <Heading level={2}>Complete your collection</Heading>
+            <Text style={s.name}>Complete your collection</Text>
             <Text style={s.body}>
                 Looking for individual collectibles or the complete series?
-            </Text>
-            <Text style={[s.muted, { lineHeight: 19 }]}>
-                As an eBay Partner Network affiliate, we may earn a commission from qualifying purchases.
             </Text>
             <a
                 href={href}
@@ -130,21 +125,20 @@ export default function SeriesAffiliateSection({
                 rel="sponsored noopener"
                 aria-label="Browse on eBay (affiliate link, opens in a new tab)"
                 style={{
-                    display: "inline-flex",
                     alignSelf: "flex-start",
-                    alignItems: "center",
-                    padding: "12px 16px",
-                    borderRadius: 8,
-                    border: `1px solid ${c.border}`,
-                    backgroundColor: "#154575",
-                    color: c.text,
+                    color: c.blue,
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
                     fontSize: 14,
                     fontWeight: 600,
-                    textDecoration: "none",
+                    lineHeight: "20px",
+                    textDecoration: "underline",
                 }}
             >
                 Browse on eBay ↗
             </a>
+            <Text style={[s.muted, { lineHeight: 17 }]}>
+                As an eBay Partner Network affiliate, we may earn a commission from qualifying purchases.
+            </Text>
         </View>
     );
 }
