@@ -1,6 +1,7 @@
 
+import { useIsFocused } from "expo-router";
 import { useEffect, useState } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { AppState, Platform, StyleSheet, View } from "react-native";
 
 import {
   BannerAd,
@@ -61,6 +62,21 @@ export default function AdBanner({
     (state) => state.sdkInitialized
   );
 
+  const isFocused = useIsFocused();
+  const [isAppActive, setIsAppActive] = useState(
+    AppState.currentState === "active",
+  );
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      setIsAppActive(state === "active");
+    });
+    setIsAppActive(AppState.currentState === "active");
+    return () => subscription.remove();
+  }, []);
+
+  const canRetryOnScreen = isFocused && isAppActive;
+
   const [adFailed, setAdFailed] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
@@ -78,9 +94,10 @@ export default function AdBanner({
   }, [adsReady]);
 
   // Recover from temporary ad-loading failures.
-  // Use exponential backoff to avoid excessive requests.
+  // Use exponential backoff to avoid excessive requests. Pause retries
+  // while the placement is not visible or the app is in the background.
   useEffect(() => {
-    if (!adsReady || !adFailed) {
+    if (!adsReady || !adFailed || !canRetryOnScreen) {
       return;
     }
 
@@ -94,12 +111,14 @@ export default function AdBanner({
     );
 
     const timeout = setTimeout(() => {
+      // Recheck foreground state in case it changed before effect cleanup.
+      if (AppState.currentState !== "active") return;
       setRetryCount((previous) => previous + 1);
       setAdFailed(false);
     }, retryDelay);
 
     return () => clearTimeout(timeout);
-  }, [adsReady, adFailed, retryCount, placement]);
+  }, [adsReady, adFailed, retryCount, placement, canRetryOnScreen]);
 
   // Log readiness changes for troubleshooting.
   useEffect(() => {
